@@ -1,4 +1,40 @@
 {
-  "updatedAt": null,
-  "events": []
+  "updatedAt": "2026-12-01T15:26:16.722Z",
+  "events": [
+    {
+      "id": "e1796135517030",
+      "name": "Kids event (test)",
+      "type": "sports",
+      "venue": "Decathalon Playground",
+      "lat": 10.065343,
+      "lng": 76.32599,
+      "start": "2026-12-15",
+      "end": "2026-12-31",
+      "note": "this is a test event . not a real event"
+    },
+    {
+      "id": "e1796136578559",
+      "name": "Christmas Fest (test)",
+      "type": "shopping",
+      "venue": "Kaloor Stadium",
+      "lat": 9.99719,
+      "lng": 76.300836,
+      "start": "2026-12-01",
+      "end": "2026-12-20",
+      "organiser": "GCDA",
+      "note": "Yearly Christmans fest is here. test event."
+    },
+    {
+      "id": "e1796138776711",
+      "name": "New Year Blast (test)",
+      "type": "music",
+      "venue": "Marine Drive, Kochi",
+      "lat": 9.978478,
+      "lng": 76.275773,
+      "start": "2027-01-10",
+      "end": "2027-01-20",
+      "organiser": "Drive Association",
+      "note": "music fest by abc"
+    }
+  ]
 }
