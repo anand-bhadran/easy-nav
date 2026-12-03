@@ -42,7 +42,7 @@
   .sign-or::before, .sign-or::after { content: ''; flex: 1; border-top: 1px solid var(--btn-edge); }
   .google-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .google-btn b { font: 700 1.05rem Arial, sans-serif; color: #4285f4; }
-  .account-line { margin: 2px 0 0; font-size: .85rem; }
+  .account-line { margin: -2px 0 4px; font-size: .85rem; }
   .sign-note { color: #8a5a00; }
   button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--primary); font-size: .85rem; text-decoration: underline; }
   .fb-img { display: block; max-width: 100%; max-height: 220px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--btn-edge); } /* (a photo sent with feedback: click for full size) */
@@ -186,6 +186,8 @@
 <body class="locked">
 <aside>
   <h1><img class="brand" src="./icons/logo.svg" alt="" />Easy Nav Admin <button class="help-q" id="helpQ" title="Help" aria-label="Help">?</button><a class="app-link" href="https://anand-bhadran.github.io/easy-nav/app/" target="_blank" rel="noopener" title="Open the Easy Nav web app">Web app ↗</a></h1>
+  <!-- who's signed in, on every page: just under the title -->
+  <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
   <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="stats" data-icon="chart">Stats</button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button></div>
   <!-- signing in, at the top: signed out, the form (a code comes to the email); signed in, who it is and Sign out -->
@@ -201,7 +203,6 @@
     <button id="usersGoogle" class="google-btn" type="button"><b aria-hidden="true">G</b> Continue with Google</button>
     <p class="muted" id="usersMsg"></p>
   </div>
-  <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- signed in, but not an admin: the lists stay empty and this says why -->
   <p class="muted sign-note" id="signInNote" hidden>This account isn't an admin: only admins can use this page.</p>
   <!-- usage totals from phones (monthly totals only: no places or names) -->
