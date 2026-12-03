@@ -37,6 +37,10 @@
   .sh-title { margin: 18px 0 4px; font-size: .95rem; }
   .sign-in-card { margin: 10px 0 4px; padding: 12px; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); }
   .sign-in-card p.muted:first-child { margin-top: 0; }
+  .sign-or { display: flex; align-items: center; gap: 10px; margin: 12px 0 8px; color: var(--muted, #777); font-size: .8rem; }
+  .sign-or::before, .sign-or::after { content: ''; flex: 1; border-top: 1px solid var(--btn-edge); }
+  .google-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .google-btn b { font: 700 1.05rem Arial, sans-serif; color: #4285f4; }
   .account-line { margin: 2px 0 0; font-size: .85rem; }
   .sign-note { color: #8a5a00; }
   button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--primary); font-size: .85rem; text-decoration: underline; }
@@ -169,7 +173,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-DQZqXLOG.js"></script>
+  <script type="module" crossorigin src="./assets/admin-Cc0Q3Elu.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <body>
@@ -186,6 +190,8 @@
       <input id="usersCode" inputmode="numeric" maxlength="8" placeholder="Code from the email" autocomplete="one-time-code" style="margin-top:8px">
       <div class="row" style="margin-top:8px"><button class="primary" id="usersVerify">Sign in</button></div>
     </div>
+    <div class="sign-or"><span>or</span></div>
+    <button id="usersGoogle" class="google-btn" type="button"><b aria-hidden="true">G</b> Continue with Google</button>
     <p class="muted" id="usersMsg"></p>
   </div>
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
