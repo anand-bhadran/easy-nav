@@ -32,6 +32,18 @@
   .ev.over { opacity: .45; }
   .ev .em { font-size: 1.6rem; flex: none; }
   .user-roles { display: flex; gap: 6px; margin-top: 6px; }
+  /* Users: the Active · Pending switch, and "+ Add new user" at its end */
+  .us-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .us-bar { margin: 4px 0 12px; }
+  .us-bar .subtabs { margin: 0; }
+  .add-user { font-size: .9rem; font-weight: 600; white-space: nowrap; }
+  #inviteNote:not(:first-child) { margin-top: 14px; }
+  /* the add-user pop-up */
+  dialog.pop { width: min(440px, calc(100vw - 32px)); padding: 18px 18px 16px; border: 1.5px solid var(--btn-edge); border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+  dialog.pop::backdrop { background: rgba(20, 16, 40, .4); }
+  dialog.pop .sh-title { margin-top: 0; padding-right: 32px; }
+  dialog.pop input { width: 100%; box-sizing: border-box; }
+  .pop-x { position: absolute; top: 10px; right: 10px; min-height: 0; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 1.2rem; line-height: 1; }
   .user-roles button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
   .user-roles .tag-none { align-self: center; font-size: .8rem; }
   .user-roles button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -183,7 +195,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-q_cakFu_.js"></script>
+  <script type="module" crossorigin src="./assets/admin-ChqQs9LA.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -238,29 +250,28 @@
   <section id="tab-users" hidden>
     <div id="usersBox">
       <p class="muted" id="usersNote"></p>
-      <!-- three parts: Active (people with an account) · New (added, waiting to sign in; Add someone at the end) ·
-           Pending (an Admin or Family tag waiting for the super admin) -->
+      <!-- two parts: Active (people with an account) · Pending (an Admin or Family tag waiting for the super admin,
+           then people added who haven't signed in yet); "+ Add new user" opens the add form in a pop-up -->
       <div id="usSections" hidden>
-        <div class="chart-switch subtabs" id="usTabs"><button data-us="active" class="on">Active <span id="usActiveN"></span></button><button data-us="new">New <span id="usNewN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button></div>
+        <div class="us-bar"><div class="chart-switch subtabs" id="usTabs"><button data-us="active" class="on">Active <span id="usActiveN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button></div><button class="link add-user" id="addUserOpen" type="button">+ Add new user</button></div>
         <div id="us-active"><div id="usersList"></div></div>
-        <div id="us-new" hidden>
-          <p class="muted" id="inviteNote"></p>
-          <div id="inviteList"></div>
-          <!-- adding someone before they've signed in: they get it the first time they sign in (supabase/invites.sql) -->
-          <div id="inviteBox">
-            <h3 class="sh-title">Add someone</h3>
-            <p class="muted">Pick Admin, Family, both or neither (a general user). They get it the first time they sign in with this email (in the app or here), with the code that comes to it.</p>
-            <input id="inviteEmail" type="email" placeholder="Their email" autocomplete="off">
-            <div class="row" style="margin-top:8px"><input id="inviteFirst" placeholder="First name (optional)" autocomplete="off" maxlength="40"><input id="inviteLast" placeholder="Last name (optional)" autocomplete="off" maxlength="40"></div>
-            <div id="inviteTags"></div>
-            <div class="row" style="margin-top:8px"><button class="primary" id="inviteAdd" type="button">Add</button></div>
-          </div>
-        </div>
         <div id="us-pending" hidden>
           <p class="muted" id="pendingNote"></p>
           <div id="pendingList"></div>
+          <p class="muted" id="inviteNote"></p>
+          <div id="inviteList"></div>
         </div>
       </div>
+      <!-- adding someone before they've signed in: they get it the first time they sign in (supabase/invites.sql) -->
+      <dialog id="inviteBox" class="pop">
+        <button class="pop-x" id="addUserClose" type="button" aria-label="Close" title="Close">×</button>
+        <h3 class="sh-title">Add new user</h3>
+        <p class="muted">Pick Admin, Family, both or neither (a general user). They get it the first time they sign in with this email (in the app or here), with the code that comes to it.</p>
+        <input id="inviteEmail" type="email" placeholder="Their email" autocomplete="off">
+        <div class="row" style="margin-top:8px"><input id="inviteFirst" placeholder="First name (optional)" autocomplete="off" maxlength="40"><input id="inviteLast" placeholder="Last name (optional)" autocomplete="off" maxlength="40"></div>
+        <div id="inviteTags"></div>
+        <div class="row" style="margin-top:12px"><button class="primary" id="inviteAdd" type="button">Add</button></div>
+      </dialog>
     </div>
   </section>
   <section id="tab-feedback" hidden>
