@@ -138,6 +138,13 @@
   .bars div.now i { background: var(--primary); }
   .bars b { font-size: .75rem; color: var(--ink); margin-bottom: 3px; }
   #statsPhone { margin-top: 10px; }
+  .dev-pick { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 16px; border-radius: 999px; font-size: .92rem; font-weight: 600; text-align: left; }
+  .dev-caret { color: var(--muted); font-size: .8rem; }
+  .dev-list { display: flex; flex-direction: column; gap: 6px; max-height: 60vh; overflow-y: auto; }
+  .dev-list button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; min-height: 0; padding: 9px 14px; border-radius: 14px; text-align: left; font-size: .9rem; font-weight: 600; }
+  .dev-list button small { font-size: .74rem; font-weight: 500; color: var(--muted); }
+  .dev-list button.on { border-color: var(--primary); background: #e1dcf2; }
+  .dev-list .dev-in { color: #1f8a4c; }
   .phone-row { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 4px; align-items: center; width: 100%; padding: 8px 10px; margin-bottom: 6px; min-height: 0; text-align: left; font-size: .8rem; font-weight: 500; color: var(--ink); }
   .phone-row b { color: var(--primary-dark); }
   .phone-row small { display: block; color: var(--muted); font-size: .7rem; }
@@ -234,7 +241,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-Dk4Tg-dS.js"></script>
+  <script type="module" crossorigin src="./assets/admin-B_rnfTKs.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -263,7 +270,13 @@
   <!-- usage totals from phones (monthly totals only: no places or names) -->
   <section id="tab-stats" hidden>
     <!-- all devices together, or one (by its user's name, phone or web); this month, the last 6 or the last 12 -->
-    <select id="statsPhone"><option value="">All devices</option></select>
+    <!-- the device picker: a button that opens a list in a pop-up (in the page's own look, not the browser's) -->
+    <button class="dev-pick" id="statsPhone" type="button"><span id="statsPhoneLabel">All devices</span><span class="dev-caret">▾</span></button>
+    <dialog id="devPop" class="pop">
+      <button class="pop-x" id="devPopClose" type="button" aria-label="Close" title="Close">×</button>
+      <h3 class="sh-title">Devices</h3>
+      <div id="devList" class="dev-list"></div>
+    </dialog>
     <div class="chart-switch" id="statsSpan"><button data-m="1">Monthly</button><button data-m="6" class="on">6 months</button><button data-m="12">Yearly</button></div>
     <div id="statsTop" class="stats-top"></div>
     <div class="chart-switch" id="statsSwitch"><button data-k="trips" class="on">Trips</button><button data-k="km">Distance</button><button data-k="searches">Searches</button><button data-k="phones">Devices</button></div>
