@@ -50,6 +50,16 @@
   .pop-x { position: absolute; top: 10px; right: 10px; min-height: 0; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 1.2rem; line-height: 1; }
   .user-roles button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
   .user-roles .tag-none { align-self: center; font-size: .8rem; }
+  /* the sign-in code: spaced out and centred as it's typed; the hint reads normally */
+  #usersCode { text-align: center; letter-spacing: .3em; font-size: 1.1rem; }
+  #usersCode::placeholder { letter-spacing: normal; font-size: .95rem; }
+  /* a row's tags (read-only): filled when on (Admin, Family), outlined grey for Public */
+  .chip { display: inline-flex; align-items: center; padding: 3px 10px; border: 1.5px solid var(--btn-edge); border-radius: 999px; color: var(--muted); font-size: .8rem; font-weight: 600; }
+  .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  /* the pop-ups' Role and Tag switches */
+  .sw-label { margin: 12px 0 4px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  dialog.pop .chart-switch { margin: 0; }
+  dialog.pop .chart-switch button:disabled { cursor: default; color: var(--ink); }
   .user-roles button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
   /* a tag that's off: quiet (grey text, no fill), so the ones that are on stand out */
   .user-roles button:not(.on) { background: transparent; color: var(--muted); font-weight: 500; }
@@ -199,7 +209,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-FPJe5Ewf.js"></script>
+  <script type="module" crossorigin src="./assets/admin-BptOQ5vf.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -270,11 +280,27 @@
       <dialog id="inviteBox" class="pop">
         <button class="pop-x" id="addUserClose" type="button" aria-label="Close" title="Close">×</button>
         <h3 class="sh-title">Add new user</h3>
-        <p class="muted">Pick Admin, Family, both or neither (a general user). They get it the first time they sign in with this email (in the app or here), with the code that comes to it.</p>
+        <p class="muted">They get this the first time they sign in with this email (in the app or here), with the code that comes to it.</p>
         <input id="inviteEmail" type="email" placeholder="Their email" autocomplete="off">
         <div class="row" style="margin-top:8px"><input id="inviteFirst" placeholder="First name (optional)" autocomplete="off" maxlength="40"><input id="inviteLast" placeholder="Last name (optional)" autocomplete="off" maxlength="40"></div>
-        <div id="inviteTags"></div>
+        <p class="sw-label">Role</p>
+        <div class="chart-switch" id="inviteRole"><button type="button" data-v="public">General</button><button type="button" data-v="admin">Admin</button></div>
+        <p class="sw-label">Tag</p>
+        <div class="chart-switch" id="inviteFamily"><button type="button" data-v="no">Public</button><button type="button" data-v="yes">🏠 Family</button></div>
         <div class="row" style="margin-top:12px"><button class="primary" id="inviteAdd" type="button">Add</button></div>
+      </dialog>
+      <!-- Edit (a row's Edit link): name, role and tag -->
+      <dialog id="userEdit" class="pop">
+        <button class="pop-x" id="ueClose" type="button" aria-label="Close" title="Close">×</button>
+        <h3 class="sh-title">Edit user</h3>
+        <p class="muted" id="ueEmail"></p>
+        <div class="row" style="margin-top:8px"><input id="ueFirst" placeholder="First name" autocomplete="off" maxlength="40"><input id="ueLast" placeholder="Last name" autocomplete="off" maxlength="40"></div>
+        <p class="sw-label">Role</p>
+        <div class="chart-switch" id="ueRole"><button type="button" data-v="public">General</button><button type="button" data-v="admin">Admin</button></div>
+        <p class="sw-label">Tag</p>
+        <div class="chart-switch" id="ueFamily"><button type="button" data-v="no">Public</button><button type="button" data-v="yes">🏠 Family</button></div>
+        <p class="muted" id="ueNote"></p>
+        <div class="row" style="margin-top:12px"><button class="primary" id="ueSave" type="button">Save</button><button id="ueCancel" type="button">Cancel</button></div>
       </dialog>
     </div>
   </section>
