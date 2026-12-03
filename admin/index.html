@@ -35,6 +35,10 @@
   .user-roles button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
   .user-roles .tag-none { align-self: center; font-size: .8rem; }
   .user-roles button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  /* a tag that's off: quiet (grey text, no fill), so the ones that are on stand out */
+  .user-roles button:not(.on) { background: transparent; color: var(--muted); font-weight: 500; }
+  .user-roles button:not(.on):hover { color: var(--primary); }
+  .user-roles button:disabled { cursor: default; opacity: 1; }
   .sh-title { margin: 18px 0 4px; font-size: .95rem; }
   .sign-in-card { margin: 10px 0 4px; padding: 12px; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); }
   .sign-in-card p.muted:first-child { margin-top: 0; }
@@ -179,7 +183,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-BUsp0Nfi.js"></script>
+  <script type="module" crossorigin src="./assets/admin-q_cakFu_.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
