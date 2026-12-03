@@ -33,6 +33,7 @@
   .ev .em { font-size: 1.6rem; flex: none; }
   .user-roles { display: flex; gap: 6px; margin-top: 6px; }
   .user-roles button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
+  .user-roles .tag-none { align-self: center; font-size: .8rem; }
   .user-roles button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
   .sh-title { margin: 18px 0 4px; font-size: .95rem; }
   .sign-in-card { margin: 10px 0 4px; padding: 12px; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); }
@@ -173,7 +174,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-D7QCZaf5.js"></script>
+  <script type="module" crossorigin src="./assets/admin-DPs-veIG.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <body>
@@ -229,7 +230,8 @@
         <p class="muted">They get this role the first time they sign in with this email (in the app or here), with the code that comes to it.</p>
         <input id="inviteEmail" type="email" placeholder="Their email" autocomplete="off">
         <div class="row" style="margin-top:8px"><input id="inviteFirst" placeholder="First name (optional)" autocomplete="off" maxlength="40"><input id="inviteLast" placeholder="Last name (optional)" autocomplete="off" maxlength="40"></div>
-        <div class="row" style="margin-top:8px"><button id="inviteFamily" type="button">Add as Family</button><button id="inviteAdmin" type="button">Add as Admin</button></div>
+        <div id="inviteTags"></div>
+        <div class="row" style="margin-top:8px"><button class="primary" id="inviteAdd" type="button">Add</button></div>
         <p class="muted" id="inviteNote"></p>
         <div id="inviteList"></div>
       </div>
