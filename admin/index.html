@@ -57,7 +57,28 @@
   .pop-x { position: absolute; top: 10px; right: 10px; min-height: 0; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 1.2rem; line-height: 1; }
   .user-roles button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
   .user-roles { flex-wrap: wrap; align-items: center; }
-  /* System: the architecture, as bands of boxes with what moves between them */
+  /* System: one diagram — the apps above, Supabase (green) in the middle, map services and backup below */
+  .sys-svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; font-family: 'Lexend', sans-serif; }
+  .sys-svg .sn { cursor: pointer; }
+  .sys-svg .sn rect { fill: var(--surface); stroke: var(--btn-edge); stroke-width: 1.5; }
+  .sys-svg .sn.on rect, .sys-svg .sn:focus rect { stroke: var(--primary); stroke-width: 2.5; outline: none; }
+  .sys-svg .sn:focus { outline: none; }
+  .sys-svg .sn.free rect { stroke-dasharray: 5 4; }
+  .sys-svg .sn.local rect { stroke: #f2b544; fill: color-mix(in srgb, #f2b544 10%, var(--surface)); }
+  .sys-svg .sn-host rect { fill: var(--field); }
+  .sys-svg .cloud { fill: color-mix(in srgb, #3ecf8e 14%, var(--btn)); stroke: #3ecf8e; stroke-width: 2.5; }
+  .sys-svg text { text-anchor: middle; fill: var(--ink); }
+  .sys-svg .se { font-size: 15px; }
+  .sys-svg .st { font-size: 11.5px; font-weight: 700; }
+  .sys-svg .ss { font-size: 9px; fill: var(--muted); }
+  .sys-svg .ss2 { font-size: 10px; font-weight: 600; fill: var(--muted); }
+  .sys-svg .ct { font-size: 13px; font-weight: 700; fill: #1f8a4c; }
+  .sys-svg .sl { font-size: 9px; font-weight: 600; fill: var(--primary); }
+  .sys-svg .sa { fill: none; stroke: var(--primary); stroke-width: 1.6; }
+  .sys-svg .sa-dash { stroke-dasharray: 4 3; stroke: var(--muted); }
+  .sys-svg .sa-dot { stroke-dasharray: 1.5 3; stroke: var(--muted); }
+  .sys-svg .sa-head { fill: var(--primary); }
+  /* (the older band layout, no longer used) */
   .sys { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
   .sys-band { position: relative; padding: 18px 10px 10px; border-radius: 16px; border: 1.5px solid var(--btn-edge); background: var(--btn); }
   .sys-band-t { position: absolute; top: -9px; left: 12px; padding: 0 8px; border-radius: 999px; background: var(--bg); font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
@@ -251,7 +272,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-DOXd88Vg.js"></script>
+  <script type="module" crossorigin src="./assets/admin-CeCDJqVw.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -353,24 +374,37 @@
   <!-- System: how Easy Nav fits together — where data is kept, which services are involved, where it moves.
        (Names of services and kinds of data only: no keys, emails or anyone's details.) Tap a box for a note. -->
   <section id="tab-system" hidden>
-    <p class="muted">How Easy Nav fits together: where things are kept and where they move. Tap a box for more.</p>
+    <p class="muted">How Easy Nav fits together. Tap a box for more.</p>
     <div class="sys">
-      <div class="sys-band"><span class="sys-band-t">People</span>
-        <div class="sys-row"><button class="sys-box" data-sys="android">📱<b>Android app</b><small>on phones</small></button><button class="sys-box" data-sys="web">🌐<b>Web app</b><small>in a browser</small></button><button class="sys-box" data-sys="admin">🛠️<b>Admin page</b><small>admins only</small></button></div>
-      </div>
-      <div class="sys-flow"><span>⇅ sign in · your homes, places and routes (when signed in) · feedback, suggestions · usage totals</span><span>⇣ events and places for everyone (hourly) · replies</span><span>⇅ admins: approve, edit, reply, manage users</span></div>
-      <div class="sys-band sys-cloud"><span class="sys-band-t">Our cloud · Supabase</span>
-        <div class="sys-row"><button class="sys-box" data-sys="auth">🔑<b>Sign-in</b><small>email codes</small></button><button class="sys-box" data-sys="db">🗄️<b>Database</b><small>accounts and shared data</small></button><button class="sys-box" data-sys="photos">🖼️<b>Photo storage</b><small>feedback photos</small></button></div>
-        <div class="sys-flow sys-flow-in"><span>✉️ codes go out by email (the Easy Nav Gmail)</span></div>
-      </div>
-      <div class="sys-flow"><span>⇣ map pictures, routes and searches: the apps ask these directly — nothing is saved there</span></div>
-      <div class="sys-band sys-free"><span class="sys-band-t">Free public map services</span>
-        <div class="sys-row"><button class="sys-box" data-sys="tiles">🗺️<b>Map</b><small>OpenFreeMap</small></button><button class="sys-box" data-sys="routes">🧭<b>Routes</b><small>OSRM</small></button><button class="sys-box" data-sys="search">🔎<b>Search</b><small>Photon · Nominatim</small></button><button class="sys-box" data-sys="sat">🛰️<b>Satellite</b><small>Esri</small></button></div>
-      </div>
-      <div class="sys-band sys-home"><span class="sys-band-t">Hosting, backup and the phone itself</span>
-        <div class="sys-row"><button class="sys-box" data-sys="pages">🐙<b>GitHub Pages</b><small>serves web app and admin</small></button><button class="sys-box" data-sys="mac">💻<b>Mac backup</b><small>daily copy</small></button><button class="sys-box" data-sys="device">🔒<b>On the phone</b><small>stays there</small></button></div>
-      </div>
-      <p class="sys-key"><span class="k-saved"></span> keeps data &nbsp; <span class="k-look"></span> only looked up &nbsp; <span class="k-local"></span> never leaves the device</p>
+      <svg class="sys-svg" viewBox="0 0 360 452" role="img" aria-label="How Easy Nav fits together">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="sa-head"/></marker></defs>
+  <!-- hosting: GitHub Pages serves the web app and the admin page -->
+  <g class="sn sn-host" data-sys="pages" tabindex="0"><rect x="128" y="2" width="222" height="26" rx="13"/><text x="239" y="19" class="ss2">🐙 GitHub Pages hosts these two</text></g>
+  <path d="M180 28v12M298 28v12" class="sa sa-dash"/>
+  <!-- people -->
+  <g class="sn " data-sys="android" tabindex="0"><rect x="10" y="40" width="108" height="56" rx="12"/><text x="64.0" y="60" class="se">📱</text><text x="64.0" y="76" class="st">Phone app</text><text x="64.0" y="89" class="ss">Android</text></g>
+  <g class="sn " data-sys="web" tabindex="0"><rect x="128" y="40" width="104" height="56" rx="12"/><text x="180.0" y="60" class="se">🌐</text><text x="180.0" y="76" class="st">Web app</text><text x="180.0" y="89" class="ss">in a browser</text></g>
+  <g class="sn " data-sys="admin" tabindex="0"><rect x="242" y="40" width="108" height="56" rx="12"/><text x="296.0" y="60" class="se">🛠️</text><text x="296.0" y="76" class="st">Admin page</text><text x="296.0" y="89" class="ss">admins only</text></g>
+  <!-- to and from the cloud -->
+  <path d="M64 98v44M180 98v44M296 98v44" class="sa" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text x="180" y="124" class="sl"><tspan x="122" text-anchor="middle">sync · feedback</tspan><tspan x="238" text-anchor="middle">events · manage</tspan></text>
+  <!-- Supabase: the cloud -->
+  <rect x="10" y="146" width="340" height="112" rx="16" class="cloud"/>
+  <text x="180" y="168" class="ct">☁️ Supabase · our cloud</text>
+  <g class="sn inner" data-sys="auth" tabindex="0"><rect x="20" y="178" width="100" height="70" rx="12"/><text x="70.0" y="198" class="se">🔑</text><text x="70.0" y="214" class="st">Sign-in</text><text x="70.0" y="227" class="ss">email codes</text></g>
+  <g class="sn inner" data-sys="db" tabindex="0"><rect x="130" y="178" width="100" height="70" rx="12"/><text x="180.0" y="198" class="se">🗄️</text><text x="180.0" y="214" class="st">Database</text><text x="180.0" y="227" class="ss">accounts, data</text></g>
+  <g class="sn inner" data-sys="photos" tabindex="0"><rect x="240" y="178" width="100" height="70" rx="12"/><text x="290.0" y="198" class="se">🖼️</text><text x="290.0" y="214" class="st">Photos</text><text x="290.0" y="227" class="ss">feedback photos</text></g>
+  <!-- below: map services (asked directly by the apps) and the Mac backup -->
+  <path d="M10 68H4v268h6" class="sa sa-dash" marker-end="url(#ah)"/>
+  <path d="M296 258v40" class="sa sa-dot" marker-end="url(#ah)"/>
+  <text x="300" y="282" class="sl" text-anchor="start">daily copy</text>
+  <g class="sn free" data-sys="maps" tabindex="0"><rect x="10" y="302" width="220" height="64" rx="12"/><text x="120.0" y="322" class="se">🗺️</text><text x="120.0" y="338" class="st">Free map services</text><text x="120.0" y="351" class="ss">map · routes · search · satellite</text></g>
+  <g class="sn " data-sys="mac" tabindex="0"><rect x="240" y="302" width="110" height="64" rx="12"/><text x="295.0" y="322" class="se">💻</text><text x="295.0" y="338" class="st">Mac backup</text><text x="295.0" y="351" class="ss">just in case</text></g>
+  <text x="120" y="296" class="sl">looked up, nothing saved</text>
+  <!-- what never leaves the phone -->
+  <g class="sn local" data-sys="device" tabindex="0"><rect x="10" y="380" width="340" height="64" rx="12"/><text x="180.0" y="400" class="se">🔒</text><text x="180.0" y="416" class="st">Stays on the phone</text><text x="180.0" y="429" class="ss">live location · trips · alarms</text></g>
+</svg>
+      <p class="sys-key"><span class="k-saved"></span> keeps data &nbsp; <span class="k-look"></span> only looked up &nbsp; <span class="k-local"></span> never leaves the phone</p>
       <div class="sys-note" id="sysNote"><b>Tap a box</b> to see what's kept there, who can see it and where it goes.</div>
     </div>
   </section>
