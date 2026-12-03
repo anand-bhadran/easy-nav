@@ -153,6 +153,10 @@
   /* the web app, at the right end of the title row */
   h1 .app-link { margin-left: auto; padding: 6px 12px; border: 1.5px solid var(--btn-edge); border-radius: 999px; background: var(--btn); color: var(--primary-dark); font-size: .8rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
   h1 .app-link:hover { border-color: var(--primary); }
+  /* locked (nobody signed in as an admin): the title and the sign-in card, in the middle — no tabs, lists or map */
+  body.locked { display: block; }
+  body.locked aside { max-width: 460px; min-height: 0; margin: 8vh auto 0; border-radius: 18px; }
+  body.locked .tabs, body.locked aside section, body.locked #helpQ, body.locked #helpText, body.locked #map, body.locked .map-fab, body.locked .map-back { display: none !important; }
   .map-fab, .map-back, .phone-only { display: none; }
   @media (max-width: 760px) {
     body { display: block; height: auto; }
@@ -175,10 +179,11 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-c3sl7fzP.js"></script>
+  <script type="module" crossorigin src="./assets/admin-C0CTt1kY.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
-<body>
+<!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
+<body class="locked">
 <aside>
   <h1><img class="brand" src="./icons/logo.svg" alt="" />Easy Nav Admin <button class="help-q" id="helpQ" title="Help" aria-label="Help">?</button><a class="app-link" href="https://anand-bhadran.github.io/easy-nav/app/" target="_blank" rel="noopener" title="Open the Easy Nav web app">Web app ↗</a></h1>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
@@ -198,7 +203,7 @@
   </div>
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- signed in, but not an admin: the lists stay empty and this says why -->
-  <p class="muted sign-note" id="signInNote" hidden>This account isn't an admin yet: an admin can make it one in Users.</p>
+  <p class="muted sign-note" id="signInNote" hidden>This account isn't an admin: only admins can use this page.</p>
   <!-- usage totals from phones (monthly totals only: no places or names) -->
   <section id="tab-stats" hidden>
     <!-- all phones together, or one phone (anonymous: its random id) -->
