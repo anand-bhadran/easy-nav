@@ -43,7 +43,12 @@
   .us-bar .add-user { margin-left: auto; } /* (always on its own line, under the switch, at the right) */
   .us-bar .stats-all { margin-left: 0; margin-right: auto; } /* (Stats for everyone: the same line, at the left) */
   dialog.stats-pop { width: min(560px, calc(100vw - 32px)); max-height: 90vh; }
-  dialog.stats-pop .chart-switch { margin: 6px 0; }
+  /* (ids: so these win over the pop-ups' general switch spacing) */
+  #statsPop .chart-switch { margin: 0 0 10px; }
+  #statsPop #statsSub { margin: -2px 0 12px; }
+  #statsPop .stats-top { margin: 0 0 14px; gap: 10px; }
+  #statsPop #statsChart { margin-bottom: 12px; }
+  #statsPop .sw-label { margin-top: 16px; }
   .dev-list .dev-static { cursor: default; }
   /* the devices by a person's name: the most recent one first, full colour; the rest smaller and quieter */
   .user-devs { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: -2px; }
