@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- The Easy Nav Admin: on this Mac at /admin.html (npm run dev), and online for any admin (npm run build:admin →
+     the website's admin/). Everything is in the account service (Supabase): only admins can read the inbox or
+     change events, places and users. A few extras only on this Mac: copying across what older apps send to the
+     Mac, and a daily backup in backend/data/backup/. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Easy Nav · admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* the app's look: its greys, purple, rounded buttons and Lexend */
+  :root { color-scheme: light; --bg: #d8d6d0; --surface: #dfddd8; --field: #f1f0ec; --btn: #ebeae6; --btn-edge: #b9b6ae; --ink: #1b1b18; --muted: #55534b; --primary: #6c5ce7; --primary-dark: #4b3fa8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 'Lexend', system-ui, sans-serif; color: var(--ink); background: var(--bg); display: grid; grid-template-columns: minmax(420px, 1fr) 1fr; height: 100vh; -webkit-font-smoothing: antialiased; }
+  aside { overflow-y: auto; padding: 18px 18px 30px; background: var(--surface); box-shadow: 2px 0 12px rgba(0,0,0,.12); z-index: 2; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; color: var(--primary-dark); }
+  h2 { font-size: 1.05rem; margin: 22px 0 8px; }
+  .muted { color: var(--muted); font-size: .85rem; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: .85rem; color: var(--muted); }
+  input, select, textarea { width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--btn-edge); border-radius: 14px; font: inherit; background: var(--field); color: var(--ink); }
+  textarea { min-height: 70px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; min-width: 0; }
+  button { min-height: 46px; padding: 8px 16px; border-radius: 14px; border: 1.5px solid var(--btn-edge); background: var(--btn); color: var(--primary-dark); font: 600 1rem 'Lexend', sans-serif; cursor: pointer; }
+  button.primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 700; }
+  button.danger { color: #c0392b; }
+  .ev { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); margin-bottom: 8px; }
+  .ev.over { opacity: .45; }
+  .ev .em { font-size: 1.6rem; flex: none; }
+  .user-roles { display: flex; gap: 6px; margin-top: 6px; }
+  .user-roles button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
+  .user-roles button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .sh-title { margin: 18px 0 4px; font-size: .95rem; }
+  .sign-note { cursor: pointer; text-decoration: underline; color: var(--primary-dark); }
+  button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--primary); font-size: .85rem; text-decoration: underline; }
+  .fb-img { display: block; max-width: 100%; max-height: 220px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--btn-edge); } /* (a photo sent with feedback: click for full size) */
+  .ev .em-icon svg { width: 26px; height: 26px; color: var(--primary); }
+  .ev .tx { flex: 1; min-width: 0; }
+  .ev b { display: block; }
+  .ev .btns { display: flex; gap: 6px; margin-top: 8px; }
+  .ev .btns button { min-height: 36px; padding: 4px 12px; font-size: .9rem; }
+  #map { height: 100vh; }
+  #status { margin-top: 10px; font-weight: 600; }
+  #results { margin-top: 4px; border-radius: 12px; overflow: hidden; }
+  #results div { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid #e3e1db; background: var(--field); font-size: .9rem; }
+  #results div:hover { background: #e9e5f7; }
+  /* the app's map-style button, and its event icons */
+  /* an empty date box: its dd/mm/yyyy very faint; a date picked shows in full */
+  input[type=date]:not(.filled)::-webkit-datetime-edit { color: #c4c1b9; }
+  input[type=date]:not(.filled)::-webkit-calendar-picker-indicator { opacity: .35; }
+  input::placeholder, textarea::placeholder { color: #c4c1b9; } /* (hint text in a box, e.g. the venue's: very faint) */
+  h1 { display: flex; align-items: center; gap: 10px; }
+  h1 .brand { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .tabs { display: flex; gap: 6px; margin: 10px 0 4px; }
+  /* the sections as cards, like the app's profile tiles: an icon over the word, the chosen one outlined */
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 7px 4px; border-radius: 14px; font-size: .78rem; color: var(--ink); }
+  .tab svg { width: 24px; height: 24px; }
+  .tab.on { background: #ece8f8; color: var(--primary-dark); border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+  .tab span:not(:empty) { position: absolute; top: 5px; right: 6px; }
+  .stats-top { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+  .stats-top div { padding: 10px 12px; border-radius: 14px; background: var(--btn); border: 1.5px solid var(--btn-edge); }
+  .stats-top b { display: block; font-size: 1.4rem; color: var(--primary-dark); }
+  .stats-top small { color: var(--muted); font-size: .78rem; }
+  .chart-switch { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); margin: 6px 0 10px; }
+  .chart-switch button { flex: 1; min-height: 34px; padding: 2px 6px; border: 0; background: none; font-size: .85rem; border-radius: 999px; }
+  .chart-switch button.on { background: #e1dcf2; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding: 18px 4px 0; }
+  .bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: .75rem; color: var(--muted); }
+  .bars i { display: block; width: 100%; max-width: 34px; border-radius: 8px 8px 3px 3px; background: #b7aef0; }
+  .bars div.now i { background: var(--primary); }
+  .bars b { font-size: .75rem; color: var(--ink); margin-bottom: 3px; }
+  #statsPhone { margin-top: 10px; }
+  .phone-row { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 4px; align-items: center; width: 100%; padding: 8px 10px; margin-bottom: 6px; min-height: 0; text-align: left; font-size: .8rem; font-weight: 500; color: var(--ink); }
+  .phone-row b { color: var(--primary-dark); }
+  .phone-row small { display: block; color: var(--muted); font-size: .7rem; }
+  /* (spacing tidied: the cards' words smaller, numbers lighter, more air between things) */
+  .tabs { gap: 8px; margin: 12px 0 10px; }
+  .tab { min-height: 62px; gap: 5px; padding: 8px 2px; font-size: .74rem; letter-spacing: -.1px; }
+  .tab svg { width: 22px; height: 22px; }
+  #statsPhone { margin: 4px 0 12px; min-height: 44px; font-size: .92rem; }
+  .stats-top { gap: 10px; margin: 0 0 16px; }
+  .stats-top div { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .stats-top b { font-size: 1.12rem; font-weight: 600; line-height: 1.2; }
+  .stats-top small { font-size: .74rem; line-height: 1.35; }
+  .chart-switch { margin: 0 0 6px; }
+  .bars { height: 140px; gap: 10px; padding: 22px 6px 0; }
+  .bars b { font-weight: 600; margin-bottom: 4px; }
+  .bars div { gap: 4px; }
+  #tab-stats h2 { margin-top: 22px; }
+  .subtabs { margin: 4px 0 12px; }
+  .subtabs button span:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 3px; border-radius: 999px; background: var(--btn-edge); color: #fff; font-size: .7rem; }
+  .subtabs button #sugCount2:not(:empty) { background: #f2b544; color: #4a3200; }
+  /* the map's + and −, as in the app: a rounded pill at the bottom left, side by side, shown while the map is used */
+  .leaflet-control-zoom.leaflet-bar { border-radius: 14px; overflow: hidden; background: var(--btn); border: 1.5px solid var(--btn-edge); box-shadow: 0 3px 10px rgba(0,0,0,.16); }
+  .leaflet-control-zoom a { width: 40px !important; height: 40px !important; line-height: 40px !important; font-size: 22px !important; background: transparent !important; color: var(--ink) !important; }
+  .leaflet-control-zoom.zoom-on-touch { display: flex; margin: 0 0 22px 12px !important; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+  .leaflet-control-zoom.zoom-on-touch.shown { opacity: 1; visibility: visible; transition: opacity .2s; }
+  .leaflet-control-zoom.zoom-on-touch a { border-bottom: 0 !important; }
+  .leaflet-control-zoom.zoom-on-touch a + a { border-left: 1px solid rgba(0,0,0,.12) !important; }
+  .ev p.reply { margin: 6px 0 0; padding: 6px 10px; border-radius: 10px; background: #ece8f8; color: var(--primary-dark); font-size: .85rem; }
+  .hbar { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: .85rem; }
+  .hbar span:first-child { width: 70px; color: var(--muted); }
+  .hbar i { height: 12px; border-radius: 6px; background: #b7aef0; display: block; }
+  .tab { flex: 1; min-height: 40px; padding: 4px 8px; font-size: .9rem; }
+  .tab.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab span:not(:empty) { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: #f2b544; color: #4a3200; font-size: .75rem; }
+  /* five tabs in the row: smaller words with room on both sides, and every word at the same height (an empty
+     count took a gap below its word) */
+  .tabs { gap: 6px; }
+  .tabs .tab { min-width: 0; padding: 8px 5px; font-size: .72rem; letter-spacing: -.1px; }
+  .tab span:empty { display: none; }
+  .ev.done { opacity: .5; }
+  .ev .state { font-size: .8rem; font-weight: 700; }
+  .ev .state.accepted { color: #2e7d32; } .ev .state.rejected { color: #c0392b; } .ev .state.pending { color: #b26a00; }
+  .ev p { margin: 4px 0 0; white-space: pre-wrap; }
+  .req { color: #c0392b; font-weight: 700; } /* (needed) */
+  #toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2000; padding: 10px 20px; border-radius: 999px; background: #2e7d32; color: #fff; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  #toast.bad { background: #c0392b; }
+  .help-q { display: inline-grid; place-items: center; width: 24px; height: 24px; min-height: 0; margin-left: 6px; padding: 0; vertical-align: middle; border-radius: 50%; font-size: 13px; color: var(--muted); }
+  .help-q.on { background: #e1dcf2; color: var(--primary-dark); }
+  .help-text { padding: 8px 10px; border-radius: 10px; background: var(--btn); }
+  .map-style-toggle { width: 44px; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 14px; border: 1.5px solid var(--btn-edge); background: var(--btn); box-shadow: 0 3px 10px rgba(0,0,0,.16); }
+  .map-style-toggle svg { width: 24px; height: 24px; }
+  .event-pin { position: absolute; left: -13px; top: -13px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e3efe5; border: 1.5px solid #79b487; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+  .event-pin .ei { width: 15px; height: 15px; }
+  .event-pin.ahead { background: #ebeae6; border-color: #c9c6be; box-shadow: 0 1px 2px rgba(0,0,0,.12); } /* (still to come: a pale grey, quieter than one that's on) */
+  .event-pin.ahead .ei { filter: grayscale(1); opacity: .5; }
+  .event-pin { border: 2px solid #aed8b9; background: #d2e2d5; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .event-pin.ahead { border-color: rgba(179,176,168,.75); background: #ebeae6; }
+  /* (events' own colour, as in the app: a soft rose while on, grey while still to come) */
+  .event-pin { background: #f0dde6; border-color: #d7aac0; }
+  .event-pin.ahead { background: #ebeae6; border-color: rgba(179,176,168,.75); }
+  .event-pin.over { opacity: .35; filter: grayscale(1); }
+  .preview-name { position: absolute; left: 16px; top: -12px; white-space: nowrap; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1.5px dashed var(--primary); color: var(--primary-dark); font: 600 .8rem 'Lexend', sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .event-pin.preview { border: 2px dashed var(--primary); background: #fff; }
+  .event-pin.picked { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(108,92,231,.25); }
+</style>
+  <script type="module" crossorigin src="./assets/admin-CF-z9da0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
+</head>
+<body>
+<aside>
+  <h1><img class="brand" src="./icons/logo.svg" alt="" />Easy Nav Admin <button class="help-q" id="helpQ" title="Help" aria-label="Help">?</button></h1>
+  <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
+  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="stats" data-icon="chart">Stats</button><button class="tab" data-tab="users" data-icon="profile">Users</button></div>
+  <!-- the lists come from the account service: signed out, or not the admin, they're empty and this says why -->
+  <p class="muted sign-note" id="signInNote" hidden>Sign in as the admin (Users tab) to see feedback, suggestions, places and stats.</p>
+  <!-- usage totals from phones (monthly totals only: no places or names) -->
+  <section id="tab-stats" hidden>
+    <!-- all phones together, or one phone (anonymous: its random id) -->
+    <select id="statsPhone"><option value="">All devices</option></select>
+    <div id="statsTop" class="stats-top"></div>
+    <div class="chart-switch" id="statsSwitch"><button data-k="trips" class="on">Trips</button><button data-k="km">Distance</button><button data-k="searches">Searches</button><button data-k="phones">Devices</button></div>
+    <div id="statsChart"></div>
+    <div id="statsAllOnly">
+      <h2>Levels</h2><div id="statsLevels"></div>
+      <h2>App versions</h2><div id="statsVersions"></div>
+    </div>
+  </section>
+  <!-- places saved on phones and offered for everyone's map: Accept adds one to the saved places (family.json) -->
+  <section id="tab-places" hidden>
+    <p class="muted" id="plNote"></p>
+    <div id="plList"></div>
+    <!-- the places for everyone (accepted ones): rename or take off -->
+    <h3 class="sh-title">On everyone's map</h3>
+    <p class="muted" id="shNote"></p>
+    <div id="shList"></div>
+  </section>
+  <!-- people with an account (Supabase): mark each as family (gets your homes and routes) or public -->
+  <section id="tab-users" hidden>
+    <div id="usersSignIn">
+      <p class="muted">Sign in with your admin email to see and manage the people with an account.</p>
+      <input id="usersEmail" type="email" placeholder="Your email" autocomplete="email">
+      <div class="row" style="margin-top:8px"><button class="primary" id="usersSend">Send code</button></div>
+      <div id="usersCodeBox" hidden>
+        <input id="usersCode" inputmode="numeric" maxlength="8" placeholder="Code from the email" style="margin-top:8px">
+        <div class="row" style="margin-top:8px"><button class="primary" id="usersVerify">Sign in</button></div>
+      </div>
+      <p class="muted" id="usersMsg"></p>
+    </div>
+    <div id="usersBox" hidden>
+      <p class="muted"><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
+      <p class="muted" id="usersNote"></p>
+      <div id="usersList"></div>
+    </div>
+  </section>
+  <section id="tab-feedback" hidden>
+    <div class="chart-switch subtabs" id="fbTabs"><button data-fb="new" class="on">New <span></span></button><button data-fb="done">Done <span></span></button><button data-fb="archive">Archive <span></span></button></div>
+    <div id="fbList"></div>
+  </section>
+  <section id="tab-events">
+  <p class="muted help-text" id="helpText" hidden>Add or change events for the app. Click the map (or search) to set the venue. Save puts it live: phones get it within the hour, and straight away when someone opens the Events list.</p>
+  <!-- three parts: the events on the list, a new (or changed) one, and the ones people suggested -->
+  <div class="chart-switch subtabs"><button data-sub="active" class="on">Active <span id="activeCount"></span></button><button data-sub="new" id="newTab">New</button><button data-sub="suggest">Suggestions <span id="sugCount2"></span></button></div>
+
+  <div id="sub-active">
+    <div id="list"></div>
+  </div>
+
+  <div id="sub-new" hidden>
+  <h2 id="formTitle">New event</h2>
+  <label>Name <span class="req">*</span></label><input id="name">
+  <div class="row">
+    <div><label>Type</label><select id="type"></select></div>
+    <div><label>Organiser</label><input id="organiser"></div>
+  </div>
+  <label>Venue <span class="req">*</span></label><input id="venue" placeholder="Search a place in Kochi…" autocomplete="off"><div id="results"></div>
+  <div class="row">
+    <div><label>Starts <span class="req">*</span></label><input id="start" type="date"></div>
+    <div><label>Ends</label><input id="end" type="date"></div>
+  </div>
+  <label>Short note</label><textarea id="note"></textarea>
+  <p class="muted" id="where">Venue on the map: not set (click the map)</p>
+  <div class="row"><button class="primary" id="save">Save</button><button id="clear">Close</button></div>
+  <div id="status"></div>
+  </div>
+
+  <div id="sub-suggest" hidden>
+    <p class="muted" id="sugNote"></p>
+    <div id="sugList"></div>
+  </div>
+  <span id="count" hidden>0</span>
+  </section>
+</aside>
+<div id="map"></div>
+<div id="toast" role="status" hidden></div>
+<script>
+  // the help text only when the ? is tapped
+  document.getElementById('helpQ').onclick = (e) => { const t = document.getElementById('helpText'); t.hidden = !t.hidden; e.currentTarget.classList.toggle('on', !t.hidden) }
+</script>
+</body>
+</html>
