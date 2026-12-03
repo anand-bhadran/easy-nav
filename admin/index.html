@@ -51,7 +51,8 @@
   .user-devs .dev-kind.recent svg { width: 18px; height: 18px; opacity: 1; }
   .dev-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
   .dev-switch .dev-kind svg { width: 15px; height: 15px; display: block; }
-  #guestBox { margin-top: 14px; opacity: .85; }
+  #guestBox { margin-top: 12px; }
+  .guest-count { font-size: .8rem; padding: 8px 12px; border: 1px dashed var(--btn-edge); border-radius: 12px; }
   .guest-row { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border: 1px dashed var(--btn-edge); border-radius: 12px; margin-bottom: 6px; font-size: .85rem; }
   .guest-row .dev-kind svg { width: 16px; height: 16px; display: block; }
   .guest-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -285,7 +286,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-CjWWKjgu.js"></script>
+  <script type="module" crossorigin src="./assets/admin-D_6Eogs2.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -335,7 +336,7 @@
         <div class="us-bar"><div class="chart-switch subtabs" id="usTabs"><button data-us="active" class="on">Active <span id="usActiveN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button></div><button class="link add-user stats-all" id="statsAllOpen" type="button">📊 Stats for everyone</button><button class="link add-user" id="addUserOpen" type="button">+ Add new user</button></div>
         <div id="us-active"><div id="usersList"></div>
           <!-- devices used without an account: quieter, under the people -->
-          <div id="guestBox" hidden><p class="sw-label">Devices without an account</p><div id="guestList"></div></div>
+          <div id="guestBox" hidden><p class="muted guest-count" id="guestCount"></p></div>
         </div>
         <div id="us-pending" hidden>
           <p class="muted" id="pendingNote"></p>
