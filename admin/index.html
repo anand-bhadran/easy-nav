@@ -139,8 +139,31 @@
   .preview-name { position: absolute; left: 16px; top: -12px; white-space: nowrap; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1.5px dashed var(--primary); color: var(--primary-dark); font: 600 .8rem 'Lexend', sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
   .event-pin.preview { border: 2px dashed var(--primary); background: #fff; }
   .event-pin.picked { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(108,92,231,.25); }
+  /* the phone: the panel takes the screen; the map opens over it (the Map button, a Map on a card, or setting a
+     venue) and Back closes it. On a bigger screen none of this shows: panel and map side by side */
+  .map-fab, .map-back, .phone-only { display: none; }
+  @media (max-width: 760px) {
+    body { display: block; height: auto; }
+    aside { min-height: 100vh; overflow: visible; box-shadow: none; padding: 14px 12px 96px; }
+    #map { position: fixed; inset: 0; height: auto; z-index: 1500; visibility: hidden; }
+    body.map-open #map { visibility: visible; }
+    .map-fab { display: flex; align-items: center; gap: 6px; position: fixed; right: 16px; bottom: 18px; z-index: 1000; border-radius: 999px; padding: 8px 18px; background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+    .map-fab svg { width: 20px; height: 20px; }
+    body.map-open .map-fab { display: none; }
+    body.map-open .map-back { display: block; position: fixed; top: 12px; right: 12px; z-index: 1600; border-radius: 999px; background: var(--surface); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+    .phone-only { display: inline-flex; align-items: center; }
+    h1 { font-size: 1.2rem; }
+    h1 .brand { width: 30px; height: 30px; }
+    .tabs { gap: 5px; }
+    .tabs .tab { min-height: 56px; padding: 6px 2px; font-size: .64rem; letter-spacing: -.2px; }
+    .tabs .tab svg { width: 20px; height: 20px; }
+    .tab span:not(:empty) { top: 3px; right: 3px; min-width: 18px; padding: 0 4px; font-size: .68rem; }
+    .ev { padding: 10px; gap: 10px; }
+    .ev .btns { flex-wrap: wrap; }
+    .phone-row { font-size: .72rem; padding: 8px 6px; }
+  }
 </style>
-  <script type="module" crossorigin src="./assets/admin-CF-z9da0.js"></script>
+  <script type="module" crossorigin src="./assets/admin-SU0UVHmc.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <body>
@@ -216,6 +239,7 @@
   </div>
   <label>Short note</label><textarea id="note"></textarea>
   <p class="muted" id="where">Venue on the map: not set (click the map)</p>
+  <button class="phone-only" id="pickOnMap" type="button">Set the venue on the map</button>
   <div class="row"><button class="primary" id="save">Save</button><button id="clear">Close</button></div>
   <div id="status"></div>
   </div>
@@ -228,6 +252,8 @@
   </section>
 </aside>
 <div id="map"></div>
+<button class="map-fab" id="mapOpen" type="button" aria-label="Open the map">Map</button>
+<button class="map-back" id="mapClose" type="button">← Back</button>
 <div id="toast" role="status" hidden></div>
 <script>
   // the help text only when the ? is tapped
