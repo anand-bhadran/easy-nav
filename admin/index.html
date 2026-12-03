@@ -103,7 +103,7 @@
   .subtabs { margin: 4px 0 12px; }
   .subtabs button span:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 3px; border-radius: 999px; background: var(--btn-edge); color: #fff; font-size: .7rem; }
   .subtabs button #sugCount2:not(:empty) { background: #f2b544; color: #4a3200; }
-  .subtabs button #usPendingN:not(:empty) { background: #f2b544; color: #4a3200; }
+  .subtabs button #plPendingN:not(:empty), .subtabs button #usPendingN:not(:empty) { background: #f2b544; color: #4a3200; }
   /* the map's + and −, as in the app: a rounded pill at the bottom left, side by side, shown while the map is used */
   .leaflet-control-zoom.leaflet-bar { border-radius: 14px; overflow: hidden; background: var(--btn); border: 1.5px solid var(--btn-edge); box-shadow: 0 3px 10px rgba(0,0,0,.16); }
   .leaflet-control-zoom a { width: 40px !important; height: 40px !important; line-height: 40px !important; font-size: 22px !important; background: transparent !important; color: var(--ink) !important; }
@@ -175,7 +175,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-Cp6eTXHC.js"></script>
+  <script type="module" crossorigin src="./assets/admin-c3sl7fzP.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <body>
@@ -213,14 +213,18 @@
   </section>
   <!-- places saved on phones and offered for everyone's map: Accept adds one to the saved places (family.json) -->
   <section id="tab-places" hidden>
+    <!-- places offered from phones in three parts, like Feedback: Pending · Done (accepted) · Archived (rejected) -->
+    <div class="chart-switch subtabs" id="plTabs"><button data-pl="pending" class="on">Pending <span id="plPendingN"></span></button><button data-pl="done">Done <span id="plDoneN"></span></button><button data-pl="archive">Archived <span id="plArchiveN"></span></button></div>
     <p class="muted" id="plNote"></p>
     <div id="plList"></div>
-    <!-- the places for everyone (accepted ones): rename or take off -->
-    <h3 class="sh-title">On everyone's map</h3>
-    <p class="muted" id="shNote"></p>
-    <div id="shList"></div>
+    <!-- (in Done) the places for everyone: rename or take off -->
+    <div id="plShared" hidden>
+      <h3 class="sh-title">On everyone's map</h3>
+      <p class="muted" id="shNote"></p>
+      <div id="shList"></div>
+    </div>
   </section>
-  <!-- people with an account (Supabase): mark each as family (gets your homes and routes) or public -->
+  <!-- people with an account (Supabase): their role (Admin or General) and the Family tag -->
   <section id="tab-users" hidden>
     <div id="usersBox">
       <p class="muted" id="usersNote"></p>
