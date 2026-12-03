@@ -35,7 +35,10 @@
   .user-roles button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
   .user-roles button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
   .sh-title { margin: 18px 0 4px; font-size: .95rem; }
-  .sign-note { cursor: pointer; text-decoration: underline; color: var(--primary-dark); }
+  .sign-in-card { margin: 10px 0 4px; padding: 12px; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); }
+  .sign-in-card p.muted:first-child { margin-top: 0; }
+  .account-line { margin: 2px 0 0; font-size: .85rem; }
+  .sign-note { color: #8a5a00; }
   button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--primary); font-size: .85rem; text-decoration: underline; }
   .fb-img { display: block; max-width: 100%; max-height: 220px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--btn-edge); } /* (a photo sent with feedback: click for full size) */
   .ev .em-icon svg { width: 26px; height: 26px; color: var(--primary); }
@@ -166,7 +169,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-SU0UVHmc.js"></script>
+  <script type="module" crossorigin src="./assets/admin-DQZqXLOG.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <body>
@@ -174,8 +177,20 @@
   <h1><img class="brand" src="./icons/logo.svg" alt="" />Easy Nav Admin <button class="help-q" id="helpQ" title="Help" aria-label="Help">?</button><a class="app-link" href="https://anand-bhadran.github.io/easy-nav/app/" target="_blank" rel="noopener" title="Open the Easy Nav web app">Web app ↗</a></h1>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
   <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="stats" data-icon="chart">Stats</button><button class="tab" data-tab="users" data-icon="profile">Users</button></div>
-  <!-- the lists come from the account service: signed out, or not the admin, they're empty and this says why -->
-  <p class="muted sign-note" id="signInNote" hidden>Sign in as the admin (Users tab) to see feedback, suggestions, places and stats.</p>
+  <!-- signing in, at the top: signed out, the form (a code comes to the email); signed in, who it is and Sign out -->
+  <div id="usersSignIn" class="sign-in-card" hidden>
+    <p class="muted">Sign in with your admin email to manage events, places, feedback and users.</p>
+    <input id="usersEmail" type="email" placeholder="Your email" autocomplete="email">
+    <div class="row" style="margin-top:8px"><button class="primary" id="usersSend">Send code</button></div>
+    <div id="usersCodeBox" hidden>
+      <input id="usersCode" inputmode="numeric" maxlength="8" placeholder="Code from the email" autocomplete="one-time-code" style="margin-top:8px">
+      <div class="row" style="margin-top:8px"><button class="primary" id="usersVerify">Sign in</button></div>
+    </div>
+    <p class="muted" id="usersMsg"></p>
+  </div>
+  <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
+  <!-- signed in, but not an admin: the lists stay empty and this says why -->
+  <p class="muted sign-note" id="signInNote" hidden>This account isn't an admin yet: an admin can make it one in Users.</p>
   <!-- usage totals from phones (monthly totals only: no places or names) -->
   <section id="tab-stats" hidden>
     <!-- all phones together, or one phone (anonymous: its random id) -->
@@ -199,18 +214,7 @@
   </section>
   <!-- people with an account (Supabase): mark each as family (gets your homes and routes) or public -->
   <section id="tab-users" hidden>
-    <div id="usersSignIn">
-      <p class="muted">Sign in with your admin email to see and manage the people with an account.</p>
-      <input id="usersEmail" type="email" placeholder="Your email" autocomplete="email">
-      <div class="row" style="margin-top:8px"><button class="primary" id="usersSend">Send code</button></div>
-      <div id="usersCodeBox" hidden>
-        <input id="usersCode" inputmode="numeric" maxlength="8" placeholder="Code from the email" style="margin-top:8px">
-        <div class="row" style="margin-top:8px"><button class="primary" id="usersVerify">Sign in</button></div>
-      </div>
-      <p class="muted" id="usersMsg"></p>
-    </div>
-    <div id="usersBox" hidden>
-      <p class="muted"><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
+    <div id="usersBox">
       <p class="muted" id="usersNote"></p>
       <div id="usersList"></div>
     </div>
