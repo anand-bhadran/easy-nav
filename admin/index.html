@@ -103,6 +103,7 @@
   .subtabs { margin: 4px 0 12px; }
   .subtabs button span:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 3px; border-radius: 999px; background: var(--btn-edge); color: #fff; font-size: .7rem; }
   .subtabs button #sugCount2:not(:empty) { background: #f2b544; color: #4a3200; }
+  .subtabs button #usPendingN:not(:empty) { background: #f2b544; color: #4a3200; }
   /* the map's + and −, as in the app: a rounded pill at the bottom left, side by side, shown while the map is used */
   .leaflet-control-zoom.leaflet-bar { border-radius: 14px; overflow: hidden; background: var(--btn); border: 1.5px solid var(--btn-edge); box-shadow: 0 3px 10px rgba(0,0,0,.16); }
   .leaflet-control-zoom a { width: 40px !important; height: 40px !important; line-height: 40px !important; font-size: 22px !important; background: transparent !important; color: var(--ink) !important; }
@@ -174,7 +175,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-HPVPBZBM.js"></script>
+  <script type="module" crossorigin src="./assets/admin-Cp6eTXHC.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <body>
@@ -223,17 +224,28 @@
   <section id="tab-users" hidden>
     <div id="usersBox">
       <p class="muted" id="usersNote"></p>
-      <div id="usersList"></div>
-      <!-- adding someone before they've signed in: they get the role the first time they sign in (supabase/invites.sql) -->
-      <div id="inviteBox" hidden>
-        <h3 class="sh-title">Add someone</h3>
-        <p class="muted">Pick Admin, Family, both or neither (a general user). They get it the first time they sign in with this email (in the app or here), with the code that comes to it.</p>
-        <input id="inviteEmail" type="email" placeholder="Their email" autocomplete="off">
-        <div class="row" style="margin-top:8px"><input id="inviteFirst" placeholder="First name (optional)" autocomplete="off" maxlength="40"><input id="inviteLast" placeholder="Last name (optional)" autocomplete="off" maxlength="40"></div>
-        <div id="inviteTags"></div>
-        <div class="row" style="margin-top:8px"><button class="primary" id="inviteAdd" type="button">Add</button></div>
-        <p class="muted" id="inviteNote"></p>
-        <div id="inviteList"></div>
+      <!-- three parts: Active (people with an account) · New (added, waiting to sign in; Add someone at the end) ·
+           Pending (an Admin or Family tag waiting for the super admin) -->
+      <div id="usSections" hidden>
+        <div class="chart-switch subtabs" id="usTabs"><button data-us="active" class="on">Active <span id="usActiveN"></span></button><button data-us="new">New <span id="usNewN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button></div>
+        <div id="us-active"><div id="usersList"></div></div>
+        <div id="us-new" hidden>
+          <p class="muted" id="inviteNote"></p>
+          <div id="inviteList"></div>
+          <!-- adding someone before they've signed in: they get it the first time they sign in (supabase/invites.sql) -->
+          <div id="inviteBox">
+            <h3 class="sh-title">Add someone</h3>
+            <p class="muted">Pick Admin, Family, both or neither (a general user). They get it the first time they sign in with this email (in the app or here), with the code that comes to it.</p>
+            <input id="inviteEmail" type="email" placeholder="Their email" autocomplete="off">
+            <div class="row" style="margin-top:8px"><input id="inviteFirst" placeholder="First name (optional)" autocomplete="off" maxlength="40"><input id="inviteLast" placeholder="Last name (optional)" autocomplete="off" maxlength="40"></div>
+            <div id="inviteTags"></div>
+            <div class="row" style="margin-top:8px"><button class="primary" id="inviteAdd" type="button">Add</button></div>
+          </div>
+        </div>
+        <div id="us-pending" hidden>
+          <p class="muted" id="pendingNote"></p>
+          <div id="pendingList"></div>
+        </div>
       </div>
     </div>
   </section>
