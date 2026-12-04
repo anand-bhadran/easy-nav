@@ -523,7 +523,7 @@
   <p class="muted help-text" id="helpText" hidden>Add or change events for the app: "+ Add event" (or Edit) opens the form. Click the map (or search) to set the venue. Save puts it live: phones get it within the hour, and straight away when someone opens the Events list.</p>
   <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Archive (finished events, rejected suggestions);
        the form (a new event, a change, a suggestion being accepted) opens in their place -->
-  <div class="chart-switch subtabs"><button data-sub="active" class="on">Active <span id="activeCount"></span></button><button data-sub="suggest">Suggestions <span id="sugCount2"></span></button><button data-sub="archive">Archive</button><button data-sub="auto">Auto</button></div>
+  <div class="chart-switch subtabs"><button data-sub="active" class="on">Active <span id="activeCount"></span></button><button data-sub="suggest">Suggestions <span id="sugCount2"></span></button><button data-sub="archive">Archive</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
   <div class="city-bar" id="cityBar" hidden></div>
 
   <div id="sub-active">
