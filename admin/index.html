@@ -275,11 +275,14 @@
   h1 .app-link { margin-left: auto; padding: 6px 12px; border: 1.5px solid var(--btn-edge); border-radius: 999px; background: var(--btn); color: var(--primary-dark); font-size: .8rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
   h1 .app-link:hover { border-color: var(--primary); }
   /* ↻ Refresh: loads what's new without leaving the tab you're on (spins while it loads) */
-  h1 .refresh-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; min-height: 0; margin-left: auto; padding: 0; border: 1.5px solid var(--btn-edge); border-radius: 50%; background: var(--btn); color: var(--primary-dark); font-size: 17px; line-height: 1; }
+  h1 .refresh-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 30px; height: 30px; min-height: 0; margin-left: auto; padding: 0; border: 1.5px solid var(--btn-edge); border-radius: 50%; background: var(--btn); color: var(--primary-dark); line-height: 0; }
+  h1 .refresh-btn svg { display: block; }
+  h1 .refresh-btn:focus { outline: none; }
+  h1 .refresh-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   h1 .refresh-btn:hover { border-color: var(--primary); }
   h1 .refresh-btn.spin { animation: refresh-spin .8s linear infinite; }
   @keyframes refresh-spin { to { transform: rotate(360deg); } }
-  h1 .refresh-btn + .app-link { margin-left: 8px; }
+  h1 .refresh-btn + .app-link { margin-left: -2px; box-sizing: border-box; height: 30px; display: inline-flex; align-items: center; }
   body.locked h1 .refresh-btn { display: none; }
   /* locked (nobody signed in as an admin): the title and the sign-in card, in the middle — no tabs, lists or map */
   body.locked { display: block; }
@@ -328,7 +331,7 @@
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
 <body class="locked">
 <aside>
-  <h1><img class="brand" src="./icons/logo.svg" alt="" />Easy Nav Admin <button class="help-q" id="helpQ" title="Help" aria-label="Help">?</button><button class="refresh-btn" id="refreshBtn" title="Refresh: load anything new, staying where you are" aria-label="Refresh">↻</button><a class="app-link" href="https://anand-bhadran.github.io/easy-nav/app/" target="_blank" rel="noopener" title="Open the Easy Nav web app">Web app ↗</a></h1>
+  <h1><img class="brand" src="./icons/logo.svg" alt="" />Easy Nav Admin <button class="help-q" id="helpQ" title="Help" aria-label="Help">?</button><button class="refresh-btn" id="refreshBtn" title="Refresh: load anything new, staying where you are" aria-label="Refresh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg></button><a class="app-link" href="https://anand-bhadran.github.io/easy-nav/app/" target="_blank" rel="noopener" title="Open the Easy Nav web app">Web app ↗</a></h1>
   <!-- who's signed in, on every page: just under the title -->
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
