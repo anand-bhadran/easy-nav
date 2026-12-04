@@ -331,9 +331,12 @@
   .sql-out th, .sql-out td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line, #e5e5e5); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
   .sql-out th { position: sticky; top: 0; background: var(--field); }
   .sql-err { color: #c0392b; }
+  .sql-recent-link { font-weight: 600; white-space: nowrap; }
+  dialog.sql-pop { width: min(560px, calc(100vw - 32px)); max-height: 85vh; }
+  dialog.sql-pop .sql-recent { max-height: calc(85vh - 90px); overflow-y: auto; }
   .auto-run-msg { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--field); font-size: .88rem; font-weight: 600; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-BQphCyZO.js"></script>
+  <script type="module" crossorigin src="./assets/admin-CDxdZqqa.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -479,8 +482,13 @@
   <section id="tab-sql" hidden>
     <p class="muted">Look up anything in our data. Read-only: queries can look, never change.</p>
     <textarea id="sqlBox" class="sql-box" rows="5" spellcheck="false" placeholder="select * from profiles limit 20"></textarea>
-    <div class="sql-bar"><button class="primary" id="sqlRun" type="button">Run</button><span class="muted" id="sqlMsg"></span></div>
-    <div class="sql-recent" id="sqlRecent"></div>
+    <div class="sql-bar"><button class="primary" id="sqlRun" type="button">Run</button><button class="link sql-recent-link" id="sqlRecentOpen" type="button" hidden>🕘 Recent</button><span class="muted" id="sqlMsg"></span></div>
+    <!-- the recent queries (up to 20, the same on every device), in a pop-up -->
+    <dialog id="sqlRecentPop" class="pop sql-pop">
+      <button class="pop-x" id="sqlRecentClose" type="button" aria-label="Close" title="Close">×</button>
+      <h3 class="sh-title">Recent queries</h3>
+      <div class="sql-recent" id="sqlRecent"></div>
+    </dialog>
     <div class="sql-out" id="sqlOut"></div>
   </section>
   <section id="tab-feedback" hidden>
