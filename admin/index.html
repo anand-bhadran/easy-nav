@@ -352,7 +352,7 @@
   dialog.sql-pop .sql-recent { max-height: calc(85vh - 90px); overflow-y: auto; }
   .auto-run-msg { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--field); font-size: .88rem; font-weight: 600; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-D0ENWX5l.js"></script>
+  <script type="module" crossorigin src="./assets/admin-ClvL7Zv5.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -523,10 +523,10 @@
   <p class="muted help-text" id="helpText" hidden>Add or change events for the app: "+ Add event" (or Edit) opens the form. Click the map (or search) to set the venue. Save puts it live: phones get it within the hour, and straight away when someone opens the Events list.</p>
   <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Archive (finished events, rejected suggestions);
        the form (a new event, a change, a suggestion being accepted) opens in their place -->
-  <div class="chart-switch subtabs"><button data-sub="active" class="on">Active <span id="activeCount"></span></button><button data-sub="suggest">Suggestions <span id="sugCount2"></span></button><button data-sub="archive">Archive</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
+  <div class="chart-switch subtabs"><button data-sub="suggest" class="on">Suggestions <span id="sugCount2"></span></button><button data-sub="active">Active <span id="activeCount"></span></button><button data-sub="archive">Archive</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
   <div class="city-bar" id="cityBar" hidden></div>
 
-  <div id="sub-active">
+  <div id="sub-active" hidden>
     <div class="us-bar ev-bar"><span></span><button class="primary sug-all" id="addEventOpen" type="button">+ Add event</button></div>
     <div id="list"></div>
   </div>
@@ -550,7 +550,7 @@
   <div id="status"></div>
   </div>
 
-  <div id="sub-suggest" hidden>
+  <div id="sub-suggest">
     <div class="sug-bar"><p class="muted" id="sugNote"></p><button class="primary sug-all" id="addEventOpen2" type="button">+ Add event</button><button class="primary sug-all" id="sugAll" type="button" hidden></button></div>
     <div id="sugList"></div>
   </div>
