@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T15:26:16.722Z",
+  "updatedAt": "2026-12-03T07:02:57.297Z",
   "events": [
     {
       "id": "e1796135517030",
@@ -35,6 +35,18 @@
       "end": "2027-01-20",
       "organiser": "Drive Association",
       "note": "music fest by abc"
+    },
+    {
+      "id": "e1796281377289",
+      "name": "Forum Fiesta (test)",
+      "type": "shopping",
+      "venue": "Forum Thomsun Mall",
+      "lat": 9.944061,
+      "lng": 76.316785,
+      "start": "2026-12-03",
+      "end": "2026-12-31",
+      "organiser": "FT Group",
+      "note": "A shopping spree. Test event. updated. ignore pls. thanks to contributor. test"
     }
   ]
 }
