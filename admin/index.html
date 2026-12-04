@@ -133,6 +133,7 @@
   /* a row's tags (read-only): filled when on (Admin, Family), outlined grey for Public */
   .chip { display: inline-flex; align-items: center; padding: 3px 10px; border: 1.5px solid var(--btn-edge); border-radius: 999px; color: var(--muted); font-size: .8rem; font-weight: 600; }
   .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chip.on.chip-admin { background: #0f766e; border-color: #0f766e; } /* (Admin in teal, apart from Family's purple) */
   /* the pop-ups' Role and Tag switches */
   .sw-label { margin: 12px 0 4px; font-size: .8rem; font-weight: 600; color: var(--muted); }
   dialog.pop .chart-switch { margin: 0; }
@@ -190,9 +191,13 @@
   .city-bar button { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line, #ddd); background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
   .city-bar button.on { background: var(--primary, #6c5ce7); border-color: transparent; color: #fff; }
   .city-bar button span { opacity: .7; margin-left: 3px; }
-  .chart-switch { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); margin: 6px 0 10px; }
-  .chart-switch button { flex: 1; min-height: 34px; padding: 2px 6px; border: 0; background: none; font-size: .85rem; border-radius: 999px; }
-  .chart-switch button.on { background: #e1dcf2; }
+  /* the switches as in the app's Usage / Settings one: a light track with a thin edge, bold words, the chosen side in
+     soft lavender with a faint purple ring (the keyboard's outline only, not after a click) */
+  .chart-switch { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); box-shadow: inset 0 0 0 1px #c5c3bc; margin: 6px 0 10px; }
+  .chart-switch button { flex: 1; min-height: 44px; padding: 2px 10px; border: 0; background: none; font-size: 1rem; font-weight: 700; color: var(--muted); border-radius: 999px; }
+  .chart-switch button.on { background: #e1dcf2; color: var(--primary-dark); box-shadow: 0 0 0 1px rgba(108,92,231,.25); }
+  .chart-switch button:focus { outline: none; }
+  .chart-switch button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding: 18px 4px 0; }
   .bars div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: .75rem; color: var(--muted); }
   .bars i { display: block; width: 100%; max-width: 34px; border-radius: 8px 8px 3px 3px; background: #b7aef0; }
@@ -352,7 +357,7 @@
   dialog.sql-pop .sql-recent { max-height: calc(85vh - 90px); overflow-y: auto; }
   .auto-run-msg { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--field); font-size: .88rem; font-weight: 600; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-ClvL7Zv5.js"></script>
+  <script type="module" crossorigin src="./assets/admin-3UgE_Nlo.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
