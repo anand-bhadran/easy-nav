@@ -149,6 +149,10 @@
   button.link { min-height: 0; padding: 0; border: 0; background: none; color: var(--primary); font-size: .85rem; text-decoration: underline; }
   .fb-img { display: block; max-width: 100%; max-height: 220px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--btn-edge); } /* (a photo sent with feedback: click for full size) */
   .ev .em-icon svg { width: 26px; height: 26px; color: var(--primary); }
+  /* a person's icon in Users: the round 👤 with their first letter at its lower right, as on the app's 👤 button */
+  .ev .user-avatar { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--btn, #efeaf8); box-shadow: inset 0 0 0 1px var(--btn-edge, #ddd); }
+  .ev .user-avatar svg { width: 24px; height: 24px; }
+  .ev .user-initial { position: absolute; right: 3px; bottom: 3px; padding: 0 2px; border-radius: 4px; background: var(--btn, #efeaf8); color: var(--primary); font: 800 .62rem/1.1 'Lexend', sans-serif; }
   .ev .tx { flex: 1; min-width: 0; }
   .ev b { display: block; }
   .ev .btns { display: flex; gap: 6px; margin-top: 8px; }
@@ -291,7 +295,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-HtAQXGrO.js"></script>
+  <script type="module" crossorigin src="./assets/admin-Batc7PbM.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
