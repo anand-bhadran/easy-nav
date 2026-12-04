@@ -294,8 +294,17 @@
     .ev .btns { flex-wrap: wrap; }
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
+  .sql-box { width: 100%; box-sizing: border-box; font: .82rem/1.4 ui-monospace, Menlo, monospace; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line, #ddd); background: var(--field); color: inherit; resize: vertical; }
+  .sql-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  .sql-recent { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .sql-recent button { min-height: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: .74rem ui-monospace, Menlo, monospace; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line, #ddd); background: var(--field); color: inherit; cursor: pointer; }
+  .sql-out { overflow: auto; max-height: 60vh; border-radius: 12px; }
+  .sql-out table { border-collapse: collapse; font-size: .78rem; min-width: 100%; }
+  .sql-out th, .sql-out td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line, #e5e5e5); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+  .sql-out th { position: sticky; top: 0; background: var(--field); }
+  .sql-err { color: #c0392b; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-C70nLvrL.js"></script>
+  <script type="module" crossorigin src="./assets/admin-DIz_AlhO.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -305,7 +314,7 @@
   <!-- who's signed in, on every page: just under the title -->
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
-  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button></div>
+  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button></div>
   <!-- signing in, at the top: signed out, the form (a code comes to the email); signed in, who it is and Sign out -->
   <div id="usersSignIn" class="sign-in-card" hidden>
     <p class="muted">Sign in with your admin email to manage events, places, feedback and users.</p>
@@ -437,6 +446,13 @@
       <p class="sys-key"><span class="k-saved"></span> keeps data &nbsp; <span class="k-look"></span> only looked up &nbsp; <span class="k-local"></span> never leaves the phone</p>
       <div class="sys-note" id="sysNote"><b>Tap a box</b> to see what's kept there, who can see it and where it goes.</div>
     </div>
+  </section>
+  <section id="tab-sql" hidden>
+    <p class="muted">Look up anything in our data. Read-only: queries can look, never change.</p>
+    <textarea id="sqlBox" class="sql-box" rows="5" spellcheck="false" placeholder="select * from profiles limit 20"></textarea>
+    <div class="sql-bar"><button class="primary" id="sqlRun" type="button">Run</button><span class="muted" id="sqlMsg"></span></div>
+    <div class="sql-recent" id="sqlRecent"></div>
+    <div class="sql-out" id="sqlOut"></div>
   </section>
   <section id="tab-feedback" hidden>
     <div class="us-bar"><div class="chart-switch subtabs" id="fbTabs"><button data-fb="new" class="on">New <span></span></button><button data-fb="done">Done <span></span></button><button data-fb="archive">Archive <span></span></button></div><button class="link add-user" id="fbAddOpen" type="button">+ Add feedback</button></div>
