@@ -295,7 +295,7 @@
     .phone-row { font-size: .72rem; padding: 8px 6px; }
   }
 </style>
-  <script type="module" crossorigin src="./assets/admin-Batc7PbM.js"></script>
+  <script type="module" crossorigin src="./assets/admin-C70nLvrL.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -352,6 +352,9 @@
           <div id="pendingList"></div>
           <p class="muted" id="inviteNote"></p>
           <div id="inviteList"></div>
+          <!-- a code asked for (that makes the account) but never signed in: a mistyped email, say (supabase/unused-accounts.sql) -->
+          <p class="muted" id="unusedNote" hidden></p>
+          <div id="unusedList"></div>
         </div>
       </div>
       <!-- adding someone before they've signed in: they get it the first time they sign in (supabase/invites.sql) -->
