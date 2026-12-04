@@ -224,9 +224,9 @@
   .subtabs { margin: 4px 0 12px; }
   .subtabs button span:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 3px; border-radius: 999px; background: var(--btn-edge); color: #fff; font-size: .7rem; }
   .subtabs button #sugCount2:not(:empty) { background: #f2b544; color: #4a3200; }
-  /* the Events tab's count: quieter than the others (new suggestions come in every week) */
-  .tab #sugCount:not(:empty) { background: #e4e0f0; color: var(--muted); }
-  .tab.on #sugCount:not(:empty) { background: rgba(255,255,255,.22); color: #fff; }
+  /* the counts on Feedback, Places and Users: a soft purple, still easy to see but quieter than Events' yellow */
+  .tab:not([data-tab="events"]) span:not(:empty) { background: #d6cff5; color: var(--primary-dark); }
+  .tab.on:not([data-tab="events"]) span:not(:empty) { background: rgba(255,255,255,.88); color: var(--primary-dark); }
   /* Suggestions: the note, and "Accept all" on the right */
   .sug-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
   .sug-bar p { margin: 0; flex: 1; }
