@@ -301,15 +301,19 @@
   }
   .sql-box { width: 100%; box-sizing: border-box; font: .82rem/1.4 ui-monospace, Menlo, monospace; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line, #ddd); background: var(--field); color: inherit; resize: vertical; }
   .sql-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
-  .sql-recent { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .sql-recent button { min-height: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: .74rem ui-monospace, Menlo, monospace; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line, #ddd); background: var(--field); color: inherit; cursor: pointer; }
+  .sql-recent { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+  .sql-recent-head { display: flex; justify-content: space-between; align-items: center; }
+  .sql-q { display: flex; align-items: stretch; gap: 4px; }
+  .sql-q button { min-height: 0; border-radius: 10px; border: 1px solid var(--btn-edge); background: var(--field); color: inherit; cursor: pointer; }
+  .sql-q-text { flex: 1; min-width: 0; padding: 5px 9px; text-align: left; font: .74rem/1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sql-q-btn { flex: none; width: 36px; padding: 0; font-size: .85rem; }
   .sql-out { overflow: auto; max-height: 60vh; border-radius: 12px; }
   .sql-out table { border-collapse: collapse; font-size: .78rem; min-width: 100%; }
   .sql-out th, .sql-out td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line, #e5e5e5); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
   .sql-out th { position: sticky; top: 0; background: var(--field); }
   .sql-err { color: #c0392b; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-egDg0gKi.js"></script>
+  <script type="module" crossorigin src="./assets/admin-spkSk-46.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
