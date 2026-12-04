@@ -331,6 +331,9 @@ h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .join-addr{padding:6px 10px 8px;font-size:13.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:4px;word-break:break-all}
 .join-act{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;border:0;background:none;color:var(--text);font:700 14.5px var(--body);text-decoration:none;cursor:pointer;text-align:left}
 .join-act:hover{background:#f4f1ff;color:var(--purple)}
+.get-app{flex-basis:100%;margin-top:6px;padding-top:24px;border-top:1px solid rgba(255,255,255,.3)}
+.get-title{margin:0 0 12px;font-weight:700;color:#fff}
+.get-note{margin:12px 0 0;font-size:14.5px;color:rgba(255,255,255,.85);max-width:40rem}
 footer{border-top:1px solid var(--line);background:#fff;padding:30px 0;font-size:15px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 footer a{color:var(--muted);text-decoration:none}
@@ -699,12 +702,20 @@ footer a:hover{color:var(--purple)}
       </div>
       <a class="btn btn-ghost" href="https://www.linkedin.com/company/easy-nav/" target="_blank" rel="noopener">Easy Nav on LinkedIn</a>
     </div>
+    <div class="get-app">
+      <p class="get-title">Already invited?</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="download/EasyNav.apk" download>Download for Android (APK)</a>
+        <a class="btn btn-ghost" href="app/" target="_blank" rel="noopener">Open the web app</a>
+      </div>
+      <p class="get-note">The Android app isn't on the Play Store yet: your phone will ask once to allow installing it. Sign in with the email you were invited with.</p>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span><strong style="color:var(--text)">Easy Nav</strong> — Your map. Your way. · Made by <a class="maker" href="https://anand-bhadran.github.io/" target="_blank" rel="noopener"><img src="maker.jpg" width="24" height="24" alt="">Anand Bhadran</a></span>
+    <span><strong style="color:var(--text)">Easy Nav</strong> — Your map. Your way.</span>
     <span><a href="https://www.linkedin.com/company/easy-nav/" target="_blank" rel="noopener">LinkedIn</a> · © 2026</span>
     <span class="credits">Map data © OpenStreetMap contributors · Street map by OpenFreeMap · Satellite imagery © Esri</span>
   </div>
