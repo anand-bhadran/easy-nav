@@ -46,7 +46,7 @@
   /* (the switch fills the row like the other cards' switches; the link sits at its end, or under it when narrow) */
   .us-bar .subtabs { flex: 1 1 100%; }
   .us-bar .add-user { margin-left: auto; } /* (always on its own line, under the switch, at the right) */
-  .us-bar .stats-all { margin-left: 0; margin-right: auto; } /* (Stats for everyone: the same line, at the left) */
+  .us-bar .users-add { margin-left: 0; } /* (Stats for everyone, then + Add new user, together at the right) */
   dialog.stats-pop { width: min(560px, calc(100vw - 32px)); max-height: 90vh; }
   /* (ids: so these win over the pop-ups' general switch spacing) */
   #statsPop .chart-switch { margin: 0 0 10px; }
@@ -168,6 +168,11 @@
   #results { margin-top: 4px; border-radius: 12px; overflow: hidden; }
   #results div { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid #e3e1db; background: var(--field); font-size: .9rem; }
   #results div:hover { background: #e9e5f7; }
+  .pl-results { margin-top: 4px; border-radius: 12px; overflow: hidden; }
+  .pl-results div { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid #e3e1db; background: var(--field); font-size: .9rem; }
+  .pl-results div:hover { background: #e9e5f7; }
+  .pl-add-map { height: 260px; border-radius: 14px; overflow: hidden; margin-top: 4px; }
+  #plAdd { width: min(560px, 94vw); }
   /* the app's map-style button, and its event icons */
   /* an empty date box: its dd/mm/yyyy very faint; a date picked shows in full */
   input[type=date]:not(.filled)::-webkit-datetime-edit { color: #c4c1b9; }
@@ -357,7 +362,7 @@
   dialog.sql-pop .sql-recent { max-height: calc(85vh - 90px); overflow-y: auto; }
   .auto-run-msg { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--field); font-size: .88rem; font-weight: 600; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-3UgE_Nlo.js"></script>
+  <script type="module" crossorigin src="./assets/admin-OLw8G4kZ.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -387,7 +392,18 @@
   <!-- places saved on phones and offered for everyone's map: Accept adds one to the saved places (family.json) -->
   <section id="tab-places" hidden>
     <!-- places offered from phones in three parts, like Feedback: Pending · Done (accepted) · Archived (rejected) -->
-    <div class="chart-switch subtabs" id="plTabs"><button data-pl="pending" class="on">Pending <span id="plPendingN"></span></button><button data-pl="done">Done <span id="plDoneN"></span></button><button data-pl="archive">Archived <span id="plArchiveN"></span></button></div>
+    <div class="us-bar"><div class="chart-switch subtabs" id="plTabs"><button data-pl="pending" class="on">Pending <span id="plPendingN"></span></button><button data-pl="done">Done <span id="plDoneN"></span></button><button data-pl="archive">Archived <span id="plArchiveN"></span></button></div><button class="primary sug-all add-user" id="plAddOpen" type="button">+ Add place</button></div>
+    <!-- + Add place: straight onto everyone's map (shared_places), as an accepted offer would be -->
+    <dialog id="plAdd" class="pop">
+      <button class="pop-x" id="plAddClose" type="button" aria-label="Close" title="Close">×</button>
+      <h3 class="sh-title">Add place</h3>
+      <label>Name <span class="req">*</span></label><input id="plAddName" maxlength="80" autocomplete="off" placeholder="Search or type a name…"><div id="plAddResults" class="pl-results"></div>
+      <label>Short note</label><input id="plAddShort" maxlength="120" autocomplete="off" placeholder="Optional: what or where it is">
+      <label>Type</label><div class="chart-switch" id="plAddType"><button type="button" data-v="favorite" class="on">⭐ Favourite</button><button type="button" data-v="point">📍 Point</button><button type="button" data-v="sight">👀 Sight</button></div>
+      <p class="muted" id="plAddWhere">On the map: not set (search, or click the map)</p>
+      <div id="plAddMap" class="pl-add-map"></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="plAddSave" type="button">Add to everyone's map</button></div>
+    </dialog>
     <p class="muted" id="plNote"></p>
     <div id="plList"></div>
     <!-- (in Done) the places for everyone: rename or take off -->
@@ -404,7 +420,7 @@
       <!-- two parts: Active (people with an account) · Pending (an Admin or Family tag waiting for the super admin,
            then people added who haven't signed in yet); "+ Add new user" opens the add form in a pop-up -->
       <div id="usSections" hidden>
-        <div class="us-bar"><div class="chart-switch subtabs" id="usTabs"><button data-us="active" class="on">Active <span id="usActiveN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button></div><button class="link add-user stats-all" id="statsAllOpen" type="button">📊 Stats for everyone</button><button class="primary sug-all add-user" id="addUserOpen" type="button">+ Add new user</button></div>
+        <div class="us-bar"><div class="chart-switch subtabs" id="usTabs"><button data-us="active" class="on">Active <span id="usActiveN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button></div><button class="primary sug-all add-user" id="statsAllOpen" type="button">📊 Stats for everyone</button><button class="primary sug-all add-user users-add" id="addUserOpen" type="button">+ Add new user</button></div>
         <div id="us-active"><div id="usersList"></div>
           <!-- devices used without an account: quieter, under the people -->
           <div id="guestBox" hidden><p class="muted guest-count" id="guestCount"></p></div>
