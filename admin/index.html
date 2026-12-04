@@ -185,6 +185,11 @@
   .stats-top div { padding: 10px 12px; border-radius: 14px; background: var(--btn); border: 1.5px solid var(--btn-edge); }
   .stats-top b { display: block; font-size: 1.4rem; color: var(--primary-dark); }
   .stats-top small { color: var(--muted); font-size: .78rem; }
+  /* Events: one city at a time (shown once events come from more than one) */
+  .city-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .city-bar button { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line, #ddd); background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
+  .city-bar button.on { background: var(--primary, #6c5ce7); border-color: transparent; color: #fff; }
+  .city-bar button span { opacity: .7; margin-left: 3px; }
   .chart-switch { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); margin: 6px 0 10px; }
   .chart-switch button { flex: 1; min-height: 34px; padding: 2px 6px; border: 0; background: none; font-size: .85rem; border-radius: 999px; }
   .chart-switch button.on { background: #e1dcf2; }
@@ -347,7 +352,7 @@
   dialog.sql-pop .sql-recent { max-height: calc(85vh - 90px); overflow-y: auto; }
   .auto-run-msg { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--field); font-size: .88rem; font-weight: 600; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-BmygaIMD.js"></script>
+  <script type="module" crossorigin src="./assets/admin-D3o8Okjk.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -519,6 +524,7 @@
   <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Archive (finished events, rejected suggestions);
        the form (a new event, a change, a suggestion being accepted) opens in their place -->
   <div class="chart-switch subtabs"><button data-sub="active" class="on">Active <span id="activeCount"></span></button><button data-sub="suggest">Suggestions <span id="sugCount2"></span></button><button data-sub="archive">Archive</button><button data-sub="auto">Auto</button></div>
+  <div class="city-bar" id="cityBar" hidden></div>
 
   <div id="sub-active">
     <div class="us-bar ev-bar"><span></span><button class="primary sug-all" id="addEventOpen" type="button">+ Add event</button></div>
