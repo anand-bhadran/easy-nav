@@ -117,11 +117,6 @@ h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .feat h3{font-size:1.1rem;margin-bottom:4px}
 .feat p{color:var(--muted);font-size:15.5px}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:26px}
-.step{display:flex;flex-direction:column;gap:12px}
-.num{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.3rem;color:#fff;background:linear-gradient(140deg,var(--purple),var(--purple-2))}
-.step h3{font-size:1.2rem}
-.step p{color:var(--muted);font-size:16px}
 
 /* ---------- split ---------- */
 .split{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
@@ -193,6 +188,20 @@ h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .a-trip .row{display:flex;gap:5px}
 .a-chip{font-size:10.5px;font-weight:700;border-radius:999px;padding:5px 9px;border:1px solid var(--ap);color:var(--ap);white-space:nowrap}
 .a-chip.end{border-color:var(--ared);color:var(--ared)}
+/* new in Easy Nav: the events list and the transport legs */
+.a-ev{padding:10px 11px 20px;gap:5px;overflow:hidden}
+.a-ev-h{margin:4px 2px 0;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amuted)}
+.a-ev-card{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--aline);border-radius:11px;padding:7px 10px}
+.a-ev-card span{min-width:0}
+.a-ev-card b{display:block;font-size:12.5px;line-height:1.25;color:var(--aink)}
+.a-ev-card small{display:block;font-size:10px;color:var(--amuted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-ev-dot{flex:none;width:10px;height:10px;border-radius:50%}
+.a-ev-more{display:flex;justify-content:space-between;align-items:center;margin-top:3px;padding:8px 10px;border-radius:11px;border:1px dashed var(--aline);font-size:12px;font-weight:700;color:var(--ap)}
+.a-tr-legs{display:flex;flex-direction:column;gap:5px}
+.a-tr-leg{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--aink)}
+.a-tr-leg i{flex:none;width:4px;height:16px;border-radius:99px}
+.a-tr-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:3px}
+.a-tr-btns>span{padding:8px 4px;font-size:11.5px}
 
 /* way to my door: the app's own four scenes take turns (5 s each): the main gate, parking, the
    lobby and the lift. Drawn at the app's size (320 x 210) and scaled into the phone */
@@ -325,13 +334,6 @@ h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .chip-label{width:100%;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 .chip-label:first-child{margin-top:0}
 
-.closer{padding:92px 0;border-top:1px solid var(--line);background:linear-gradient(130deg,#6c5ce7 40%,#8a6ce6 72%,#f0a35e 125%);color:#fff}
-.closer .lede{color:rgba(255,255,255,.92)}
-.closer .btn-primary{background:#fff;color:var(--purple-2);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
-.closer .btn-ghost{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
-.closer .btn-ghost:hover{border-color:#fff;color:#fff}
-.closer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px}
-.closer h2{max-width:20rem}
 /* "Join the test group": a small menu with the address, to write an email or copy it */
 .join{position:relative;z-index:20}
 .join-btn{cursor:pointer;font-family:inherit}
@@ -377,12 +379,12 @@ footer a:hover{color:var(--purple)}
       Easy Nav
     </a>
     <nav class="navlinks" aria-label="Main">
+      <a href="#new">New</a>
       <a href="#what">What it does</a>
       <a href="#features">Features</a>
       <a href="#door">Way to your door</a>
-      <a href="#events">Events</a>
-      <a href="#next">What's next</a>
-      <a class="btn btn-primary btn-sm" href="#test">Download</a>
+      <a class="btn btn-primary btn-sm" href="download/EasyNav-1.18.apk" download>Android app</a>
+      <a class="btn btn-ghost btn-sm" href="app/" target="_blank" rel="noopener">Web app</a>
     </nav>
   </div>
 </header>
@@ -395,10 +397,85 @@ footer a:hover{color:var(--purple)}
       <h1>Your map.<br><span class="grad">Your way.</span></h1>
       <p class="lede">A calm, clutter-free map that's easy to make your own. Big readable text, no ads, only what matters on screen, and a city that still feels alive, with metro trains, water metro boats and buses moving gently along.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#test">Download the app</a>
-        <a class="btn btn-ghost" href="#what">See what it does</a>
+        <a class="btn btn-primary" href="download/EasyNav-1.18.apk" download>Download for Android</a>
+        <a class="btn btn-ghost" href="app/" target="_blank" rel="noopener">Open the web app</a>
       </div>
-      <span class="hero-note"><span class="dot"></span> In limited testing on Android and the web · Different languages available</span>
+      <span class="hero-note"><span class="dot"></span> In limited testing · Android app not on the Play Store yet: your phone asks once to allow installing it</span>
+    </div>
+  </div>
+</section>
+
+<section class="band band-raise" id="new">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">New in Easy Nav</p>
+      <h2>Fresh in the app</h2>
+      <p>What's on around you, and the way there by bus, metro or water metro, one leg at a time.</p>
+    </div>
+    <div class="screens">
+      <!-- 1 · events near you -->
+      <figure class="shot reveal">
+        <div class="phone"><span class="vol"></span><div class="screen">
+          <div class="a-top"><span class="a-back">‹ Back</span><span class="a-title">Events</span><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
+          <div class="a-body a-ev">
+            <p class="a-ev-h">Current</p>
+            <div class="a-ev-card"><i class="a-ev-dot" style="background:#e8716b"></i><span><b>Book Fair</b><small>Exhibition Grounds · 4–14 Dec</small></span></div>
+            <div class="a-ev-card"><i class="a-ev-dot" style="background:#1e8e3e"></i><span><b>Flower Show</b><small>Riverside Park · 6–10 Dec</small></span></div>
+            <p class="a-ev-h">Soon</p>
+            <div class="a-ev-card"><i class="a-ev-dot" style="background:#f2a900"></i><span><b>Food Festival</b><small>Town Hall · 12–14 Dec</small></span></div>
+            <div class="a-ev-card"><i class="a-ev-dot" style="background:#6c5ce7"></i><span><b>Jazz Night</b><small>Open-Air Theatre · 15 Dec · 🎟</small></span></div>
+            <div class="a-ev-card"><i class="a-ev-dot" style="background:#1a73e8"></i><span><b>City Marathon</b><small>City Stadium · 21 Dec</small></span></div>
+            <div class="a-ev-card"><i class="a-ev-dot" style="background:#2c9c90"></i><span><b>Film Festival</b><small>Arts Centre · 27–31 Dec · 🎟</small></span></div>
+            <div class="a-ev-more">Future <span>›</span></div>
+          </div>
+        </div></div>
+        <figcaption>Events near you: what's on now, soon and later, with 🎟 for ticketed ones</figcaption>
+      </figure>
+
+      <!-- 2 · transport, leg by leg -->
+      <figure class="shot reveal">
+        <div class="phone"><span class="vol"></span><div class="screen">
+          <div class="a-top"><span class="a-back">‹ Back</span><span class="a-title">Transport</span><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
+          <div class="a-body">
+            <svg class="a-map" viewBox="0 0 260 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="260" height="420" fill="#f2f0eb"/>
+              <path d="M188 0Q172 90 206 170T196 300Q190 360 214 420H260V0z" fill="#d3edef"/>
+              <g stroke="#e4e1d8" stroke-width="9" fill="none"><path d="M0 110H260M0 200H260M60 0V420M150 0V420"/></g>
+              <!-- the other way, in grey -->
+              <path d="M44 190Q44 120 120 112T224 92" stroke="#b7b4ab" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect x="70" y="128" width="50" height="18" rx="9" fill="#fff" stroke="#cfcbc0"/><text x="95" y="141" font-size="10" font-weight="700" fill="#77746b" text-anchor="middle" font-family="Lexend,sans-serif">+12 min</text>
+              <!-- walk, metro, bus -->
+              <path d="M44 190L60 200" stroke="#6c5ce7" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+              <path d="M60 200H150" stroke="#2c9c90" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M60 200H150" stroke="#5fd6c9" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M150 200Q186 200 194 160T224 92" stroke="#e8716b" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <g fill="#fff" stroke="#55534b" stroke-width="1.6"><circle cx="60" cy="200" r="4.5"/><circle cx="105" cy="200" r="3.5"/><circle cx="150" cy="200" r="4.5"/><circle cx="194" cy="160" r="3.5"/></g>
+              <circle cx="44" cy="190" r="6.5" fill="#1a73e8" stroke="#fff" stroke-width="2.5"/>
+              <path d="M224 70a10 10 0 0 0-10 10c0 8 10 16 10 16s10-8 10-16a10 10 0 0 0-10-10z" fill="#6c5ce7" stroke="#fff" stroke-width="2"/><circle cx="224" cy="80" r="3.4" fill="#fff"/>
+            </svg>
+            <div class="a-banner">
+              <svg class="turn" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>
+              <small>≈ 38 min · 12 km</small>
+              <b>Lakeside Library</b>
+            </div>
+            <div class="a-sheet">
+              <div class="a-grab"></div>
+              <div class="a-tr-legs">
+                <span class="a-tr-leg"><i style="background:#6c5ce7"></i>🚶 Walk 4 min</span>
+                <span class="a-tr-leg"><i style="background:#2c9c90"></i>Metro · 6 stops</span>
+                <span class="a-tr-leg"><i style="background:#e8716b"></i>Bus · 3 stops</span>
+              </div>
+              <div class="a-tr-btns"><span class="a-go">Start</span><span class="a-pill">Steps</span><span class="a-pill">Practise</span></div>
+            </div>
+          </div>
+        </div></div>
+        <figcaption>Transport: bus, metro and water metro, leg by leg, with a heads-up before your stop</figcaption>
+      </figure>
+    </div>
+    <div class="feats" style="margin-top:34px">
+      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Events near you</h3><p>Festivals, concerts, fairs and matches near you, in Current, Soon and Future, with 🎟 on ticketed ones and a gentle reminder the day before.</p></div></div>
+      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></span><div><h3>Bus, metro and water metro</h3><p>Directions by public transport, leg by leg, with a heads-up before your stop.</p></div></div>
+      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-4.2 12.6-4.2 14 0"/></svg></span><div><h3>Sign in, with Google too</h3><p>Optional. Your saved places and routes are the same on your phone and on the web.</p></div></div>
+      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><div><h3>The web app</h3><p>Easy Nav in any browser, no install. <a href="app/" target="_blank" rel="noopener">Open it</a></p></div></div>
     </div>
   </div>
 </section>
@@ -575,16 +652,13 @@ footer a:hover{color:var(--purple)}
     </div>
     <div class="feats">
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><h3>Search that forgives</h3><p>Your saved places come first, then any place. Spelling slips and different spellings still find the right spot.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><h3>Places, sorted your way</h3><p>Save favourites, points and spots, group favourites into categories, and set an alarm for a saved place.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></span><div><h3>Homes, one tap away</h3><p>Go home in a tap. Keep more than one home, and hold and drag to put them in the order you like.</p></div></div>
+      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><h3>Homes and places, your way</h3><p>Go home in a tap, even with more than one home. Save favourites and spots, group them into categories, and set an alarm for a place.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="8" rx="2"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M6 9l2-4h8l2 4"/></svg></span><div><h3>By car, bike or on foot</h3><p>Time and kilometres at a glance, from where you are or from any saved place.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4"/></svg></span><div><h3>Practice drive</h3><p>Watch the whole trip play out on the map before you set off, so the real one feels familiar.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><div><h3>Voice, or a soft alert</h3><p>Hear every turn spoken, or choose a chime with a word or two. It keeps working with the screen off.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span><div><h3>The map without internet</h3><p>Save the map for 20 or 50 km around home. It quietly updates itself every month on Wi-Fi.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><div><h3>Light, dark or automatic</h3><p>The whole map turns dark too. Switch between the calm street map and satellite whenever you like.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h3>Trips worth looking back on</h3><p>A summary at the end of each trip, and six months of trips, routes and badges, kept only on your phone.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><div><h3>Feedback that answers back</h3><p>Tell us where you got lost. See how each note is going, and read the reply when it comes.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19z"/></svg></span><div><h3>Your places, on every device</h3><p>Sign in and your saved places are the same on your phone and on the web. On the phone it's optional: without it, everything stays on the phone.</p></div></div>
     </div>
   </div>
 </section>
@@ -596,7 +670,6 @@ footer a:hover{color:var(--purple)}
       <h2>The last two hundred metres</h2>
       <p class="lede">Map apps stop at the main gate, which is where most visitors get lost: a compound with eleven towers, a basement with three ramps, a lift nobody can find.</p>
       <p class="lede">Mark the way once, from the main gate past the parking and lobby, up the lift to your door. Then send it as a message. Your guests open it and follow it step by step.</p>
-      <p class="lede">A shared way lasts 1, 7 or 30 days, as you choose. It lives on your phone, with no account and no server.</p>
       <div class="chips">
         <span class="pill on">Main gate</span><span class="pill on">Parking</span><span class="pill on">Lobby</span><span class="pill on">Lift</span><span class="pill on">Your door</span>
       </div>
@@ -632,36 +705,6 @@ footer a:hover{color:var(--purple)}
   </div>
 </section>
 
-<section class="band" id="events">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">Events</p>
-      <h2>What's on, right on your map</h2>
-      <p>Festivals, concerts, fairs and matches in your city, shown where they happen, so getting there is one tap away.</p>
-    </div>
-    <div class="feats">
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>On the map</h3><p>Each event sits on its venue, in colour while it's on and a quiet grey while it's still to come.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><div><h3>One clear list</h3><p>What's on now comes first, then what's coming, each with a button that takes you straight there.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><h3>A gentle reminder</h3><p>The day before an event near you starts, and the day before its last day. Once each, never a stream.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><div><h3>Suggest one</h3><p>Know of an event? Add it from the app. Every event is checked before it shows, and new ones are found each week.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band band-raise">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">How it works</p>
-      <h2>Three steps, then you are there</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><span class="num">1</span><h3>Pick where you're going</h3><p>Tap a home, a saved place or a recent one, or search. Spelling slips are fine.</p></div>
-      <div class="step reveal"><span class="num">2</span><h3>Practise, then go</h3><p>Watch a practice drive if the way is new. Then follow one clear line, with the turn banner on top and the voice in your ear.</p></div>
-      <div class="step reveal"><span class="num">3</span><h3>Arrive, really</h3><p>It says you've arrived only when you're actually there, then ends the trip with a short summary.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="next">
   <div class="wrap">
     <div class="head reveal">
@@ -670,55 +713,11 @@ footer a:hover{color:var(--purple)}
       <p>Easy Nav is in limited testing with a small group, on Android and the web. Next: Google Play, then a wider launch.</p>
     </div>
     <div class="chips reveal">
-      <span class="chip-label">In the app today</span>
-      <span class="pill on">Clutter-free map</span>
-      <span class="pill on">Your own routes</span>
-      <span class="pill on">Practice drive</span>
-      <span class="pill on">Map without internet</span>
-      <span class="pill on">Dark mode</span>
-      <span class="pill on">Moving metro, boats and buses</span>
-      <span class="pill on">Way to your door</span>
-      <span class="pill on">Different languages</span>
-      <span class="pill on">Events and reminders</span>
-      <span class="pill on">Feedback with replies</span>
-      <span class="pill on">Login and sync</span>
-      <span class="pill on">Web version</span>
       <span class="chip-label">Coming next</span>
       <span class="pill">Google Play, then the App Store</span>
       <span class="pill">More cities</span>
       <span class="pill">More languages</span>
       <span class="pill">iPhone</span>
-    </div>
-  </div>
-</section>
-
-<section class="band band-raise">
-  <div class="wrap split">
-    <div class="split-copy reveal">
-      <p class="eyebrow">Why it exists</p>
-      <h2>It started with one wrong turn</h2>
-      <p class="lede">People close to me couldn't find their way to a hospital, and visitors kept circling our apartment compound looking for the right tower. The map apps weren't wrong. They were just too busy to read while driving.</p>
-      <p class="lede">So Easy Nav got built, for anyone who would rather be shown one road than offered forty. A map that is calm enough for the least confident driver works for everyone. It gets better every time someone says where they got lost.</p>
-    </div>
-    <div class="split-art reveal">
-      <svg width="250" height="190" viewBox="0 0 220 160" aria-hidden="true">
-        <defs><linearGradient id="sg" x1="30" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0a8a8f"/><stop offset="1" stop-color="#7ccf3a"/></linearGradient></defs>
-        <path d="M36 44Q110 190 184 44" fill="none" stroke="url(#sg)" stroke-width="22" stroke-linecap="round"/>
-        <circle cx="36" cy="34" r="22" fill="#0a8a8f"/><circle cx="184" cy="34" r="22" fill="#7ccf3a"/><circle cx="184" cy="34" r="8.5" fill="#ffffff"/>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<section class="closer" id="test">
-  <div class="wrap">
-    <div>
-      <h2>Try it, or tell us where you got lost</h2>
-      <p class="lede" style="margin-top:12px">Get it on your Android phone, or open it in your browser. The Android app isn't on the Play Store yet: your phone will ask once to allow installing it.</p>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="download/EasyNav-1.18.apk" download>Download for Android</a>
-      <a class="btn btn-ghost" href="app/" target="_blank" rel="noopener">Open the web app</a>
     </div>
   </div>
 </section>
