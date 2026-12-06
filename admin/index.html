@@ -60,6 +60,7 @@
   .user-devs .dev-kind svg { width: 14px; height: 14px; display: block; opacity: .45; }
   .user-devs .dev-kind.recent svg { width: 18px; height: 18px; opacity: 1; }
   .user-devs .dev-kind { display: inline-flex; align-items: center; gap: 2px; }
+  .cat-intro { margin: 0; flex: 1; font-size: .85rem; }
   .user-use { display: block; margin-top: 6px; font-size: .78rem; opacity: .6; }
   #guestList .tx .muted { opacity: .6; font-size: .8rem; } /* (the same quiet line in Guests) */
   .user-use:empty { display: none; }
@@ -392,7 +393,7 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-CDqoIL81.js"></script>
+  <script type="module" crossorigin src="./assets/admin-C9UOXTSG.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -402,7 +403,7 @@
   <!-- who's signed in, on every page: just under the title -->
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
-  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button><button class="tab" data-tab="notify" data-icon="bell">Notify</button></div>
+  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button></div>
   <!-- signing in, at the top: signed out, the form (a code comes to the email); signed in, who it is and Sign out -->
   <div id="usersSignIn" class="sign-in-card" hidden>
     <p class="muted">Sign in with your admin email to manage events, places, feedback and users.</p>
@@ -561,7 +562,9 @@
   <!-- the categories in the app (supabase/categories.sql): the shared place types, and the favourites a new phone
        starts with (a phone's own list stays its own). Saved here, they reach phones with no new APK. -->
   <section id="tab-cats" hidden>
-    <div class="us-bar"><div class="chart-switch subtabs" id="catTabs"><button data-cat="place" class="on">Place types</button><button data-cat="starter">Starter favourites</button></div><button class="primary sug-all add-user" id="catAdd" type="button">+ Add category</button></div>
+    <!-- one list: the categories people pick for their saved places (the app's own internal place types — home,
+         landmark… — stay fixed inside the app and aren't shown here) -->
+    <div class="us-bar"><p class="muted cat-intro">The categories people pick when saving a place. New phones start with these.</p><button class="primary sug-all add-user" id="catAdd" type="button">+ Add category</button></div>
     <p class="muted" id="catNote" hidden>Run supabase/categories.sql in the Supabase SQL Editor first.</p>
     <div id="catList"></div>
     <div class="row cat-save"><button class="primary" id="catSave" type="button">Save</button><span class="muted" id="catLast"></span></div>
