@@ -376,8 +376,19 @@
   .cat-btns .chart-switch button { min-height: 30px; padding: 2px 12px; font-size: .85rem; }
   .cat-btns .cat-id { margin-left: auto; font-size: .78rem; }
   .cat-save { align-items: center; margin: 4px 0 12px; }
+  /* Notify: a message to the phones, with a look at how it shows as a notification */
+  .ann-count { float: right; font-weight: 400; }
+  .ann-preview { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 4px; padding: 12px 14px; border-radius: 18px; background: #f1eff6; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .ann-preview .ann-app { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; }
+  .ann-preview .ann-app svg { width: 16px; height: 16px; }
+  .ann-preview small { display: block; color: var(--muted); font-size: .75rem; }
+  .ann-preview b { display: block; overflow-wrap: anywhere; }
+  .ann-preview p { margin: 2px 0 0; font-size: .9rem; overflow-wrap: anywhere; }
+  .ann-send { align-items: center; margin: 12px 0 4px; }
+  #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
+  .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-Qf4rFmXW.js"></script>
+  <script type="module" crossorigin src="./assets/admin-Cck5X1c1.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -387,7 +398,7 @@
   <!-- who's signed in, on every page: just under the title -->
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
-  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button></div>
+  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button><button class="tab" data-tab="notify" data-icon="bell">Notify</button></div>
   <!-- signing in, at the top: signed out, the form (a code comes to the email); signed in, who it is and Sign out -->
   <div id="usersSignIn" class="sign-in-card" hidden>
     <p class="muted">Sign in with your admin email to manage events, places, feedback and users.</p>
@@ -550,6 +561,21 @@
     <p class="muted" id="catNote" hidden>Run supabase/categories.sql in the Supabase SQL Editor first.</p>
     <div id="catList"></div>
     <div class="row cat-save"><button class="primary" id="catSave" type="button">Save</button><span class="muted" id="catLast"></span></div>
+  </section>
+  <!-- Notify: a message for the phones (announcements in supabase/announcements.sql). The app shows it when it next
+       opens or comes back into view: as a phone notification and in 👤 → Notifications -->
+  <section id="tab-notify" hidden>
+    <p class="muted" id="annNote" hidden>Run supabase/announcements.sql in the Supabase SQL Editor first.</p>
+    <p class="muted">Phones get it the next time the app opens or comes back on screen (not while it's closed), as a phone notification and in 👤 → Notifications.</p>
+    <label>Title <span class="req">*</span> <span class="muted ann-count" id="annTitleN">0/60</span></label><input id="annTitle" maxlength="60" autocomplete="off" placeholder="e.g. New: events near you">
+    <label>Message <span class="muted ann-count" id="annBodyN">0/200</span></label><textarea id="annBody" rows="3" maxlength="200" placeholder="Optional"></textarea>
+    <div class="ann-preview" aria-label="How it shows on a phone"><span class="ann-app" id="annIcon"></span><span><small>Easy Nav · now</small><b id="annPrevTitle">Title</b><p id="annPrevBody" hidden></p></span></div>
+    <label>Send to</label>
+    <div class="chart-switch" id="annTo"><button type="button" data-v="all" class="on">Everyone</button><button type="button" data-v="one">One user</button></div>
+    <select id="annUser" hidden><option value="">Choose a user…</option></select>
+    <div class="row ann-send"><button class="primary" id="annSend" type="button">Send</button></div>
+    <h2>Sent</h2>
+    <div id="annList"></div>
   </section>
   <section id="tab-feedback" hidden>
     <div class="us-bar"><div class="chart-switch subtabs" id="fbTabs"><button data-fb="new" class="on">New <span></span></button><button data-fb="done">Done <span></span></button><button data-fb="archive">Archive <span></span></button></div><button class="primary sug-all add-user" id="fbAddOpen" type="button">+ Add feedback</button></div>
