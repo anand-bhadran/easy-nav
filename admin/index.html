@@ -125,6 +125,8 @@
   .chip { white-space: nowrap; }
   dialog.pop textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px; border-radius: 12px; border: 1.5px solid var(--btn-edge); background: var(--field); color: var(--ink); }
   .fb-add-photo { cursor: pointer; }
+  label.check-line { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: .95rem; cursor: pointer; }
+  label.check-line input { width: 20px; min-height: 0; height: 20px; margin: 0; accent-color: var(--primary); }
   .bars.many { gap: 4px; }
   .bars.many div { font-size: .62rem; }
   /* the sign-in code: spaced out and centred as it's typed; the hint reads normally */
@@ -156,9 +158,9 @@
   .fb-img { display: block; max-width: 100%; max-height: 220px; margin: 6px 0; border-radius: 10px; border: 1px solid var(--btn-edge); } /* (a photo sent with feedback: click for full size) */
   .ev .em-icon svg { width: 26px; height: 26px; color: var(--primary); }
   /* a person's icon in Users: the round 👤 with their first letter at its lower right, as on the app's 👤 button */
-  .ev .user-avatar { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--btn, #efeaf8); box-shadow: inset 0 0 0 1px var(--btn-edge, #ddd); }
-  .ev .user-avatar svg { width: 24px; height: 24px; }
-  .ev .user-initial { position: absolute; right: 3px; bottom: 3px; padding: 0 2px; border-radius: 4px; background: var(--btn, #efeaf8); color: var(--primary); font: 800 .62rem/1.1 'Lexend', sans-serif; }
+  .ev .user-avatar { position: relative; display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--btn, #efeaf8); box-shadow: inset 0 0 0 1px var(--btn-edge, #ddd); }
+  .ev .user-avatar svg { width: 26px; height: 26px; }
+  .ev .user-initial { position: absolute; right: 4px; bottom: 4px; padding: 1px 3px; border-radius: 5px; background: var(--btn, #efeaf8); color: var(--primary); font: 800 .82rem/1 'Lexend', sans-serif; letter-spacing: .02em; } /* (as big as the app's 👤 initials) */
   .ev .tx { flex: 1; min-width: 0; }
   .ev b { display: block; }
   .ev .btns { display: flex; gap: 6px; margin-top: 8px; }
@@ -362,7 +364,7 @@
   dialog.sql-pop .sql-recent { max-height: calc(85vh - 90px); overflow-y: auto; }
   .auto-run-msg { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--field); font-size: .88rem; font-weight: 600; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-w21MYR2-.js"></script>
+  <script type="module" crossorigin src="./assets/admin-DY7buADl.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -535,7 +537,7 @@
       <button class="pop-x" id="fbAddClose" type="button" aria-label="Close" title="Close">×</button>
       <h3 class="sh-title">Add feedback</h3>
       <textarea id="fbAddText" rows="5" maxlength="2000" placeholder="What did you notice?"></textarea>
-      <div class="row" style="margin-top:8px"><label class="link fb-add-photo">📷 Add a photo<input id="fbAddPhoto" type="file" accept="image/*" hidden></label><span class="muted" id="fbAddPhotoName"></span></div>
+      <div class="row" style="margin-top:8px"><button class="link fb-add-photo" id="fbAddPhotoBtn" type="button">📷 Add a photo</button><input id="fbAddPhoto" type="file" accept="image/*" style="display:none"><span class="muted" id="fbAddPhotoName"></span></div>
       <div class="row" style="margin-top:12px"><button class="primary" id="fbAddSave" type="button">Add</button></div>
     </dialog>
     <div id="fbList"></div>
@@ -559,6 +561,7 @@
     <div><label>Type</label><select id="type"></select></div>
     <div><label>Organiser</label><input id="organiser"></div>
   </div>
+  <label class="check-line"><input id="paid" type="checkbox"> 🎟 Paid (a ticket or entry fee)</label>
   <label>Venue <span class="req">*</span></label><input id="venue" placeholder="Search a place in Kochi…" autocomplete="off"><div id="results"></div>
   <div class="row">
     <div><label>Starts <span class="req">*</span></label><input id="start" type="date"></div>
