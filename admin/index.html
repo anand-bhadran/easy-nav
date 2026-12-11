@@ -265,13 +265,27 @@
   .tab.on:not([data-tab="events"]) span:not(:empty) { background: rgba(255,255,255,.88); color: var(--primary-dark); }
   /* Suggestions: the note, and "Accept all" on the right */
   .ev-bar { justify-content: flex-end; margin: 0 0 8px; }
-  .city-state { margin: 16px 0 8px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .city-state .state-open { flex: 1; text-align: left; border: 0; background: none; padding: 6px 0; font: inherit; cursor: pointer; color: inherit; }
-  .city-state .chev { display: inline-block; width: 1em; color: var(--muted); }
-  .city-state button[data-state] { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--btn-edge); background: var(--btn); font: inherit; font-size: .85rem; cursor: pointer; }
-  .city-set { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 12px; font-size: .9rem; }
+  .state-box { margin: 8px 0; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); overflow: hidden; }
+  .state-box.open { border-color: var(--primary, #6c5ce7); }
+  .city-state { display: flex; align-items: center; gap: 8px; padding: 0 12px 0 0; }
+  .state-box.open .city-state { background: rgba(108, 92, 231, .07); }
+  .city-row { display: flex; gap: 12px; align-items: center; padding: 10px 14px 10px 46px; border-top: 1px solid var(--btn-edge); }
+  .city-row .tx { flex: 1; min-width: 0; }
+  .city-row .tx > .muted { display: block; font-size: .85rem; }
+  .city-state .state-open { flex: 1; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: none; padding: 13px 0 13px 14px; font: inherit; font-size: 1.02rem; cursor: pointer; color: inherit; }
+  .city-state .chev { display: inline-block; width: 22px; text-align: center; color: var(--primary, #6c5ce7); font-size: 1.5rem; line-height: 1; flex: none; }
+  .city-state .count { margin-left: auto; font-size: .8rem; color: var(--muted); }
+  .switch-line { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: none; }
+  .mode-text { font-size: .82rem; font-weight: 600; color: #1b5e20; white-space: nowrap; }
+  .mode-text.off { color: var(--muted); font-weight: 500; }
+  .switch { position: relative; width: 42px; height: 24px; flex: none; }
+  .switch input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; cursor: pointer; z-index: 1; }
+  .switch .slider { position: absolute; inset: 0; border-radius: 999px; background: #c9c5d6; transition: background .2s; }
+  .switch .slider::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .switch input:checked + .slider { background: #2e7d32; }
+  .switch input:checked + .slider::after { transform: translateX(18px); }
+  .city-list-in { margin: 0 0 6px 8px; }
   .city-add { border: 1.5px solid var(--btn-edge); border-radius: 14px; padding: 12px; margin: 0 0 12px; background: var(--btn); }
-  button.mode-auto { background: #e6f4ea; border-color: #2e7d32; color: #1b5e20; }
   .arch-h { margin: 14px 0 6px; font-size: .95rem; color: var(--muted); }
   .sug-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
   .sug-bar p { margin: 0; flex: 1; }
@@ -413,7 +427,7 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-CnZuk3nX.js"></script>
+  <script type="module" crossorigin src="./assets/admin-B2Y84cib.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -680,9 +694,6 @@
   <!-- Cities: the towns events are labelled with and the finder searches, under their state; Auto = searched every week -->
   <div id="sub-cities" hidden>
     <div class="us-bar ev-bar"><span class="muted" id="cityNote"></span><button class="primary sug-all" id="cityAddOpen" type="button">+ Add city</button></div>
-    <div class="city-set">
-      <label class="check-line"><input id="finderPause" type="checkbox"> Pause all weekly searches</label>
-    </div>
     <div class="city-add" id="cityAdd" hidden>
       <label>City <span class="req">*</span></label><input id="cityName" placeholder="Search a city…" autocomplete="off"><div id="cityResults"></div>
       <label>State <span class="req">*</span></label><select id="cityState"></select>
@@ -690,7 +701,7 @@
       <p id="cityMsg" class="muted"></p>
     </div>
     <div id="cityList"></div>
-    <p class="muted">Auto is set for a whole state: its cities are searched in turn, oldest first, within the weekly limit, Kerala always first. Manual: only when you ask for it. Remove a city to stop it being searched.</p>
+    <p class="muted">Auto is set for a whole state: its cities are searched in turn, oldest first, within Claude's weekly limit, Kerala always first. Paused: not searched. Remove a city to stop it being searched.</p>
   </div>
   <span id="count" hidden>0</span>
   </section>
