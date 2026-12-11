@@ -406,7 +406,7 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-ByFa1op-.js"></script>
+  <script type="module" crossorigin src="./assets/admin-DysH-Mis.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -611,9 +611,9 @@
   </section>
   <section id="tab-events">
   <p class="muted help-text" id="helpText" hidden>Add or change events for the app: "+ Add event" (or Edit) opens the form. Click the map (or search) to set the venue. Save puts it live: phones get it within the hour, and straight away when someone opens the Events list.</p>
-  <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Archive (finished events, rejected suggestions);
+  <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Finished (events that are over) · Archive (rejected suggestions);
        the form (a new event, a change, a suggestion being accepted) opens in their place -->
-  <div class="chart-switch subtabs"><button data-sub="suggest" class="on">Suggestions <span id="sugCount2"></span></button><button data-sub="active">Active <span id="activeCount"></span></button><button data-sub="archive">Archive</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
+  <div class="chart-switch subtabs"><button data-sub="suggest" class="on">Suggestions <span id="sugCount2"></span></button><button data-sub="active">Active <span id="activeCount"></span></button><button data-sub="finished">Finished</button><button data-sub="archive">Archive</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
   <div class="city-bar" id="cityBar" hidden></div>
 
   <div id="sub-active" hidden>
@@ -662,10 +662,11 @@
     <div class="row"><button class="primary" id="autoSave" type="button">Save</button></div>
     <p id="autoMsg" class="muted"></p>
   </div>
-  <div id="sub-archive" hidden>
-    <h3 class="arch-h">Finished events</h3>
+  <!-- Finished: events whose end has passed. Archive: rejected suggestions (and, later, auto-skipped ones, tagged) -->
+  <div id="sub-finished" hidden>
     <div id="archList"></div>
-    <h3 class="arch-h">Rejected suggestions</h3>
+  </div>
+  <div id="sub-archive" hidden>
     <div id="archSug"></div>
   </div>
   <span id="count" hidden>0</span>
