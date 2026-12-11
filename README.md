@@ -4,7 +4,7 @@
 
 Easy Nav is an Android navigation app I designed and built for people who find the usual map apps too busy. It shows only what matters, uses large readable text and clear words, never loses anything by accident, and follows your own saved routes turn by turn.
 
-🌐 **Website:** https://anand-bhadran.github.io/easy-nav/
+🌐 **Website:** https://easynavapp.com/
 🔒 The app's source code is private. This page shows what the app does and how it's built; the files in this repo are the app's website.
 
 <p align="center">
