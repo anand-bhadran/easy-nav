@@ -33,9 +33,16 @@ Easy Nav is an Android navigation app I designed and built for people who find t
 - Saved places, homes and routes, each in a few taps; deleting always takes two taps.
 - **Way to the door:** share the last stretch inside a gated compound as a link anyone can open.
 
+**Around you**
+- **Events near you** on the map and in a list that follows where the map is looking, with one note per event.
+- **Transport compared:** bus, metro, water metro and train side by side from where you are.
+- **Friends** (optional, after signing in): see where friends are travelling and join them.
+- **No account needed** for homes, routes, trips, events and directions; sign in only to back up or use Friends.
+- **Trip reports:** at the end of a trip, report what went wrong and optionally share the trip.
+
 **Small touches**
 - Moving metro trains, water-metro boats, buses and rickshaws make the map feel alive. Tap one and the camera rides along behind it, like a game.
-- Light and dark themes, a satellite view, offline map caching, and a speedometer.
+- Light, dark and sunset-to-sunrise themes, a satellite view, offline map caching, and a speedometer.
 
 ## How it's built
 
