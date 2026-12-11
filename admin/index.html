@@ -330,6 +330,7 @@
   .btns .map-btn { display: inline-grid; place-items: center; min-width: 40px; padding: 0 10px; }
   .btns .map-btn .ei { width: 20px; height: 20px; }
   .btns .map-btn.on { border-color: var(--primary); background: #e9e6fb; }
+  .ev-search { margin: 0 0 10px; }
   .warn-mark { margin-right: 6px; }
   #where .warn-mark { font-size: 1rem; }
   #toast.bad { background: #c0392b; }
@@ -442,7 +443,7 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-BwCX_pFS.js"></script>
+  <script type="module" crossorigin src="./assets/admin-D8kYXWXV.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -661,6 +662,7 @@
 
   <div id="sub-active" hidden>
     <div class="us-bar ev-bar"><span></span><button class="primary sug-all" id="addEventOpen" type="button">+ Add event</button></div>
+    <input id="evSearch" class="ev-search" type="search" placeholder="Search events (name, venue, town, organiser)" autocomplete="off" aria-label="Search events">
     <div id="list"></div>
   </div>
 
