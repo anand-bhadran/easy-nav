@@ -265,6 +265,13 @@
   .tab.on:not([data-tab="events"]) span:not(:empty) { background: rgba(255,255,255,.88); color: var(--primary-dark); }
   /* Suggestions: the note, and "Accept all" on the right */
   .ev-bar { justify-content: flex-end; margin: 0 0 8px; }
+  .city-state { margin: 16px 0 8px; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .city-state .state-open { flex: 1; text-align: left; border: 0; background: none; padding: 6px 0; font: inherit; cursor: pointer; color: inherit; }
+  .city-state .chev { display: inline-block; width: 1em; color: var(--muted); }
+  .city-state button[data-state] { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--btn-edge); background: var(--btn); font: inherit; font-size: .85rem; cursor: pointer; }
+  .city-set { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 12px; font-size: .9rem; }
+  .city-add { border: 1.5px solid var(--btn-edge); border-radius: 14px; padding: 12px; margin: 0 0 12px; background: var(--btn); }
+  button.mode-auto { background: #e6f4ea; border-color: #2e7d32; color: #1b5e20; }
   .arch-h { margin: 14px 0 6px; font-size: .95rem; color: var(--muted); }
   .sug-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
   .sug-bar p { margin: 0; flex: 1; }
@@ -406,7 +413,7 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-HT0Fvzbt.js"></script>
+  <script type="module" crossorigin src="./assets/admin-CnZuk3nX.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -611,9 +618,9 @@
   </section>
   <section id="tab-events">
   <p class="muted help-text" id="helpText" hidden>Add or change events for the app: "+ Add event" (or Edit) opens the form. Click the map (or search) to set the venue. Save puts it live: phones get it within the hour, and straight away when someone opens the Events list.</p>
-  <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Finished (events that are over) · Archive (rejected suggestions);
+  <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Finished (events that are over) · Archive (rejected suggestions) · Cities;
        the form (a new event, a change, a suggestion being accepted) opens in their place -->
-  <div class="chart-switch subtabs"><button data-sub="suggest" class="on">Suggestions <span id="sugCount2"></span></button><button data-sub="active">Active <span id="activeCount"></span></button><button data-sub="finished">Finished</button><button data-sub="archive">Archive</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
+  <div class="chart-switch subtabs"><button data-sub="suggest" class="on">Suggestions <span id="sugCount2"></span></button><button data-sub="active">Active <span id="activeCount"></span></button><button data-sub="finished">Finished</button><button data-sub="archive">Archive</button><button data-sub="cities">Cities</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
   <div class="city-bar" id="cityBar" hidden></div>
 
   <div id="sub-active" hidden>
@@ -669,6 +676,21 @@
   </div>
   <div id="sub-archive" hidden>
     <div id="archSug"></div>
+  </div>
+  <!-- Cities: the towns events are labelled with and the finder searches, under their state; Auto = searched every week -->
+  <div id="sub-cities" hidden>
+    <div class="us-bar ev-bar"><span class="muted" id="cityNote"></span><button class="primary sug-all" id="cityAddOpen" type="button">+ Add city</button></div>
+    <div class="city-set">
+      <label class="check-line"><input id="finderPause" type="checkbox"> Pause all weekly searches</label>
+    </div>
+    <div class="city-add" id="cityAdd" hidden>
+      <label>City <span class="req">*</span></label><input id="cityName" placeholder="Search a city…" autocomplete="off"><div id="cityResults"></div>
+      <label>State <span class="req">*</span></label><select id="cityState"></select>
+      <div class="row"><button class="primary" id="citySave" type="button">Add</button><button id="cityCancel" type="button">Cancel</button></div>
+      <p id="cityMsg" class="muted"></p>
+    </div>
+    <div id="cityList"></div>
+    <p class="muted">Auto is set for a whole state: its cities are searched in turn, oldest first, within the weekly limit, Kerala always first. Manual: only when you ask for it. Remove a city to stop it being searched.</p>
   </div>
   <span id="count" hidden>0</span>
   </section>
