@@ -274,7 +274,13 @@
   .city-row .tx > .muted { display: block; font-size: .85rem; }
   .city-state .state-open { flex: 1; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: none; padding: 13px 0 13px 14px; font: inherit; font-size: 1.02rem; cursor: pointer; color: inherit; }
   .city-state .chev { display: inline-block; width: 22px; text-align: center; color: var(--primary, #6c5ce7); font-size: 1.5rem; line-height: 1; flex: none; }
-  .city-state .count { margin-left: auto; font-size: .8rem; color: var(--muted); }
+  .city-state .state-name { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .city-state .state-name small { font-size: .78rem; color: var(--muted); font-weight: 400; }
+  .city-state .state-name small.stale { color: #b3261e; background: #fdecea; border-radius: 6px; padding: 1px 7px; width: fit-content; font-weight: 700; font-size: .8rem; }
+  .city-state .state-title { display: flex; align-items: center; gap: 8px; }
+  .city-state .count-pill { padding: 1px 9px; border-radius: 999px; background: rgba(108, 92, 231, .12); color: var(--primary, #6c5ce7); font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .star-btn { flex: none; border: 0; background: none; font-size: 1.35rem; line-height: 1; padding: 6px 8px; cursor: pointer; color: #b8b3c9; }
+  .star-btn.on { color: #f5a623; }
   .switch-line { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: none; }
   .mode-text { font-size: .82rem; font-weight: 600; color: #1b5e20; white-space: nowrap; }
   .mode-text.off { color: var(--muted); font-weight: 500; }
@@ -286,6 +292,7 @@
   .switch input:checked + .slider::after { transform: translateX(18px); }
   .city-list-in { margin: 0 0 6px 8px; }
   .city-add { border: 1.5px solid var(--btn-edge); border-radius: 14px; padding: 12px; margin: 0 0 12px; background: var(--btn); }
+  .tag-skip { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #eceafb; color: #4b3fb4; font-size: .78rem; font-weight: 700; }
   .arch-h { margin: 14px 0 6px; font-size: .95rem; color: var(--muted); }
   .sug-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
   .sug-bar p { margin: 0; flex: 1; }
@@ -427,7 +434,7 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-B2Y84cib.js"></script>
+  <script type="module" crossorigin src="./assets/admin-o-YjTwuw.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
