@@ -325,7 +325,18 @@
   .ev p { margin: 4px 0 0; white-space: pre-wrap; }
   .req { color: #c0392b; font-weight: 700; } /* (needed) */
   #toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2000; padding: 10px 20px; border-radius: 999px; background: #2e7d32; color: #fff; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-  .auto-sw { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: .85rem; margin: 0 8px; }
+  .auto-sw[hidden] { display: none; }
+  /* phone: the sub-tabs scroll sideways inside their pill (nothing cut off), and each state row's name wraps so its star and Auto switch stay in view */
+  @media (max-width: 520px) {
+    .subtabs { overflow-x: auto; scrollbar-width: none; }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtabs button, .us-bar .subtabs button { flex: 0 0 auto; padding: 2px 10px; }
+    .city-state { gap: 6px; padding-right: 10px; }
+    .city-state .state-open { min-width: 0; gap: 4px; padding-left: 8px; }
+    .city-state .state-title { flex-wrap: wrap; gap: 2px 6px; }
+    .city-row { padding-left: 24px; gap: 8px; }
+  }
+  .auto-sw { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px; width: auto; color: var(--ink); } /* (the page's own switch, with its words on one line) */
   .auto-list { margin: 8px 0 14px; padding-left: 18px; max-height: 40vh; overflow: auto; }
   .btns .map-btn { display: inline-grid; place-items: center; min-width: 40px; padding: 0 10px; }
   .btns .map-btn .ei { width: 20px; height: 20px; }
@@ -443,7 +454,7 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 </style>
-  <script type="module" crossorigin src="./assets/admin-x6q3y2hp.js"></script>
+  <script type="module" crossorigin src="./assets/admin-EYezZep9.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -717,7 +728,7 @@
   </div>
   <!-- Cities: the towns events are labelled with and the finder searches, under their state; Auto = searched every week -->
   <div id="sub-cities" hidden>
-    <div class="us-bar ev-bar"><span class="muted" id="cityNote"></span><label class="auto-sw" id="autoSw" hidden title="Events the finder is sure about (source, dates, map pin, no duplicate) go live without waiting for you"><input type="checkbox" id="autoApprove"> 🤖 Auto-approve</label><button class="primary sug-all" id="cityAddOpen" type="button">+ Add city</button></div>
+    <div class="us-bar ev-bar"><span class="muted" id="cityNote"></span><label class="switch-line auto-sw" id="autoSw" hidden title="Events the finder is sure about (source, dates, map pin, no duplicate) go live without waiting for you"><span class="switch"><input type="checkbox" id="autoApprove"><span class="slider"></span></span><span class="mode-text">🤖 Auto-approve</span></label><button class="primary sug-all" id="cityAddOpen" type="button">+ Add city</button></div>
     <div class="city-add" id="cityAdd" hidden>
       <label>City <span class="req">*</span></label><input id="cityName" placeholder="Search a city…" autocomplete="off"><div id="cityResults"></div>
       <label>State <span class="req">*</span></label><select id="cityState"></select>
