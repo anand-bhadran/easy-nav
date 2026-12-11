@@ -98,6 +98,9 @@ h1 .grad{background:linear-gradient(100deg,#0a8a8f,#4a8f14);-webkit-background-c
 section{position:relative}
 .band{padding:94px 0;border-top:1px solid var(--line)}
 .band-raise{background:#fff}
+.tour-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(30,30,60,.14)}
+.tour-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:640px){.tour-frame{aspect-ratio:4/3}}
 .head{display:flex;flex-direction:column;gap:14px;max-width:46rem;margin-bottom:48px}
 h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .head p{font-size:1.14rem;color:var(--muted)}
@@ -380,7 +383,7 @@ footer a:hover{color:var(--purple)}
       Easy Nav
     </a>
     <nav class="navlinks" aria-label="Main">
-      <a href="#new">New</a>
+      <a href="#tour">See it</a>
       <a href="#what">What it does</a>
       <a href="#features">Features</a>
       <a href="#door">Way to your door</a>
@@ -406,78 +409,13 @@ footer a:hover{color:var(--purple)}
   </div>
 </section>
 
-<section class="band band-raise" id="new">
+<section class="band band-raise" id="tour">
   <div class="wrap">
     <div class="head reveal">
-      <p class="eyebrow">New in Easy Nav</p>
-      <h2>Fresh in the app</h2>
-      <p>What's on around you, and the way there by bus, metro or water metro, one leg at a time.</p>
+      <p class="eyebrow">See it in Kochi</p>
+      <h2>One map, many ways to use it</h2>
     </div>
-    <div class="screens">
-      <!-- 1 · events near you -->
-      <figure class="shot reveal">
-        <div class="phone"><span class="vol"></span><div class="screen">
-          <div class="a-top"><span class="a-back">‹ Back</span><span class="a-title">Events</span><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
-          <div class="a-body a-ev">
-            <p class="a-ev-h">Current</p>
-            <div class="a-ev-card"><i class="a-ev-dot" style="background:#e8716b"></i><span><b>Book Fair</b><small>Exhibition Grounds · 4–14 Dec</small></span></div>
-            <div class="a-ev-card"><i class="a-ev-dot" style="background:#1e8e3e"></i><span><b>Flower Show</b><small>Riverside Park · 6–10 Dec</small></span></div>
-            <p class="a-ev-h">Soon</p>
-            <div class="a-ev-card"><i class="a-ev-dot" style="background:#f2a900"></i><span><b>Food Festival</b><small>Town Hall · 12–14 Dec</small></span></div>
-            <div class="a-ev-card"><i class="a-ev-dot" style="background:#6c5ce7"></i><span><b>Jazz Night</b><small>Open-Air Theatre · 15 Dec · 🎟</small></span></div>
-            <div class="a-ev-card"><i class="a-ev-dot" style="background:#1a73e8"></i><span><b>City Marathon</b><small>City Stadium · 21 Dec</small></span></div>
-            <div class="a-ev-card"><i class="a-ev-dot" style="background:#2c9c90"></i><span><b>Film Festival</b><small>Arts Centre · 27–31 Dec · 🎟</small></span></div>
-            <div class="a-ev-more">Future <span>›</span></div>
-          </div>
-        </div></div>
-        <figcaption>Events near you: what's on now, soon and later, with 🎟 for ticketed ones</figcaption>
-      </figure>
-
-      <!-- 2 · transport, leg by leg -->
-      <figure class="shot reveal">
-        <div class="phone"><span class="vol"></span><div class="screen">
-          <div class="a-top"><span class="a-back">‹ Back</span><span class="a-title">Transport</span><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
-          <div class="a-body">
-            <svg class="a-map" viewBox="0 0 260 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="260" height="420" fill="#f2f0eb"/>
-              <path d="M188 0Q172 90 206 170T196 300Q190 360 214 420H260V0z" fill="#d3edef"/>
-              <g stroke="#e4e1d8" stroke-width="9" fill="none"><path d="M0 110H260M0 200H260M60 0V420M150 0V420"/></g>
-              <!-- the other way, in grey -->
-              <path d="M44 190Q44 120 120 112T224 92" stroke="#b7b4ab" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <rect x="70" y="128" width="50" height="18" rx="9" fill="#fff" stroke="#cfcbc0"/><text x="95" y="141" font-size="10" font-weight="700" fill="#77746b" text-anchor="middle" font-family="Lexend,sans-serif">+12 min</text>
-              <!-- walk, metro, bus -->
-              <path d="M44 190L60 200" stroke="#6c5ce7" stroke-width="4" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
-              <path d="M60 200H150" stroke="#2c9c90" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M60 200H150" stroke="#5fd6c9" stroke-width="4" stroke-linecap="round" fill="none"/>
-              <path d="M150 200Q186 200 194 160T224 92" stroke="#e8716b" stroke-width="7" stroke-linecap="round" fill="none"/>
-              <g fill="#fff" stroke="#55534b" stroke-width="1.6"><circle cx="60" cy="200" r="4.5"/><circle cx="105" cy="200" r="3.5"/><circle cx="150" cy="200" r="4.5"/><circle cx="194" cy="160" r="3.5"/></g>
-              <circle cx="44" cy="190" r="6.5" fill="#1a73e8" stroke="#fff" stroke-width="2.5"/>
-              <path d="M224 70a10 10 0 0 0-10 10c0 8 10 16 10 16s10-8 10-16a10 10 0 0 0-10-10z" fill="#6c5ce7" stroke="#fff" stroke-width="2"/><circle cx="224" cy="80" r="3.4" fill="#fff"/>
-            </svg>
-            <div class="a-banner">
-              <svg class="turn" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>
-              <small>≈ 38 min · 12 km</small>
-              <b>Lakeside Library</b>
-            </div>
-            <div class="a-sheet">
-              <div class="a-grab"></div>
-              <div class="a-tr-legs">
-                <span class="a-tr-leg"><i style="background:#6c5ce7"></i>🚶 Walk 4 min</span>
-                <span class="a-tr-leg"><i style="background:#2c9c90"></i>Metro · 6 stops</span>
-                <span class="a-tr-leg"><i style="background:#e8716b"></i>Bus · 3 stops</span>
-              </div>
-              <div class="a-tr-btns"><span class="a-go">Start</span><span class="a-pill">Steps</span><span class="a-pill">Practise</span></div>
-            </div>
-          </div>
-        </div></div>
-        <figcaption>Transport: bus, metro and water metro, leg by leg, with a heads-up before your stop</figcaption>
-      </figure>
-    </div>
-    <div class="feats" style="margin-top:34px">
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Events near you</h3><p>Festivals, concerts, fairs and matches near you, in Current, Soon and Future, with 🎟 on ticketed ones and a gentle reminder the day before.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></span><div><h3>Bus, metro and water metro</h3><p>Directions by public transport, leg by leg, with a heads-up before your stop.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-4.2 12.6-4.2 14 0"/></svg></span><div><h3>Sign in, with Google too</h3><p>Optional. Your saved places and routes are the same on your phone and on the web.</p></div></div>
-      <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><div><h3>The web app</h3><p>Easy Nav in any browser, no install. <a href="app/" target="_blank" rel="noopener">Open it</a></p></div></div>
-    </div>
+    <div class="tour-frame reveal"><iframe src="tour/" title="Easy Nav in Kochi: an animated map" loading="lazy"></iframe></div>
   </div>
 </section>
 
@@ -509,137 +447,6 @@ footer a:hover{color:var(--purple)}
         <h3>Kind to every user</h3>
         <p>Large tap targets, clear words instead of icons alone, and nothing lost by accident: deleting always takes two taps.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="band band-raise" id="inside">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="eyebrow">Inside the app</p>
-      <h2>Quiet, but never lifeless</h2>
-      <p>Metro trains, water metro boats, buses, trains and autos move slowly along their lines. They stop, wait as if for people to board, then move on. They are only there to make the map feel alive, they step aside while you navigate, and you can turn them off.</p>
-    </div>
-    <div class="screens">
-
-      <!-- 1 · the main map -->
-      <figure class="shot reveal">
-        <div class="phone"><span class="vol"></span><div class="screen">
-          <div class="a-top"><div class="a-brand"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg1" x1="22" y1="0" x2="78" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0a8a8f"/><stop offset="1" stop-color="#7ccf3a"/></linearGradient></defs><rect x=".5" y=".5" width="99" height="99" rx="22" fill="#fff" stroke="#dde9e6"/><path d="M27 40Q50 92 73 40" fill="none" stroke="url(#lg1)" stroke-width="9" stroke-linecap="round"/><circle cx="27" cy="36" r="9" fill="#0a8a8f"/><circle cx="73" cy="36" r="9" fill="#7ccf3a"/><circle cx="73" cy="36" r="3.5" fill="#fff"/></svg><span><b>Easy Nav</b><small>Good afternoon</small></span></div><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
-          <div class="a-body">
-            <svg class="a-map" viewBox="0 0 260 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="260" height="420" fill="#f2f0eb"/>
-              <path id="river1" d="M-30 300 C30 280 70 320 96 352 S150 420 190 450" stroke="#d3edef" stroke-width="44" fill="none" stroke-linecap="round"/>
-              <g stroke="#e4e1d8" stroke-width="5" fill="none" stroke-linecap="round"><path d="M-10 70L270 58"/><path d="M150 -10L162 440"/><path d="M-10 172L270 180"/><path d="M112 222L134 440"/><path d="M176 316L270 306"/></g>
-              <path id="lane1" d="M66 -20L44 270" stroke="#e4e1d8" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <path d="M214 -10L228 440" stroke="#ecd592" stroke-width="13" fill="none"/><path d="M214 -10L228 440" stroke="#f9e5a3" stroke-width="9" fill="none"/>
-              <path id="sh1" d="M-20 236L280 220" stroke="#c5dfa8" stroke-width="11" fill="none"/><path d="M-20 236L280 220" stroke="#deefc8" stroke-width="7.5" fill="none"/>
-              <path d="M150 -10L140 130L118 440" stroke="#efbcd6" stroke-width="3" fill="none" opacity=".75"/>
-              <path id="metro1" d="M-40 116L96 130L300 88" stroke="#9bd6c3" stroke-width="11" fill="none" opacity=".3"/><path d="M-40 116L96 130L300 88" stroke="#9bd6c3" stroke-width="3.5" fill="none"/>
-              <g fill="#fff" stroke="#6f9a8d" stroke-width="1.6"><circle cx="34" cy="124" r="3.6"/><circle cx="96" cy="130" r="3.6"/><circle cx="186" cy="111" r="3.6"/></g>
-              <path d="M-30 300 C30 280 70 320 96 352 S150 420 190 450" stroke="#7cb3dd" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
-              <g fill="#fff" stroke="#7cb3dd" stroke-width="1.6"><circle cx="34" cy="296" r="3.2"/><circle cx="104" cy="362" r="3.2"/></g>
-              <!-- moving: metro train, water metro boat, bus, auto (they wait, move on, wait) -->
-              <g><g transform="scale(1.45)"><rect x="-17" y="-3" width="34" height="6" rx="2.6" fill="#5fd6c9" stroke="#2c9c90" stroke-width=".9"/><path d="M-5.5 -3v6M5.5 -3v6" stroke="#2c9c90" stroke-width=".9"/><rect x="13" y="-2" width="2.2" height="4" rx=".8" fill="#2c2f3a"/>
-                </g><animateMotion dur="46s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;.17;.17;.33;.33;.63;.63;1" keyTimes="0;.12;.3;.42;.6;.76;.92;1"><mpath href="#metro1"/></animateMotion></g>
-              <g><g transform="scale(1.45)"><path d="M7 0Q3 -4 -5 -4H-7V4H-5Q3 4 7 0Z" fill="#fff" stroke="#9fc3dc" stroke-width=".6"/><rect x="-4" y="-2.4" width="6.5" height="4.8" rx="1.2" fill="#5fd6c9"/>
-                </g><animateMotion dur="58s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;.2;.2;.5;.5;1" keyTimes="0;.18;.36;.62;.8;1"><mpath href="#river1"/></animateMotion></g>
-              <g><g transform="scale(1.45)"><rect x="-6" y="-3.2" width="12" height="6.4" rx="1.8" fill="#e8716b" stroke="#a83f3b" stroke-width=".7"/><rect x="3.4" y="-2.4" width="1.8" height="4.8" rx=".6" fill="#2c2f3a"/>
-                </g><animateMotion dur="40s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;.3;.3;.62;.62;1" keyTimes="0;.2;.38;.6;.78;1"><mpath href="#sh1"/></animateMotion></g>
-              <g><g transform="scale(1.45)"><rect x="-3.6" y="-2.8" width="7.2" height="5.6" rx="1.8" fill="#2fa35a"/><rect x="-3" y="-2.2" width="3.8" height="4.4" rx="1" fill="#f4c430"/>
-                </g><animateMotion dur="34s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;.45;.45;1" keyTimes="0;.35;.6;1"><mpath href="#lane1"/></animateMotion></g>
-              <!-- your places -->
-              <circle cx="120" cy="52" r="11" fill="#fff" stroke="#c97a00" stroke-width="3"/><text x="120" y="57" text-anchor="middle" font-size="12" fill="#c97a00">★</text>
-              <circle cx="196" cy="268" r="11" fill="#fff" stroke="#1e8e3e" stroke-width="3"/><text x="196" y="273" text-anchor="middle" font-size="12" fill="#1e8e3e">⚑</text>
-              <circle cx="70" cy="200" r="11" fill="#fff" stroke="#6c5ce7" stroke-width="3"/><path d="M64.5 201l5.5-4.5 5.5 4.5M66 200v5h8v-5" fill="none" stroke="#6c5ce7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="146" cy="168" r="16" fill="#1a73e8" opacity=".16"/><circle cx="146" cy="168" r="6.5" fill="#1a73e8" stroke="#fff" stroke-width="2.5"/>
-            </svg>
-            <div class="a-search">
-              <span class="a-field">Search for a place…</span>
-              <span class="a-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></span>
-              <span class="a-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2.2" stroke-linecap="round"><path d="M4 9q8 15 16 0"/><circle cx="4" cy="8" r="1.8" fill="#6c5ce7"/><circle cx="20" cy="8" r="1.8" fill="#6c5ce7"/></svg></span>
-              <span class="a-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.4-4 11.6-4 13 0"/></svg></span>
-            </div>
-            <div class="a-recent">◴ Recent</div>
-          </div>
-        </div></div>
-        <figcaption>A calm map, with the city moving gently along</figcaption>
-      </figure>
-
-      <!-- 2 · navigating -->
-      <figure class="shot reveal">
-        <div class="phone"><span class="vol"></span><div class="screen">
-          <div class="a-top"><div class="a-brand"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg2" x1="22" y1="0" x2="78" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0a8a8f"/><stop offset="1" stop-color="#7ccf3a"/></linearGradient></defs><rect x=".5" y=".5" width="99" height="99" rx="22" fill="#fff" stroke="#dde9e6"/><path d="M27 40Q50 92 73 40" fill="none" stroke="url(#lg2)" stroke-width="9" stroke-linecap="round"/><circle cx="27" cy="36" r="9" fill="#0a8a8f"/><circle cx="73" cy="36" r="9" fill="#7ccf3a"/><circle cx="73" cy="36" r="3.5" fill="#fff"/></svg><span><b>Easy Nav</b><small>Navigating</small></span></div><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
-          <div class="a-body">
-            <div class="nav3d" aria-hidden="true"><div class="plane">
-              <svg viewBox="0 0 340 620" width="340" height="620">
-                <rect width="340" height="620" fill="#efede6"/>
-                <g stroke="#e3e0d6" stroke-width="12" fill="none"><path d="M0 80H340M0 422H340M64 0V620M272 0V620"/></g>
-                <path d="M0 200H340" stroke="#c5dfa8" stroke-width="24"/><path d="M0 200H340" stroke="#deefc8" stroke-width="18"/>
-                <path d="M170 0V620" stroke="#ecd592" stroke-width="28"/><path d="M170 0V620" stroke="#f9e5a3" stroke-width="22"/>
-                <path id="nav3" d="M170 640V222Q170 200 148 200H-20" stroke="#fff" stroke-width="13" fill="none" stroke-linejoin="round"/>
-                <path d="M170 640V222Q170 200 148 200H-20" stroke="#6c5ce7" stroke-width="8" fill="none" stroke-linejoin="round"/>
-                <g><path d="M0 -12L9 9L0 4L-9 9Z" fill="#1a73e8" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" transform="rotate(90)"/>
-                  <animateMotion dur="24s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0.24;.44;.44;.56" keyTimes="0;.55;.7;1"><mpath href="#nav3"/></animateMotion></g>
-              </svg>
-              <i class="b" style="--x:78px;--y:230px;--w:60px;--d:70px;--h:40px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:82px;--y:330px;--w:54px;--d:70px;--h:26px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:78px;--y:432px;--w:64px;--d:60px;--h:34px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:80px;--y:520px;--w:56px;--d:70px;--h:20px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:8px;--y:236px;--w:40px;--d:50px;--h:22px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b lav" style="--x:10px;--y:320px;--w:42px;--d:80px;--h:48px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:6px;--y:440px;--w:46px;--d:60px;--h:18px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:8px;--y:520px;--w:44px;--d:70px;--h:30px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:194px;--y:226px;--w:62px;--d:60px;--h:30px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b lav" style="--x:198px;--y:310px;--w:56px;--d:90px;--h:56px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:194px;--y:432px;--w:60px;--d:60px;--h:24px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:196px;--y:516px;--w:58px;--d:80px;--h:36px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:282px;--y:230px;--w:48px;--d:70px;--h:28px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:284px;--y:330px;--w:46px;--d:60px;--h:18px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:282px;--y:440px;--w:50px;--d:80px;--h:44px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:284px;--y:540px;--w:46px;--d:60px;--h:22px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:78px;--y:96px;--w:64px;--d:80px;--h:30px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b lav" style="--x:196px;--y:96px;--w:60px;--d:84px;--h:46px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:10px;--y:96px;--w:40px;--d:70px;--h:20px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:282px;--y:96px;--w:48px;--d:80px;--h:34px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:80px;--y:8px;--w:60px;--d:60px;--h:24px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:196px;--y:8px;--w:60px;--d:56px;--h:36px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:10px;--y:8px;--w:40px;--d:60px;--h:28px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i><i class="b" style="--x:282px;--y:8px;--w:48px;--d:60px;--h:20px"><i class="t"></i><i class="f"></i><i class="l"></i><i class="r"></i></i>
-            </div></div>
-            <div class="a-banner">
-              <svg class="turn" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21V12a4 4 0 0 0-4-4H6"/><path d="M10 4L6 8l4 4"/></svg>
-              <small>In 200 m</small>
-              <b>Turn left onto Ring Road</b>
-              <svg class="wave" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M0 6 Q12 0 25 6 T50 6 T75 6 T100 6 T125 6 T150 6 T175 6 T200 6" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"><animate attributeName="d" dur="6s" repeatCount="indefinite" values="M0 6 Q12 0 25 6 T50 6 T75 6 T100 6 T125 6 T150 6 T175 6 T200 6;M0 6 Q12 12 25 6 T50 6 T75 6 T100 6 T125 6 T150 6 T175 6 T200 6;M0 6 Q12 0 25 6 T50 6 T75 6 T100 6 T125 6 T150 6 T175 6 T200 6"/></path></svg>
-            </div>
-            <div class="a-trip">
-              <span><b>12 min</b><small>4.2 km · 10:42</small></span>
-              <span class="row"><span class="a-chip">🔊 Voice</span><span class="a-chip end">End</span></span>
-            </div>
-          </div>
-        </div></div>
-        <figcaption>Spoken turns, or a soft alert sound, even with the screen off</figcaption>
-      </figure>
-
-      <!-- 3 · your own routes -->
-      <figure class="shot reveal">
-        <div class="phone"><span class="vol"></span><div class="screen">
-          <div class="a-top"><span class="a-back">‹ Back</span><span class="a-title">Your routes</span><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
-          <div class="a-body">
-            <svg class="a-map" viewBox="0 0 260 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs><linearGradient id="rg3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0a8a8f"/><stop offset="1" stop-color="#7ccf3a"/></linearGradient></defs>
-              <!-- zoomed out: a long drive across the region, through two towns and over a river -->
-              <g transform="translate(0 -16)">
-              <rect width="260" height="420" fill="#f2f0eb"/>
-              <path d="M96 -10C110 40 150 70 140 120S170 190 230 230" stroke="#d3edef" stroke-width="12" fill="none" stroke-linecap="round"/>
-              <path d="M-10 70C40 64 80 40 120 30S200 8 270 4M30 -10C40 40 20 90 40 140S30 200 50 240M180 -10C176 50 214 90 200 160M-10 196C60 186 120 196 270 170" stroke="#e4e1d8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-              <path d="M-10 128C60 126 130 140 270 120" stroke="#c5dfa8" stroke-width="5" fill="none"/><path d="M-10 128C60 126 130 140 270 120" stroke="#deefc8" stroke-width="3" fill="none"/>
-              <path d="M28 166Q46 150 62 140T96 120Q122 106 136 100T156 90Q182 74 196 56T230 30L272 4" stroke="#ecd592" stroke-width="7" fill="none" stroke-linecap="round"/>
-              <path d="M28 166Q46 150 62 140T96 120Q122 106 136 100T156 90Q182 74 196 56T230 30L272 4" stroke="#f9e5a3" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-              <g fill="#e6e2d8"><circle cx="96" cy="120" r="13"/><circle cx="156" cy="90" r="11"/><circle cx="230" cy="30" r="9"/><circle cx="28" cy="166" r="12"/></g>
-              <g font-family="Lexend,sans-serif" font-size="7.5" fill="#8b887e" font-weight="600"><text x="104" y="140">Town</text><text x="166" y="106">Town</text></g>
-              <path id="own3" d="M28 166Q46 150 62 140T96 120Q122 106 136 100T156 90Q182 74 196 56T230 30" stroke="url(#rg3)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <g font-family="Lexend,sans-serif" font-size="9" font-weight="700" text-anchor="middle">
-                <circle cx="28" cy="166" r="8.5" fill="#fff" stroke="#0a8a8f" stroke-width="2.4"/><text x="28" y="169.2" fill="#0a8a8f">1</text>
-                <circle cx="96" cy="120" r="8.5" fill="#fff" stroke="#3e9a6a" stroke-width="2.4"/><text x="96" y="123.2" fill="#3e9a6a">2</text>
-                <circle cx="156" cy="90" r="8.5" fill="#fff" stroke="#5aac4e" stroke-width="2.4"/><text x="156" y="93.2" fill="#5aac4e">3</text>
-              </g>
-              <circle cx="230" cy="30" r="10.5" fill="#fff" stroke="#7ccf3a" stroke-width="2.6"/><path d="M224.5 31l5.5-4.5 5.5 4.5M226 30v5h8v-5" fill="none" stroke="#5a9e22" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              <g transform="translate(14 22)"><rect width="34" height="13" rx="6.5" fill="#fff" stroke="#e3dfd6"/><path d="M6 8.5h22M6 6.5v4M28 6.5v4" stroke="#8b887e" stroke-width="1"/><text x="17" y="6" text-anchor="middle" font-family="Lexend,sans-serif" font-size="5.5" fill="#8b887e">20 km</text></g>
-              <g><circle r="5" fill="#1a73e8" stroke="#fff" stroke-width="2"/>
-                <animateMotion dur="36s" repeatCount="indefinite" calcMode="linear" keyPoints="0;.4;.4;.68;.68;1" keyTimes="0;.24;.36;.6;.72;1"><mpath href="#own3"/></animateMotion></g></g>
-            </svg>
-            <div class="a-sheet">
-              <span class="a-grab"></span>
-              <h4>🛣️ Trip to the native home</h4>
-              <p class="a-addr">146 km · 4 points, joined along the roads</p>
-              <div class="a-go">▶ Follow turn by turn</div>
-              <div class="a-two"><span class="a-pill">↩ Reverse</span><span class="a-pill">Hide from map</span></div>
-              <p class="a-hint">Hold a name and drag it to change the order</p>
-            </div>
-          </div>
-        </div></div>
-        <figcaption>Draw your own routes, and follow them turn by turn</figcaption>
-      </figure>
-
     </div>
   </div>
 </section>
