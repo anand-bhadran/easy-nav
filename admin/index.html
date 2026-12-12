@@ -384,6 +384,17 @@
   .event-pin.list-pin .ei { width: 18px; height: 18px; }
   .event-pin.preview { border: 2px dashed var(--primary); background: #fff; }
   .event-pin.picked { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(108,92,231,.25); }
+  /* the places a guest sees, as the app's small dots */
+  .pin-mini { width: 7px; height: 7px; margin: 6.5px; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(255,255,255,.85); background: #888e96; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+  .pin-mini-favorite { background: #d6a43a; }
+  .pin-mini-point { background: #4f83cc; }
+  .pin-mini-sight { background: #42975a; }
+  .leaflet-tooltip.place-name { padding: 1px 6px; font-size: 11px; }
+  /* zoomed out: events as the app's dots */
+  .pin-mini-event { width: 7px; height: 7px; margin: 6.5px; box-sizing: border-box; border-radius: 50%; border: 1px solid rgba(255,255,255,.85); background: #888e96; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+  .pin-mini-event.now { width: 9px; height: 9px; margin: 5.5px; background: #e0569a; animation: ev-beat 2.2s ease-in-out infinite; }
+  @keyframes ev-beat { 0%, 55%, 100% { transform: scale(1); } 31% { transform: scale(1.3); } }
+  @media (prefers-reduced-motion: reduce) { .pin-mini-event.now { animation: none; } }
   /* the phone: the panel takes the screen; the map opens over it (the Map button, a Map on a card, or setting a
      venue) and Back closes it. On a bigger screen none of this shows: panel and map side by side */
   /* the web app, at the right end of the title row */
@@ -494,8 +505,12 @@
     .leaflet-container .leaflet-control-attribution a { color: #8a877f; }
     .leaflet-control-zoom.zoom-on-touch a + a { border-left-color: rgba(255,255,255,.22) !important; }
   }
+  /* new in this card: the app's amber dot, on its lower right */
+  .tabs .tab span.new-dot { display: block; position: absolute; top: auto; left: auto; right: -3px; bottom: -3px; box-sizing: border-box; width: 12px; min-width: 0; height: 12px; padding: 0; border-radius: 50%; background: #ffc22e; border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); animation: card-beat 5s ease-in-out infinite; }
+  @keyframes card-beat { 0%, 24%, 100% { transform: scale(1); } 13% { transform: scale(1.3); } }
+  @media (prefers-reduced-motion: reduce) { .tabs .tab span.new-dot { animation: none; } }
 </style>
-  <script type="module" crossorigin src="./assets/admin-DqRBsucx.js"></script>
+  <script type="module" crossorigin src="./assets/admin-BRUd9VQD.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -505,7 +520,7 @@
   <!-- who's signed in, on every page: just under the title -->
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
-  <div class="tabs"><button class="tab on" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button></div>
+  <div class="tabs"><button class="tab on" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button></div>
   <!-- signing in, at the top: signed out, the form (a code comes to the email); signed in, who it is and Sign out -->
   <div id="usersSignIn" class="sign-in-card" hidden>
     <p class="muted">Sign in with your admin email to manage events, places, feedback and users.</p>
@@ -547,17 +562,17 @@
     </div>
   </section>
   <!-- people with an account (Supabase): their role (Admin or General) and the Family tag -->
-  <section id="tab-users" hidden>
+  <section id="tab-users">
     <div id="usersBox">
       <p class="muted" id="usersNote"></p>
       <!-- two parts: Active (people with an account) · Pending (an Admin or Family tag waiting for the super admin,
            then people added who haven't signed in yet); "+ Add new user" opens the add form in a pop-up -->
       <div id="usSections" hidden>
-        <div class="us-bar"><div class="chart-switch subtabs" id="usTabs"><button data-us="active" class="on">Active <span id="usActiveN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button><button data-us="guests">Guests <span id="usGuestsN"></span></button></div><button class="primary sug-all add-user" id="statsAllOpen" type="button">📊 Stats for everyone</button><button class="primary sug-all add-user users-add" id="addUserOpen" type="button">+ Add new user</button></div>
-        <div id="us-active"><div id="usersList"></div>
+        <div class="us-bar"><div class="chart-switch subtabs" id="usTabs"><button data-us="guests" class="on">Guests <span id="usGuestsN"></span></button><button data-us="active">Active <span id="usActiveN"></span></button><button data-us="pending">Pending <span id="usPendingN"></span></button></div><button class="primary sug-all add-user" id="statsAllOpen" type="button">📊 Stats for everyone</button><button class="primary sug-all add-user users-add" id="addUserOpen" type="button">+ Add new user</button></div>
+        <div id="us-active" hidden><div id="usersList"></div>
         </div>
-        <!-- Guests: devices used without signing in in the last month (no name or totals: just which app, version, since when) -->
-        <div id="us-guests" hidden><p class="muted" id="guestNote"></p><div id="guestList"></div></div>
+        <!-- Guests: devices used without signing in in the last 90 days (no name or totals: just which app, version, since when) -->
+        <div id="us-guests"><p class="muted" id="guestNote"></p><div id="guestList"></div></div>
         <div id="us-pending" hidden>
           <p class="muted" id="pendingNote"></p>
           <div id="pendingList"></div>
@@ -705,7 +720,7 @@
     </dialog>
     <div id="fbList"></div>
   </section>
-  <section id="tab-events">
+  <section id="tab-events" hidden>
   <p class="muted help-text" id="helpText" hidden>Add or change events for the app: "+ Add event" (or Edit) opens the form. Click the map (or search) to set the venue. Save puts it live: phones get it within the hour, and straight away when someone opens the Events list.</p>
   <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Finished (events that are over) · Archive (rejected suggestions) · Cities;
        the form (a new event, a change, a suggestion being accepted) opens in their place -->
