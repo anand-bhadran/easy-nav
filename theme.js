@@ -1,5 +1,5 @@
-// Light / dark button for the website's pages. The pages follow the device's setting; tapping the button switches, and the
-// choice is kept on this device until it matches the device's setting again. Load it after the page's <style>.
+// Light / dark button for the website's pages. The pages follow the device's setting until the button is tapped; from then
+// on the last choice is remembered in this browser, for every page (the tour and admin too). Load it after the page's <style>.
 (function () {
   var KEY = 'en-theme';
   var root = document.documentElement;
@@ -68,10 +68,7 @@
     } else return;
     button.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
-      try {
-        if ((next === 'dark') === system.matches) localStorage.removeItem(KEY);
-        else localStorage.setItem(KEY, next);
-      } catch (e) {}
+      try { localStorage.setItem(KEY, next); } catch (e) {}
       apply();
     });
     apply();
