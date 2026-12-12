@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Easy Nav</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjNWIzZmQ2Ii8+PHBhdGggZD0iTTI3IDQwUTUwIDkyIDczIDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjI3IiBjeT0iMzYiIHI9IjExIiBmaWxsPSIjZmZmZmZmIi8+PGNpcmNsZSBjeD0iNzMiIGN5PSIzNiIgcj0iMTEiIGZpbGw9IiNmZmQzNGQiLz48Y2lyY2xlIGN4PSI3MyIgY3k9IjM2IiByPSI0LjIiIGZpbGw9IiM1YjNmZDYiLz48L3N2Zz4=">
@@ -372,6 +373,31 @@ footer a:hover{color:var(--purple)}
   .phone,.screens .shot .phone,.split-art .phone{transform:none}
   .cyc>:first-child{opacity:1}
   .door-dots i:first-child{background:#6c5ce7;width:16px}
+}
+
+/* dark mode: follows the device's setting. The phone pictures and the map city stay as the app's light screens */
+@media (prefers-color-scheme: dark){
+  :root{color-scheme:dark;--ink:#17181c;--surface:#212329;--purple:#a79ff5;--purple-2:#c3bdfa;--text:#f1efe9;--muted:#b6b3aa;--line:#34363f}
+  .nav{background:rgba(23,24,28,.86)}
+  .btn-primary{background:linear-gradient(100deg,#6c5ce7,#4b3fa8)}
+  .btn-ghost{background:var(--surface)}
+  #scene{filter:brightness(.5) saturate(.9)}
+  .hero::after{background:linear-gradient(to right,rgba(23,24,28,1) 0%,rgba(23,24,28,.96) 30%,rgba(23,24,28,.8) 42%,rgba(23,24,28,.35) 56%,rgba(23,24,28,0) 70%),
+               radial-gradient(760px 540px at 14% 50%,rgba(23,24,28,.9),rgba(23,24,28,0) 75%),
+               linear-gradient(to bottom,rgba(23,24,28,.85),rgba(23,24,28,0) 22%,rgba(23,24,28,0) 80%,rgba(23,24,28,.96))}
+  h1 .grad{background-image:linear-gradient(100deg,#35c3c8,#93d652)}
+  .band-raise,footer{background:#1c1d22}
+  .card,.pill,.join-menu{background:var(--surface)}
+  .pill.on{background:linear-gradient(100deg,#0a8a8f,#4a8f14)}
+  .ico{background:#253021;border-color:#3d5230}
+  .feat .ico{background:#2c2945;border-color:#453f6e}
+  .screens{border-color:#3a3560;background:radial-gradient(700px 320px at 50% 0%,rgba(108,92,231,.25),rgba(108,92,231,0) 70%),linear-gradient(165deg,#24223a,#1e1d2e)}
+  .join-act:hover{background:#2c2945}
+  .maker img{box-shadow:0 0 0 2px #1c1d22,0 0 0 3px var(--line)}
+  .phone{color:#1b1b18;color-scheme:light;--ink:#fbf8f1;--surface:#fff;--purple:#6c5ce7;--purple-2:#4b3fa8;--text:#1b1b18;--muted:#55534b;--line:#ddd6c6}
+}
+@media (prefers-color-scheme: dark) and (max-width:900px){
+  .hero::after{background:linear-gradient(to bottom,rgba(23,24,28,.9),rgba(23,24,28,.78) 40%,rgba(23,24,28,.82) 75%,rgba(23,24,28,.97))}
 }
 </style>
 </head>

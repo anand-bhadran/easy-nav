@@ -6,6 +6,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Easy Nav · Admin</title>
@@ -214,10 +215,12 @@
   .stats-top small { color: var(--muted); font-size: .78rem; }
   /* Events: one city at a time (shown once events come from more than one) */
   .city-bar[hidden] { display: none; }
-  .city-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
-  .city-bar button { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line, #ddd); background: none; color: inherit; font: inherit; font-size: .85rem; cursor: pointer; }
-  .city-bar button.on { background: var(--primary, #6c5ce7); border-color: transparent; color: #fff; }
-  .city-bar button span { opacity: .7; margin-left: 3px; }
+  /* the states: a slim underlined row under the part's tabs, sliding sideways when there are many */
+  .city-bar { display: flex; gap: 2px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #d5d3cc; }
+  .city-bar::-webkit-scrollbar { display: none; }
+  .city-bar button { flex: 0 0 auto; min-height: 30px; padding: 0 8px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted); font: inherit; font-size: .8rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .city-bar button.on { color: var(--primary-dark); border-bottom-color: var(--primary); }
+  .city-bar button span { opacity: .6; margin-left: 4px; font-size: .72rem; }
   /* the switches as in the app's Usage / Settings one: a light track with a thin edge, bold words, the chosen side in
      soft lavender with a faint purple ring (the keyboard's outline only, not after a click) */
   .chart-switch { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); box-shadow: inset 0 0 0 1px #c5c3bc; margin: 6px 0 10px; }
@@ -258,6 +261,15 @@
   .bars b { font-weight: 600; margin-bottom: 4px; }
   .bars div { gap: 4px; }
   #tab-stats h2 { margin-top: 22px; }
+  /* Archived's parts: a slim underlined row, so they read as inside the tab above, not as more tabs */
+  #arTabs { gap: 2px; padding: 0; margin: 0; background: none; box-shadow: none; border-radius: 0; border-bottom: 1px solid #d5d3cc; }
+  #arTabs button { flex: 1 0 auto; min-height: 30px; padding: 0 4px; font-size: .78rem; font-weight: 600; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  #arTabs button.on { background: none; box-shadow: none; color: var(--primary-dark); border-bottom-color: var(--primary); }
+  #arTabs button span:not(:empty) { min-width: 15px; padding: 0 4px; margin-left: 3px; font-size: .64rem; }
+  .ev-group { display: flex; align-items: center; gap: 6px; width: 100%; margin: 14px 0 6px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 700; text-align: left; }
+  .ev-group span { padding: 0 7px; border-radius: 999px; background: var(--btn-edge); color: #fff; font-size: .72rem; line-height: 1.6; }
+  .ev-group-btn { cursor: pointer; min-height: 40px; }
+  .ev-group i { margin-left: auto; font-style: normal; opacity: .6; }
   .subtabs { margin: 4px 0 12px; }
   .subtabs button span:not(:empty) { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 3px; border-radius: 999px; background: var(--btn-edge); color: #fff; font-size: .7rem; }
   .subtabs button #sugCount2:not(:empty) { background: #f2b544; color: #4a3200; }
@@ -453,8 +465,30 @@
   .ann-send { align-items: center; margin: 12px 0 4px; }
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
+
+  /* dark mode: follows the device's setting (the app's dark greys and lighter purple) */
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --bg: #17181c; --surface: #1f2025; --field: #292b31; --btn: #2a2c31; --btn-edge: #43464e; --ink: #f1efe9; --muted: #b0ada4; --primary: #8b7ff0; --primary-dark: #c0b9fb; --line: #3b3e45; }
+    button.primary { background: #6c5ce7; border-color: #6c5ce7; }
+    button.danger, .req, .sql-err, .ev .state.rejected { color: #ff8a7a; }
+    .ev .state.accepted, .dev-list .dev-in, .mode-text { color: #7fd192; }
+    .sign-note { color: #e0b25c; }
+    .cat-pen, .tab.on, .ev p.reply, .btns .map-btn.on, .ann-preview, .preview-name { background: #2f2b45; }
+    .chart-switch button.on, .dev-list button.on, .help-q.on, .switch .slider::after { background: #4a4478; }
+    .switch .slider { background: #4a4d55; }
+    #results div, .pl-results div, .city-bar, #arTabs { border-bottom-color: var(--line); }
+    #results div:hover, .pl-results div:hover { background: #2f2b45; }
+    .bars i, .hbar i { background: #7d70d6; }
+    .tag-skip, .tab:not([data-tab="events"]) span:not(:empty) { background: #3a355c; color: #e5e1ff; }
+    .tab.on:not([data-tab="events"]) span:not(:empty) { background: rgba(255,255,255,.18); }
+    .city-state .state-name small.stale { color: #ff9d94; background: #47201d; }
+    .city-state .chev, .city-state .count-pill { color: var(--primary-dark); }
+    .ev-issues { background: #3d3216; color: #f0d48a; }
+    aside { box-shadow: 2px 0 12px rgba(0,0,0,.4); }
+    .leaflet-tile-pane { filter: brightness(.68) saturate(.85); }
+  }
 </style>
-  <script type="module" crossorigin src="./assets/admin-EYezZep9.js"></script>
+  <script type="module" crossorigin src="./assets/admin-CE_m0-P3.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/admin-CIGW-MKW.css">
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
@@ -668,7 +702,7 @@
   <p class="muted help-text" id="helpText" hidden>Add or change events for the app: "+ Add event" (or Edit) opens the form. Click the map (or search) to set the venue. Save puts it live: phones get it within the hour, and straight away when someone opens the Events list.</p>
   <!-- Active (on now and to come) · Suggestions (waiting) · Auto · Finished (events that are over) · Archive (rejected suggestions) · Cities;
        the form (a new event, a change, a suggestion being accepted) opens in their place -->
-  <div class="chart-switch subtabs"><button data-sub="suggest" class="on">Suggestions <span id="sugCount2"></span></button><button data-sub="active">Active <span id="activeCount"></span></button><button data-sub="finished">Finished</button><button data-sub="archive">Archive</button><button data-sub="cities">Cities</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
+  <div class="chart-switch subtabs"><button data-sub="suggest" class="on">Suggestions <span id="sugCount2"></span></button><button data-sub="active">Active <span id="activeCount"></span></button><button data-sub="archive">Archived</button><button data-sub="cities">Cities</button><button data-sub="auto" hidden>Auto</button><!-- (Auto, the Gemini finder: hidden for now; remove hidden to bring it back) --></div>
   <div class="city-bar" id="cityBar" hidden></div>
 
   <div id="sub-active" hidden>
@@ -719,12 +753,12 @@
     <div class="row"><button class="primary" id="autoSave" type="button">Save</button></div>
     <p id="autoMsg" class="muted"></p>
   </div>
-  <!-- Finished: events whose end has passed. Archive: rejected suggestions (and, later, auto-skipped ones, tagged) -->
-  <div id="sub-finished" hidden>
-    <div id="archList"></div>
-  </div>
+  <!-- Archived, in parts: Finished (events whose end has passed) · Rejected (by you) · Skipped (by the finder's rules) ·
+       Repeats (already in the app, or seen before) -->
   <div id="sub-archive" hidden>
-    <div id="archSug"></div>
+    <div class="us-bar"><div class="chart-switch subtabs" id="arTabs"><button data-ar="finished" class="on">Finished <span></span></button><button data-ar="rejected">Rejected <span></span></button><button data-ar="skipped">Skipped <span></span></button><button data-ar="repeat">Repeats <span></span></button></div></div>
+    <div id="archList"></div>
+    <div id="archSug" hidden></div>
   </div>
   <!-- Cities: the towns events are labelled with and the finder searches, under their state; Auto = searched every week -->
   <div id="sub-cities" hidden>
