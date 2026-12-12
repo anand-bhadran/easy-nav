@@ -37,7 +37,7 @@
   <p>Your homes, Door Steps, saved places, routes, trips, trip history, reminders, recent searches and settings are kept on your device. Without an account, we don’t receive them. (What is sent about you without an account is under “What the app sends”.)</p>
 
   <h2>Your location</h2>
-  <p>Your location is used on the device to show the map, guide you and give alerts on the way. It leaves the device only when you share it with someone, or include a trip in a problem report.</p>
+  <p>Your location is used on the device to show the map, guide you and give alerts on the way. Your position leaves the device only when you share it with someone, or include a trip in a problem report. Without an account, the name of the nearest town (not your position) is sent to the Easy Nav team, to know where the app is used; you can switch this off with “Share usage totals”.</p>
   <p>The app uses your location in the background only while you are navigating, and shows a notification. It keeps your last known position, so a trip can start before GPS is ready.</p>
 
   <h2>If you sign in</h2>
@@ -55,7 +55,8 @@
   <p><strong>Feedback:</strong> what you write, and a photo if you add one, with your name if you’ve added it and the app version, so the team can read it and reply.</p>
   <p><strong>Trip reports:</strong> if you report a problem with a trip and choose to include it, the place you went to, the date, the distance and the path travelled, only to look into the problem. You can leave the trip out.</p>
   <p><strong>Suggestions:</strong> an event, or a place for everyone’s map, with your name if you’ve added it. They are checked before anyone else sees them.</p>
-  <p><strong>Usage totals:</strong> about once a day, monthly totals (number of trips, kilometres, searches and places saved), your level, the app version and a random device number, with your name and town or city if you’ve added them. No places, routes, locations or search words. Without an account the totals are not sent: only the app version, the device number and your name and town or city. You can switch this off in 👤 → Settings → “Share usage totals”.</p>
+  <p><strong>Usage totals:</strong> about once a day, monthly totals (number of trips, kilometres, searches and places saved), your level, the app version and a random device number, with your name and town or city if you’ve added them. No places, routes, exact locations or search words. Without an account the totals are not sent: only the app version, the device number, your name and town or city if you’ve added them, and, if you haven’t added a town, the name of the town nearest to you, worked out on your phone from your location; also on how many of the last 30 days the app was opened, and your Android version. You can switch this off in 👤 → Settings → “Share usage totals”.</p>
+  <p>How the app is used: which pages and buttons are used (for example that Events was opened or navigation was started), with the app version, the language and a random number for this installation, sent to PostHog. No places, locations, search words, names, emails or messages. You can turn it off with “Share usage totals” in 👤 → Settings.</p>
   <p><strong>Errors:</strong> if the app runs into one, a short technical report of it. In the Google Play version it has no personal details. The copies downloaded from our website and the web version also include the name you gave, so the team can help.</p>
 
   <h2>Camera and reminders</h2>
@@ -67,6 +68,7 @@
 
   <h2>Services that run the app</h2>
   <p><strong>Supabase:</strong> accounts, backups, friends, chats, feedback and suggestions are stored in its database, protected so that each person can only read their own data.</p>
+  <p>PostHog: receives the usage actions described above, to show which parts of the app are used. Like any server it sees your internet address when the app connects; we ask it not to work out a location from it.</p>
   <p><strong>Google:</strong> only if you choose Google sign-in. Google Fonts supplies the app’s lettering.</p>
   <p><strong>Maps, routes and search (OpenFreeMap, OpenStreetMap, Esri satellite view, OSRM, routing.openstreetmap.de, Photon and Nominatim):</strong> the app asks them for map pictures, routes and search results. These requests include the area, places or words being looked up, but not your name or account.</p>
   <p><strong>GitHub Pages:</strong> hosts our website and the web version. Each service has its own privacy policy.</p>
