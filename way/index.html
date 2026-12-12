@@ -31,7 +31,7 @@
 
   <div id="android" hidden>
     <a id="open" class="btn main" href="#">Open in Easy Nav</a>
-    <a class="btn ghost" href="../EasyNav.apk">Don't have the app? Download it</a>
+    <a class="btn ghost" href="#" role="button" data-soon="Coming soon on Google Play">Don't have the app?</a>
     <p id="after">After installing, come back here and tap Open.</p>
     <button id="copy" class="ghost" type="button">Copy, to paste in the app</button>
   </div>
@@ -59,6 +59,18 @@
       navigator.clipboard.writeText(code).then(function () { b.textContent = 'Copied. In Easy Nav: Home button, then Add a shared way'; });
     };
   }
+</script>
+<script>
+/* the Android app isn't offered here for now (it's on its way to Google Play): a tap says so for a moment */
+document.querySelectorAll('[data-soon]').forEach(function (a) {
+  var label = a.textContent, timer
+  a.addEventListener('click', function (e) {
+    e.preventDefault()
+    a.textContent = a.getAttribute('data-soon')
+    clearTimeout(timer)
+    timer = setTimeout(function () { a.textContent = label }, 2500)
+  })
+})
 </script>
 </body>
 </html>

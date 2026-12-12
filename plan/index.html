@@ -32,7 +32,7 @@
   <div id="ok" hidden>
     <a id="open" class="btn main" href="#" hidden>Open in the Easy Nav app</a>
     <a id="web" class="btn" href="#">Open in the web app</a>
-    <a id="apk" class="btn ghost" href="../EasyNav.apk" hidden>Don't have the app? Download it</a>
+    <a id="apk" class="btn ghost" href="#" role="button" data-soon="Coming soon on Google Play" hidden>Don't have the app?</a>
   </div>
   <p id="bad" hidden>This link looks incomplete. Please ask for it to be sent again.</p>
 </main>
@@ -59,6 +59,18 @@
       if (!noApp) location.href = link;
     }
   }
+</script>
+<script>
+/* the Android app isn't offered here for now (it's on its way to Google Play): a tap says so for a moment */
+document.querySelectorAll('[data-soon]').forEach(function (a) {
+  var label = a.textContent, timer
+  a.addEventListener('click', function (e) {
+    e.preventDefault()
+    a.textContent = a.getAttribute('data-soon')
+    clearTimeout(timer)
+    timer = setTimeout(function () { a.textContent = label }, 2500)
+  })
+})
 </script>
 </body>
 </html>
