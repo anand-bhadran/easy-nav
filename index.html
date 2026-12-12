@@ -381,10 +381,9 @@ footer a:hover{color:var(--purple)}
   .nav{background:rgba(23,24,28,.86)}
   .btn-primary{background:linear-gradient(100deg,#6c5ce7,#4b3fa8)}
   .btn-ghost{background:var(--surface)}
-  #scene{filter:brightness(.5) saturate(.9)}
-  .hero::after{background:linear-gradient(to right,rgba(23,24,28,1) 0%,rgba(23,24,28,.96) 30%,rgba(23,24,28,.8) 42%,rgba(23,24,28,.35) 56%,rgba(23,24,28,0) 70%),
-               radial-gradient(760px 540px at 14% 50%,rgba(23,24,28,.9),rgba(23,24,28,0) 75%),
-               linear-gradient(to bottom,rgba(23,24,28,.85),rgba(23,24,28,0) 22%,rgba(23,24,28,0) 80%,rgba(23,24,28,.96))}
+  .hero::after{background:linear-gradient(to right,rgba(23,24,28,1) 0%,rgba(23,24,28,.93) 26%,rgba(23,24,28,.66) 40%,rgba(23,24,28,.2) 53%,rgba(23,24,28,0) 62%),
+               radial-gradient(660px 480px at 12% 50%,rgba(23,24,28,.85),rgba(23,24,28,0) 75%),
+               linear-gradient(to bottom,rgba(23,24,28,.7),rgba(23,24,28,0) 16%,rgba(23,24,28,0) 88%,rgba(23,24,28,.96))}
   h1 .grad{background-image:linear-gradient(100deg,#35c3c8,#93d652)}
   .band-raise,footer{background:#1c1d22}
   .card,.pill,.join-menu{background:var(--surface)}
@@ -397,9 +396,10 @@ footer a:hover{color:var(--purple)}
   .phone{color:#1b1b18;color-scheme:light;--ink:#fbf8f1;--surface:#fff;--purple:#6c5ce7;--purple-2:#4b3fa8;--text:#1b1b18;--muted:#55534b;--line:#ddd6c6}
 }
 @media (prefers-color-scheme: dark) and (max-width:900px){
-  .hero::after{background:linear-gradient(to bottom,rgba(23,24,28,.9),rgba(23,24,28,.78) 40%,rgba(23,24,28,.82) 75%,rgba(23,24,28,.97))}
+  .hero::after{background:linear-gradient(to bottom,rgba(23,24,28,.84),rgba(23,24,28,.66) 40%,rgba(23,24,28,.7) 75%,rgba(23,24,28,.97))}
 }
 </style>
+<script src="theme.js"></script>
 </head>
 <body>
 
@@ -442,7 +442,7 @@ footer a:hover{color:var(--purple)}
       <p class="eyebrow">See it in Kochi</p>
       <h2>One map, many ways to use it</h2>
     </div>
-    <div class="tour-frame reveal"><iframe src="tour/" title="Easy Nav in Kochi: an animated map" loading="lazy"></iframe></div>
+    <div class="tour-frame reveal"><iframe src="tour/?theme=site" title="Easy Nav in Kochi: an animated map" loading="lazy"></iframe></div>
   </div>
 </section>
 
@@ -814,7 +814,7 @@ footer a:hover{color:var(--purple)}
     bx(flat(0x7cb3dd), 0.7, 0.5, 4.2, RIVER_X-RIVER_W/2+2.85, 0.62, jz);
   });
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+  var amb = new THREE.AmbientLight(0xffffff, 0.9); scene.add(amb);
   var key = new THREE.DirectionalLight(0xffffff, 0.85);
   key.position.set(-18, 34, 16); scene.add(key);
   var rim = new THREE.PointLight(0xc9c2f7, 0.6, 220);
@@ -1403,6 +1403,34 @@ footer a:hover{color:var(--purple)}
   var SHOW_S = 1.4, SET_OFF_S = 0.5, DRAW_S = 13, GONE_S = 1.6, REST_S = 1.6;
   var ARRIVE_S = SHOW_S + SET_OFF_S + DRAW_S, LAP_S = ARRIVE_S + 0.4 + GONE_S + REST_S;
   var s = 0, lapAt = 0, last = performance.now();
+  /* dark mode: the same city at night, in the app's dark map colours. The vehicles keep their own, so they stand out */
+  var NIGHT = {
+    0xefede6:0x222429, 0xd3edef:0x1d3c5c, 0xc4e4e8:0x2c5071, 0xe3e0d6:0x3c404a,       // land, water, banks, roads
+    0xecd592:0x6b5a28, 0xf9e5a3:0x9c8742, 0xc5dfa8:0x34502a, 0xdeefc8:0x4f7038,       // national and state highways
+    0xfbfaf6:0x6a7083, 0xf1eee6:0x585e70, 0xd9d3fb:0x7a6fc4,                          // buildings
+    0xcfe5c0:0x3d6a45, 0xc9b9a0:0x6a5c4c,                                             // trees
+    0xaaa69d:0x6d727e, 0x96928a:0x565a65, 0xb6b2a9:0x858b99, 0x7b7871:0x3a3d46,       // metro deck and bed
+    0x5fb89d:0x3fd2a8, 0xb3afa6:0x737887, 0xa29e95:0x60646f, 0xe9e7e1:0x656a77,       // metro line, piers, flyover
+    0x524f4a:0x2e3038, 0xe6dccb:0x6e6553
+  };
+  function cityColours(){
+    var dark = !!(window.enIsDark && window.enIsDark());
+    scene.traverse(function(o){
+      [].concat(o.material || []).forEach(function(m){
+        if(!m.color) return;
+        if(m.userData.day === undefined) m.userData.day = m.color.getHex();
+        var night = NIGHT[m.userData.day];
+        if(night === undefined) return;
+        m.color.setHex(dark ? night : m.userData.day);
+        if(m.emissive && m.userData.day === 0x524f4a) m.emissive.setHex(dark ? 0x3d404a : 0x75726b);
+      });
+    });
+    scene.fog.color.setHex(dark ? 0x17181c : 0xfbf8f1);
+    amb.intensity = dark ? 0.8 : 0.9;
+  }
+  cityColours();
+  window.addEventListener('themechange', function(){ cityColours(); renderer.render(scene, camera); });
+
   var visible = true, inView = true;
   document.addEventListener('visibilitychange', function(){ visible = !document.hidden; last = performance.now(); });
   new IntersectionObserver(function(es){ inView = es[0].isIntersecting; last = performance.now(); }).observe(canvas);
