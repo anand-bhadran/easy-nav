@@ -35,7 +35,8 @@
     <p id="after">After installing, come back here and tap Open.</p>
     <button id="copy" class="ghost" type="button">Copy, to paste in the app</button>
   </div>
-  <p id="elsewhere" hidden>Please open this link on your Android phone. Easy Nav isn't available for other phones yet.</p>
+  <p id="elsewhere" hidden>The Easy Nav app is for Android phones. You can open it in the web app instead.</p>
+  <a id="web" class="btn ghost" href="#" hidden>Open in the web app</a>
   <p id="bad" hidden>This link looks incomplete. Please ask for it to be sent again.</p>
 </main>
 <script>
@@ -45,13 +46,19 @@
   var android = /Android/i.test(navigator.userAgent);
   var show = function (id) { document.getElementById(id).hidden = false; };
   if (!code) show('bad');
-  else if (!android) show('elsewhere');
   else {
+    // (the web app, on any phone or computer: it reads the way from the address after # and offers to add it)
+    var webLink = location.origin + '/app/#' + code;
+    var web = document.getElementById('web');
+    web.href = webLink;
+    show('web');
+  }
+  if (code && !android) { show('elsewhere'); document.getElementById('web').className = 'btn main'; }
+  else if (code) {
     show('android');
-    // (no app: Android comes back to this same page, which then doesn't try again by itself)
+    // (no app on this phone: Android goes on to the web app, which adds the way the same)
     var noApp = location.search.indexOf('noapp') >= 0;
-    var back = location.origin + location.pathname + '?noapp=1' + location.hash;
-    var link = 'intent://way/' + code + '#Intent;scheme=easynav;package=in.easynav.app;S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+    var link = 'intent://way/' + code + '#Intent;scheme=easynav;package=in.easynav.app;S.browser_fallback_url=' + encodeURIComponent(webLink) + ';end';
     document.getElementById('open').href = link;
     if (!noApp) location.href = link;
     document.getElementById('copy').onclick = function () {
