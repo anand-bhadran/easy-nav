@@ -72,6 +72,7 @@
   /* the devices by a person's name: the most recent one first, full colour; the rest smaller and quieter */
   .used-pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #eceafb; color: #4b3fb4; font-size: .72rem; font-weight: 700; vertical-align: 2px; }
   .used-pill.today { background: #dcf3e4; color: #156c3a; }
+  .place-pill { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: rgba(47, 111, 214, .14); color: #2557b8; font-size: .78rem; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
   .user-devs { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: -2px; }
   .user-devs .dev-kind svg { width: 14px; height: 14px; display: block; opacity: .45; }
   .user-devs .dev-kind.recent svg { width: 18px; height: 18px; opacity: 1; }
@@ -496,6 +497,46 @@
   #annSend.armed { background: #2e7d32; border-color: #2e7d32; }
   .ann-row .tx p { margin: 4px 0 0; overflow-wrap: anywhere; }
 
+  /* Stats card: tiles, the by-state rows, small bars */
+  .st-note { margin: 0 0 10px; }
+  .st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .st-tile { display: flex; flex-direction: column; gap: 1px; padding: 10px 12px; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); }
+  .st-tile b { font-size: 1.55rem; line-height: 1.15; }
+  .st-tile span { font-size: .88rem; font-weight: 600; }
+  .st-tile small { font-size: .76rem; color: var(--muted); }
+  .st-h { margin: 20px 0 8px; font-size: 1.05rem; }
+  .st-card { padding: 6px 14px 12px; border: 1.5px solid var(--btn-edge); border-radius: 14px; background: var(--btn); }
+  .st-state { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding: 9px 0; border-top: 1px solid var(--btn-edge); }
+  .st-state:first-child { border-top: 0; }
+  .st-state.all b { color: var(--primary-dark); }
+  .st-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .st-pill { padding: 1px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .st-pill.c { background: rgba(47, 111, 214, .14); color: #2557b8; }
+  .st-pill.e { background: rgba(14, 150, 160, .14); color: #0b7f88; }
+  .st-pill.s { background: rgba(232, 149, 17, .18); color: #a8610a; }
+  .st-pill.grey { background: rgba(110, 108, 100, .16); color: #77746b; }
+  .st-kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--btn-edge); }
+  .st-kv:first-child { border-top: 0; }
+  .st-sub { margin: 14px 0 6px; font-size: .82rem; font-weight: 700; color: var(--muted); }
+  .st-sub.first { margin-top: 8px; }
+  .st-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+  .st-l { flex: 0 0 8.5em; font-size: .9rem; }
+  .st-track { flex: 1; height: 10px; border-radius: 999px; background: rgba(110, 108, 100, .14); overflow: hidden; }
+  .st-track i { display: block; height: 100%; border-radius: 999px; }
+  .st-track i.ev { background: #19a7b0; }
+  .st-track i.us { background: #8b7fe6; }
+  .st-row b { flex: 0 0 2.4em; text-align: right; font-size: .9rem; }
+  .bars i.stack { display: flex; flex-direction: column-reverse; overflow: hidden; background: none; }
+  .bars s { display: block; text-decoration: none; background: #b7aef0; }
+  .bars div.now s.plain { background: var(--primary); }
+  .bars s.new, .st-legend s.new { background: #f0b45a; }
+  .bars s.done, .st-legend s.done { background: #6fc68a; }
+  .bars s.archive, .st-legend s.archive { background: #c4c1b8; }
+  .st-legend { display: flex; gap: 14px; margin: 6px 0 0; font-size: .8rem; color: var(--muted); }
+  .st-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .st-legend s { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+  @media (max-width: 760px) { .st-l { flex-basis: 7em; } }
+
   /* dark mode: follows the device's setting (the app's dark greys and lighter purple) */
   @media (prefers-color-scheme: dark) {
     :root { color-scheme: dark; --bg: #17181c; --surface: #1f2025; --field: #292b31; --btn: #2a2c31; --btn-edge: #43464e; --ink: #f1efe9; --muted: #b0ada4; --primary: #8b7ff0; --primary-dark: #c0b9fb; --line: #3b3e45; }
@@ -512,11 +553,22 @@
     .tag-skip, .tab:not([data-tab="events"]) span:not(:empty) { background: #3a355c; color: #e5e1ff; }
     .used-pill { background: #3a355c; color: #e5e1ff; }
     .used-pill.today { background: #1e4630; color: #b9efcd; }
+    .place-pill { background: rgba(120, 170, 255, .18); color: #9cc2ff; }
     .tab.on:not([data-tab="events"]) span:not(:empty) { background: rgba(255,255,255,.18); }
     .city-state .state-name small.stale { color: #ff9d94; background: #47201d; }
     .city-state .chev, .city-state .count-pill, .city-row .count-pill { color: var(--primary-dark); }
     .city-row .count-pill.spot-pill, .city-state .count-pill.spot-pill { background: rgba(240, 180, 90, .2); color: #f0b45a; }
     .city-state .count-pill.ev-pill, .city-row .count-pill.ev-pill { background: rgba(80, 200, 210, .16); color: #5fd0d6; }
+    .st-pill.c { background: rgba(120, 170, 255, .18); color: #9cc2ff; }
+    .st-pill.e { background: rgba(80, 200, 210, .16); color: #5fd0d6; }
+    .st-pill.s { background: rgba(240, 180, 90, .2); color: #f0b45a; }
+    .st-pill.grey { background: rgba(176, 173, 164, .14); color: #9a978e; }
+    .st-track { background: rgba(176, 173, 164, .16); }
+    .st-track i.us { background: #7d70d6; }
+    .bars s { background: #7d70d6; }
+    .bars s.new, .st-legend s.new { background: #d9a24c; }
+    .bars s.done, .st-legend s.done { background: #5aa874; }
+    .bars s.archive, .st-legend s.archive { background: #6a6c72; }
     .city-state .count-pill.cities-pill { background: rgba(120, 170, 255, .18); color: #9cc2ff; }
     .city-state .count-pill.ev-pill.zero, .city-row .count-pill.ev-pill.zero, .city-state .count-pill.spot-pill.low, .city-row .count-pill.spot-pill.low { background: rgba(176, 173, 164, .14); color: #9a978e; }
     .ev-issues { background: #3d3216; color: #f0d48a; }
@@ -528,7 +580,7 @@
   @keyframes card-beat { 0%, 24%, 100% { transform: scale(1); } 13% { transform: scale(1.3); } }
   @media (prefers-reduced-motion: reduce) { .tabs .tab span.new-dot { animation: none; } }
 </style>
-  <script type="module" crossorigin src="./assets/admin-BTbQrLju.js"></script>
+  <script type="module" crossorigin src="./assets/admin-DiiM2T1B.js"></script>
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
 <body class="locked">
@@ -537,7 +589,7 @@
   <!-- who's signed in, on every page: just under the title -->
   <p class="muted account-line" id="accountLine" hidden><span id="usersWho"></span> · <button class="link" id="usersOut">Sign out</button></p>
   <!-- Events (the published list) · Suggestions (sent from phones) · Feedback (sent from phones) -->
-  <div class="tabs"><button class="tab on" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button><button class="tab" data-tab="spots" data-icon="sight">Spots <span id="spCount"></span></button><button class="tab" data-tab="cities" data-icon="buildings">States</button></div>
+  <div class="tabs"><button class="tab on" data-tab="users" data-icon="profile">Users <span id="usCount"></span></button><button class="tab" data-tab="feedback" data-icon="edit">Feedback <span id="fbCount"></span></button><button class="tab" data-tab="events" data-icon="calendar">Events <span id="sugCount"></span></button><button class="tab" data-tab="places" data-icon="star">Places <span id="plCount"></span></button><button class="tab" data-tab="system" data-icon="layers">System</button><button class="tab" data-tab="sql" data-icon="search">SQL</button><button class="tab" data-tab="cats" data-icon="pin">Categories</button><button class="tab" data-tab="spots" data-icon="sight">Spots <span id="spCount"></span></button><button class="tab" data-tab="cities" data-icon="buildings">States</button><button class="tab" data-tab="stats" data-icon="chart">Stats</button></div>
   <!-- signing in, at the top: signed out, the form (a code comes to the email); signed in, who it is and Sign out -->
   <div id="usersSignIn" class="sign-in-card" hidden>
     <p class="muted">Sign in with your admin email to manage events, places, feedback and users.</p>
@@ -824,6 +876,15 @@
     <p class="muted">Each city keeps its best 20 spots. Archive takes a spot off everyone's map; Restore puts it back.</p>
   </section>
   <!-- Cities (its own card): the towns events are labelled with and the finders search (events weekly; spots on Find places), under their state; Auto = searched every week -->
+  <section id="tab-stats" hidden>
+    <p class="muted st-note" id="stNote"></p>
+    <div class="st-tiles" id="stTiles"></div>
+    <h3 class="st-h">By state</h3><div class="st-card" id="stStates"></div>
+    <h3 class="st-h">Users</h3><div class="st-card" id="stUsers"></div>
+    <h3 class="st-h">Events</h3><div class="st-card" id="stEvents"></div>
+    <h3 class="st-h">Feedback</h3><div class="st-card" id="stFeedback"></div>
+    <p class="muted">Nothing new is collected: these are counts of what the admin already holds. Trips, distance and searches: Users → a person's Stats.</p>
+  </section>
   <section id="tab-cities" hidden>
     <div class="us-bar ev-bar"><span class="muted" id="cityNote"></span><label class="switch-line auto-sw" id="autoSw" hidden title="Events the finder is sure about (source, dates, map pin, no duplicate) go live without waiting for you"><span class="switch"><input type="checkbox" id="autoApprove"><span class="slider"></span></span><span class="mode-text">🤖 Auto-approve</span></label><button class="primary sug-all" id="cityAddOpen" type="button">+ Add city</button></div>
     <div class="city-add" id="cityAdd" hidden>
