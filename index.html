@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=Lexend:wght@400;600;700&family=Noto+Serif+Devanagari:wght@800&family=Noto+Serif+Malayalam:wght@800&family=Noto+Serif+Tamil:wght@800&family=Noto+Serif+Kannada:wght@800&family=Noto+Serif+Telugu:wght@800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a calm 3D city (in the app's own map colours, with its metro, water metro and buses
    pausing and moving on) anchors the hero; everything below is a single calm column of wide bands. */
@@ -88,6 +88,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple-2);outline-o
 .hero-copy{max-width:36rem;display:flex;flex-direction:column;gap:22px}
 h1{font-size:clamp(2.9rem,7.2vw,5rem);font-weight:800;letter-spacing:-.035em}
 h1 .grad{background:linear-gradient(100deg,#0a8a8f,#4a8f14);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the headline, said in turn in the app's languages */
+.says{display:grid}
+.say{grid-area:1/1;align-self:center;opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s}
+.say.on{opacity:1;transform:none}
+.say:not([lang="en"]){letter-spacing:0;line-height:1.35;font-size:.68em}
+.say[lang="hi"]{font-family:'Noto Serif Devanagari',serif;font-size:.82em}
+.say[lang="ml"]{font-family:'Noto Serif Malayalam',serif}
+.say[lang="ta"]{font-family:'Noto Serif Tamil',serif;font-size:.58em}
+.say[lang="kn"]{font-family:'Noto Serif Kannada',serif;font-size:.8em}
+.say[lang="te"]{font-family:'Noto Serif Telugu',serif;font-size:.8em}
 .lede{font-size:1.19rem;color:var(--muted);max-width:33rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
 .hero-note{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted)}
@@ -423,7 +433,14 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">Calm maps · Your own routes</p>
-      <h1>Your map.<br><span class="grad">Your way.</span></h1>
+      <h1 class="says" aria-label="Your map. Your way.">
+        <span class="say on" lang="en" aria-hidden="true">Your map.<br><span class="grad">Your way.</span></span>
+        <span class="say" lang="hi" aria-hidden="true">आपका नक्शा।<br><span class="grad">आपका रास्ता।</span></span>
+        <span class="say" lang="ml" aria-hidden="true">നിങ്ങളുടെ മാപ്പ്.<br><span class="grad">നിങ്ങളുടെ വഴി.</span></span>
+        <span class="say" lang="ta" aria-hidden="true">உங்கள் வரைபடம்.<br><span class="grad">உங்கள் வழி.</span></span>
+        <span class="say" lang="kn" aria-hidden="true">ನಿಮ್ಮ ನಕ್ಷೆ.<br><span class="grad">ನಿಮ್ಮ ದಾರಿ.</span></span>
+        <span class="say" lang="te" aria-hidden="true">మీ మ్యాప్.<br><span class="grad">మీ దారి.</span></span>
+      </h1>
       <p class="lede">One simple map for your whole day: find your way, plan trips, see what's on nearby and meet up with friends. Clear to read, no ads, and easy to make your own.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#" role="button" data-soon="Coming soon on Google Play">Android app</a>
@@ -543,6 +560,16 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
   </div>
 </footer>
 
+<script>
+/* one language at a time; English stays for anyone who asked for less motion */
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var says = document.querySelectorAll('.say'), i = 0;
+  setInterval(function(){
+    says[i].classList.remove('on'); i = (i + 1) % says.length; says[i].classList.add('on');
+  }, 3500);
+})();
+</script>
 <script src="three.min.js"></script>
 <script>
 (function(){
