@@ -580,7 +580,7 @@
   @keyframes card-beat { 0%, 24%, 100% { transform: scale(1); } 13% { transform: scale(1.3); } }
   @media (prefers-reduced-motion: reduce) { .tabs .tab span.new-dot { animation: none; } }
 </style>
-  <script type="module" crossorigin src="./assets/admin-B1JIV6Y4.js"></script>
+  <script type="module" crossorigin src="./assets/admin-D1mxbyAK.js"></script>
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
 <body class="locked">
@@ -618,8 +618,7 @@
       <label>Short note</label><input id="plAddShort" maxlength="120" autocomplete="off" placeholder="Optional: what or where it is">
       <label>Type</label><div class="chart-switch" id="plAddType"><button type="button" data-v="favorite" class="on">⭐ Favourite</button><button type="button" data-v="point">📍 Point</button><button type="button" data-v="sight">👀 Sight</button></div>
       <p class="muted" id="plAddWhere">Spot: not set (search the name and pick it, or paste coordinates)</p>
-      <label>Coordinates <span class="muted">(optional: paste them from Google Maps, e.g. 9.98, 76.30)</span></label><input id="plAddCoords" placeholder="9.98, 76.30" autocomplete="off" inputmode="decimal">
-      <div class="row" style="margin-top:12px"><button class="primary" id="plAddSave" type="button">Add to everyone's map</button></div>
+          <div class="row" style="margin-top:12px"><button class="primary" id="plAddSave" type="button">Add to everyone's map</button></div>
     </dialog>
     <p class="muted" id="plNote"></p>
     <div id="plList"></div>
@@ -819,13 +818,13 @@
   <label>Time <span class="muted">(optional, on the hour: an event on one day)</span></label><select id="time"></select>
   <label>Source link <span class="muted">(optional: the page the facts came from; shown in this admin only)</span></label><input id="source" type="url" placeholder="https://…" autocomplete="off">
   <label class="check-line"><input id="paid" type="checkbox"> 🎟 Paid (a ticket or entry fee)</label>
-  <label>Venue <span class="req">*</span></label><input id="venue" placeholder="Search a place and pick it" autocomplete="off"><div id="results"></div>
+  <label>Venue <span class="req">*</span></label><input id="venue" placeholder="Search a place, or paste coordinates" autocomplete="off"><div id="results"></div>
   <div class="row">
     <div><label>Starts <span class="req">*</span></label><input id="start" type="date"></div>
     <div><label>Ends</label><input id="end" type="date"></div>
   </div>
   <label>Short note</label><textarea id="note"></textarea>
-  <p class="muted" id="where">Spot: not set (search the venue and pick it, or paste coordinates)</p>
+  <p class="muted" id="where">Spot: not set (search the venue and pick it, or paste coordinates in the Venue box)</p>
   <label>Coordinates <span class="muted">(optional: paste them from Google Maps, e.g. 9.98, 76.30)</span></label><input id="coords" placeholder="9.98, 76.30" autocomplete="off" inputmode="decimal">
   <div class="row"><button class="primary" id="save">Save</button><button id="clear">Cancel</button></div>
   <div id="status"></div>
