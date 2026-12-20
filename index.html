@@ -208,26 +208,9 @@ h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .a-tr-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:3px}
 .a-tr-btns>span{padding:8px 4px;font-size:11.5px}
 
-/* way to my door: the app's own four scenes take turns (5 s each): the main gate, parking, the
-   lobby and the lift. Drawn at the app's size (320 x 210) and scaled into the phone */
-.door-stage{position:absolute;left:0;right:0;top:0;height:230px;overflow:hidden;background:#f6f3ec}
-.cyc{position:relative}
-.cyc>*{position:absolute;opacity:0;animation:cyc 20s infinite}
-.cyc>:nth-child(2){animation-delay:5s}
-.cyc>:nth-child(3){animation-delay:10s}
-.cyc>:nth-child(4){animation-delay:15s}
-@keyframes cyc{0%{opacity:0}4%{opacity:1}22%{opacity:1}26%{opacity:0}100%{opacity:0}}
-.door-scenes{position:absolute;left:5px;top:42px;width:320px;height:210px;transform:scale(.725);transform-origin:0 0}
 .dw{left:0;top:0;width:320px;height:210px;border-radius:12px;overflow:hidden;--wall:#efe9dd;--wall2:#ddd5c5;--park-wall:#cfcbc2;--park-floor:#8f8c86}
 .dw div,.dw i{position:absolute;box-sizing:border-box}
-.door-label{position:absolute;top:10px;left:10px;right:60px;height:26px}
-.door-label span{left:0;top:0;background:rgba(255,255,255,.97);border:1px solid #e3dfd6;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:#4b3fa8;white-space:nowrap;box-shadow:0 4px 12px -8px rgba(0,0,0,.4)}
-.door-dots{position:absolute;top:19px;right:12px;display:flex;gap:5px}
-.door-dots i{width:7px;height:7px;border-radius:99px;background:#d8d3c4;animation:dot 20s infinite}
-.door-dots i:nth-child(2){animation-delay:5s}.door-dots i:nth-child(3){animation-delay:10s}.door-dots i:nth-child(4){animation-delay:15s}
 @keyframes dot{0%{background:#d8d3c4;width:7px}4%{background:#6c5ce7;width:16px}22%{background:#6c5ce7;width:16px}26%{background:#d8d3c4;width:7px}100%{background:#d8d3c4;width:7px}}
-.door-say{height:32px}
-.door-say p{margin:0;left:0;right:0;top:0;font-size:11px;line-height:1.45;color:var(--amuted)}
 
 /* 1 · the main gate: the guard steps out and waves, the barrier lifts */
 .dw-gate{background:linear-gradient(#bfe0f4 0 62%,#a9a498 62%)}
@@ -372,7 +355,6 @@ footer a:hover{color:var(--purple)}
   .reveal{opacity:1;transform:none}
   .phone,.screens .shot .phone,.split-art .phone{transform:none}
   .cyc>:first-child{opacity:1}
-  .door-dots i:first-child{background:#6c5ce7;width:16px}
 }
 
 /* dark mode: follows the device's setting. The phone pictures and the map city stay as the app's light screens */
@@ -415,7 +397,6 @@ footer a:hover{color:var(--purple)}
       <a href="#tour">See it</a>
       <a href="#what">What it does</a>
       <a href="#features">Features</a>
-      <a href="#door">Door step</a>
       <a class="btn btn-primary btn-sm" href="#" role="button" data-soon="Coming soon">Android app</a>
       <a class="btn btn-ghost btn-sm" href="app/" target="_blank" rel="noopener">Web app</a>
     </nav>
@@ -504,48 +485,6 @@ footer a:hover{color:var(--purple)}
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/></svg></span><div><h3>Friends</h3><p>Chat and share your live location, only with people you choose and only for as long as you choose.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.840 4.610a5.500 5.500 0 0 0-7.780 0L12 5.670l-1.060-1.060a5.500 5.500 0 0 0-7.780 7.780L12 21.230l8.840-8.840a5.500 5.500 0 0 0 0-7.780z"/></svg></span><div><h3>Social events</h3><p>Make your own get-together, invite friends and see who is going.</p></div></div>
       <div class="feat reveal"><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></svg></span><div><h3>Spots worth a visit</h3><p>Places to see near you, shown on the map, with ideas for the weekend.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band band-raise" id="door">
-  <div class="wrap split">
-    <div class="split-copy reveal">
-      <p class="eyebrow">Door step</p>
-      <h2>Till the Bell, Secure</h2>
-      <p class="lede">Map apps stop at the main gate, which is where most visitors get lost: a compound with eleven towers, a basement with three ramps, a lift nobody can find.</p>
-      <p class="lede">Mark the way once, from the main gate past the parking and lobby, up the lift to your door. Then send it as a message. Your guests open it and follow it step by step.</p>
-      <div class="chips">
-        <span class="pill on">Main gate</span><span class="pill on">Parking</span><span class="pill on">Lobby</span><span class="pill on">Lift</span><span class="pill on">Your door</span>
-      </div>
-    </div>
-    <div class="split-art">
-      <figure class="shot reveal">
-        <div class="phone"><span class="vol"></span><div class="screen">
-          <div class="a-top"><span class="a-back">‹ Back</span><span class="a-title">Way to my door</span><span class="a-lang" title="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6c5ce7" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></span></div>
-          <div class="a-body">
-            <!-- three short scenes take turns: the main gate, the lobby, the lift -->
-            <div class="door-stage">
-              <div class="cyc door-scenes">
-                <div class="dw dw-gate" aria-hidden="true"><div class="tree l"></div><div class="tree r"></div><div class="wall l"></div><div class="wall r"></div><div class="road"></div><div class="pillar l"></div><div class="pillar r"></div><div class="arch"></div><div class="boom"></div><div class="booth"><i></i></div><svg class="sentry" viewBox="0 0 62 112" aria-hidden="true"><ellipse cx="30" cy="108" rx="20" ry="3.5" fill="#000" opacity=".18"/><rect x="19" y="72" width="10" height="35" rx="3" fill="#2c3a55"/><rect x="31" y="72" width="10" height="35" rx="3" fill="#2c3a55"/><path d="M17 48Q17 42 24 42H36Q43 42 43 48V78H17Z" fill="#4d7fbd"/><rect x="26" y="44" width="8" height="16" fill="#2c3a55"/><rect x="11" y="46" width="8" height="28" rx="4" fill="#4d7fbd"/><g class="arm"><rect x="40" y="20" width="8" height="32" rx="4" fill="#4d7fbd"/><circle cx="44" cy="17" r="5.5" fill="#c98f62"/></g><circle cx="30" cy="31" r="11" fill="#c98f62"/><path d="M17 26Q18 13 30 13T43 26Z" fill="#2c3a55"/><rect x="15" y="24" width="30" height="4" rx="2" fill="#1d2840"/></svg><div class="hump"></div></div>
-                <div class="dw dw-park" aria-hidden="true"><div class="pipe"></div><div class="sign-p">P</div><div class="bay"></div><svg class="ride" viewBox="0 0 176 118" aria-hidden="true"><rect x="16" y="94" width="30" height="23" rx="6" fill="#17181c"/><rect x="130" y="94" width="30" height="23" rx="6" fill="#17181c"/><path d="M34 42 47 11Q50 4 58 4H118Q126 4 129 11L142 42Z" fill="#5647c7"/><path d="M45 40 54 15Q56 10 61 10H115Q120 10 122 15L131 40Z" fill="#2c2f3a"/><path d="M10 56Q12 42 30 41H146Q164 42 166 56L169 92Q169 101 159 101H17Q7 101 7 92Z" fill="#6c5ce7"/><rect x="12" y="52" width="38" height="17" rx="5" fill="#d93025"/><rect x="126" y="52" width="38" height="17" rx="5" fill="#d93025"/><rect class="blink" x="12" y="52" width="15" height="17" rx="5" fill="#ffc34d"/><rect class="blink" x="149" y="52" width="15" height="17" rx="5" fill="#ffc34d"/><rect x="62" y="72" width="52" height="16" rx="3" fill="#fff"/></svg><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path class="shackle" d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.6" fill="currentColor"/></svg></div></div>
-                <div class="dw dw-lobby" aria-hidden="true"><div class="front"><div class="canopy">Tower B</div><div class="facade"><div class="inside"><div class="lift-doors"></div><div class="call">▲</div><div class="glass a"></div><div class="glass b"></div></div></div><div class="steps"></div><div class="plant a"></div><div class="plant b"></div></div></div>
-                <div class="dw dw-lift" aria-hidden="true"><div class="ceil"></div><div class="wall-l"></div><div class="wall-r"></div><div class="lift-floor"></div><div class="back-wall"><div class="cabin"><div class="display"><span class="n1">▲ 1</span><span class="n3">▲ 3</span><span class="n5">▲ 5</span><span class="n7">▲ 7</span></div><div class="opening"><div class="landing"><b>7</b></div><div class="band"></div><div class="slide a"></div><div class="slide b"></div></div><div class="panel"><span class="key">12</span><span class="key">11</span><span class="key">10</span><span class="key">9</span><span class="key">8</span><span class="key lit">7</span><span class="key">6</span><span class="key">5</span><span class="key">4</span><span class="key">3</span><span class="key">2</span><span class="key">1</span></div></div></div></div>
-              </div>
-              <div class="cyc door-label"><span>1 · Main gate</span><span>2 · Parking</span><span>3 · Tower B lobby</span><span>4 · Lift to floor 7</span></div>
-              <div class="door-dots"><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="a-sheet">
-              <span class="a-grab"></span>
-              <h4>🚪 Flat 7C, Tower B</h4>
-              <div class="cyc door-say"><p>Follow the way to the parking.</p><p>Parking reached. Visitor bays are on the left.</p><p>Arrived at Tower B. The lift is straight ahead.</p><p>Select floor 7. Flat 7C is on the left.</p></div>
-              <div class="a-days"><span>1 day</span><span class="on">7 days</span><span>30 days</span></div>
-              <div class="a-go">Share the way</div>
-            </div>
-          </div>
-        </div></div>
-        <figcaption>Main gate, parking, lobby and lift, one step at a time</figcaption>
-      </figure>
     </div>
   </div>
 </section>
