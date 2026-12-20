@@ -1362,7 +1362,11 @@ footer a:hover{color:var(--purple)}
   ];
   var extras = SHAPES.map(function(build){
     var g = new THREE.Group(), head = new THREE.Group();
-    build(head, function(hex){ return mat(hex, {roughness:.6}); });
+    build(head, function(hex){                             // (a deeper shade of each colour: the lit side washed out)
+      var deep = new THREE.Color(hex).multiplyScalar(.68).getHex();
+      return mat(deep, {roughness:.85});
+    });
+    g.scale.setScalar(.7);
     head.rotation.y = 0.9; head.position.y = 1.0;          // facing the viewer, like the pin
     var shade = new THREE.Mesh(pinShade.geometry, pinShade.material);
     shade.rotation.x = -Math.PI/2; shade.position.y = 0.92; shade.scale.set(2, 1.1, 1);
@@ -1389,8 +1393,8 @@ footer a:hover{color:var(--purple)}
     function clear(x, z, own){
       return turns.every(function(turn){
         world.rotation.y = turn; world.updateMatrixWorld(true);
-        return [1.6, 5.2, 9.6].every(function(y){
-          return [-3.4, 0, 3.4].every(function(across){
+        return [1.2, 3.8, 6.6].every(function(y){
+          return [-2.5, 0, 2.5].every(function(across){
             var to = world.localToWorld(new THREE.Vector3(x, y, z)).addScaledVector(side, across);
             var far = to.distanceTo(camera.position);
             ray.set(camera.position, to.sub(camera.position).normalize()); ray.far = far + 1;
@@ -1405,7 +1409,7 @@ footer a:hover{color:var(--purple)}
       .filter(function(c){ return c.q.x > wordsEnd + 90 && c.q.x < w - 50 && c.q.y > 130 && c.q.y < h - 80; })
       .sort(function(a, b){ return a.order - b.order; });                        // (different roofs every visit)
     extras.forEach(function(g){
-      [190, 130, 90].some(function(gap){                        // (closer together rather than leave one out)
+      [170, 115, 80].some(function(gap){                        // (closer together rather than leave one out)
         return roofs.some(function(c){
           if(placed.some(function(o){ return Math.hypot(o.x - c.q.x, o.y - c.q.y) < gap; }) || !clear(c.r.x, c.r.z, c.r.mesh)) return false;
           g.position.set(c.r.x, 0, c.r.z); g.visible = true; c.r.mesh.visible = false; placed.push(c.q);   // (it takes the building's place)
