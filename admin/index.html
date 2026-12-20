@@ -580,7 +580,7 @@
   @keyframes card-beat { 0%, 24%, 100% { transform: scale(1); } 13% { transform: scale(1.3); } }
   @media (prefers-reduced-motion: reduce) { .tabs .tab span.new-dot { animation: none; } }
 </style>
-  <script type="module" crossorigin src="./assets/admin-HO8nBKRs.js"></script>
+  <script type="module" crossorigin src="./assets/admin-B1JIV6Y4.js"></script>
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
 <body class="locked">
@@ -816,6 +816,7 @@
     <div><label>Type</label><select id="type"></select></div>
     <div><label>Organiser</label><input id="organiser"></div>
   </div>
+  <label>Time <span class="muted">(optional, on the hour: an event on one day)</span></label><select id="time"></select>
   <label>Source link <span class="muted">(optional: the page the facts came from; shown in this admin only)</span></label><input id="source" type="url" placeholder="https://…" autocomplete="off">
   <label class="check-line"><input id="paid" type="checkbox"> 🎟 Paid (a ticket or entry fee)</label>
   <label>Venue <span class="req">*</span></label><input id="venue" placeholder="Search a place and pick it" autocomplete="off"><div id="results"></div>
