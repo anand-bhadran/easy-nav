@@ -658,12 +658,14 @@ footer a:hover{color:var(--purple)}
 
   /* buildings: soft white blocks, a few in the app's lavender. Avenues and the river stay clear */
   var bWhite = mat(0xfbfaf6), bWarm = mat(0xf1eee6), bLav = mat(0xd9d3fb);
+  var lowRoofs = [];                  // (the low buildings' tops: where the house, the people… stand)
   function addBlock(cx, cz){
     var t = Math.random();
     var h = t < 0.6 ? 1.4 + Math.random()*2.2 : (t < 0.9 ? 3.4 + Math.random()*2.4 : 6.5 + Math.random()*3.5);
     var r = Math.random();
     var m = r < 0.14 ? bLav : (r < 0.5 ? bWarm : bWhite);
-    bx(m, 3.4+Math.random()*1.8, h, 3.4+Math.random()*1.8, cx + (Math.random()-.5)*1.2, h/2, cz + (Math.random()-.5)*1.2);
+    var mesh = bx(m, 3.4+Math.random()*1.8, h, 3.4+Math.random()*1.8, cx + (Math.random()-.5)*1.2, h/2, cz + (Math.random()-.5)*1.2);
+    if(h < 3.8) lowRoofs.push({x:mesh.position.x, z:mesh.position.z, y:h});
   }
   for(var gx=-16; gx<=5; gx++){
     for(var gz=-16; gz<=16; gz++){
@@ -1322,7 +1324,7 @@ footer a:hover{color:var(--purple)}
   }
 
   /* what the app shows, as solid shapes in the destination pin's soft rounded style and size: a house, a calendar,
-     a star and two people. They stand still, each at a street crossing near its own spot on the screen */
+     a star and two people. They stand still, each on the roof of a low building picked at random */
   function solid(points, m, parent){                       // a flat outline given the pin's depth and rounded edges
     var sh = new THREE.Shape();
     points.forEach(function(p, i){ sh[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
@@ -1367,9 +1369,8 @@ footer a:hover{color:var(--purple)}
     g.add(head, shade); g.visible = false; world.add(g);
     return g;
   });
-  var SPOTS = [[0.42, -0.50], [0.40, 0.56], [0.76, 0.42], [0.20, 0.16], [0.66, 0.00]];   // home, event, star, friends      // -1…1 across and up, in KINDS' order
   var ray = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0,1,0), 0), placedFor = '';
-  /* each takes the street spot nearest its place where nothing stands between it and the viewer (no bridge or
+  /* each takes a low roof where nothing stands between it and the viewer (no bridge or
      building over any part of it), however far the city is turned */
   function marks(){
     var w = canvas.clientWidth, h = canvas.clientHeight, key = w + 'x' + h;
@@ -1384,12 +1385,12 @@ footer a:hover{color:var(--purple)}
     camera.updateMatrixWorld();
     side.setFromMatrixColumn(camera.matrixWorld, 0);                          // the screen's "across"
     function screen(x, y, z){ v.set(x, y, z); world.localToWorld(v); v.project(camera); return {x:(v.x + 1)/2*w, y:(1 - v.y)/2*h}; }
-    function clear(x, z){
+    function clear(x, z, roof){
       return turns.every(function(turn){
         world.rotation.y = turn; world.updateMatrixWorld(true);
-        return [1.2, 4, 7.2].every(function(y){
+        return [1.6, 4.4, 7.2].every(function(y){
           return [-3.4, 0, 3.4].every(function(across){
-            var to = world.localToWorld(new THREE.Vector3(x, y, z)).addScaledVector(side, across);
+            var to = world.localToWorld(new THREE.Vector3(x, roof + y, z)).addScaledVector(side, across);
             var far = to.distanceTo(camera.position);
             ray.set(camera.position, to.sub(camera.position).normalize()); ray.far = far + 1;
             return ray.intersectObjects(solids, true).length === 0;
@@ -1397,27 +1398,18 @@ footer a:hover{color:var(--purple)}
         });
       });
     }
-    var spots = [];
-    AVX.forEach(function(ax){ for(var z=-96; z<=96; z+=4) spots.push([ax*S, z]); });
-    AVZ.forEach(function(az){ for(var x=-96; x<=32; x+=4) spots.push([x, az*S]); });
-    var lanes = [];
-    movers.forEach(function(m){ if(!m.clear) lanes = lanes.concat(m.path.p); });
-    spots = spots.filter(function(p){ return !lanes.some(function(q){ return Math.abs(p[0]-q[0]) < 6 && Math.abs(p[1]-q[1]) < 6; }); });
     var placed = [];
-    extras.forEach(function(g, i){
-      var want = { x:(SPOTS[i][0] + 1)/2*w, y:(1 - SPOTS[i][1])/2*h };
-      world.rotation.y = -0.34; world.updateMatrixWorld(true);
-      [115, 70, 45].some(function(gap){                        // (closer together rather than leave one out)
-        var near = spots.map(function(p){ var q = screen(p[0], 4, p[1]); return {p:p, q:q, d:Math.hypot(q.x - want.x, q.y - want.y)}; })
-          .filter(function(c){ return c.q.x > wordsEnd + 30 && c.q.x < w - 50 && c.q.y > 130 && c.q.y < h - 80 &&
-            placed.every(function(o){ return Math.hypot(o.x - c.q.x, o.y - c.q.y) > gap; }); })
-          .sort(function(a, b){ return a.d - b.d; });
-        for(var k=0; k<near.length; k++){
-          if(!clear(near[k].p[0], near[k].p[1])) continue;
-          g.position.set(near[k].p[0], 0, near[k].p[1]); g.visible = true; placed.push(near[k].q);
+    world.rotation.y = -0.34; world.updateMatrixWorld(true);
+    var roofs = lowRoofs.map(function(r){ return {r:r, q:screen(r.x, r.y + 4, r.z), order:Math.random()}; })
+      .filter(function(c){ return c.q.x > wordsEnd + 90 && c.q.x < w - 50 && c.q.y > 130 && c.q.y < h - 80; })
+      .sort(function(a, b){ return a.order - b.order; });                        // (different roofs every visit)
+    extras.forEach(function(g){
+      [190, 120, 70].some(function(gap){                        // (closer together rather than leave one out)
+        return roofs.some(function(c){
+          if(placed.some(function(o){ return Math.hypot(o.x - c.q.x, o.y - c.q.y) < gap; }) || !clear(c.r.x, c.r.z, c.r.y)) return false;
+          g.position.set(c.r.x, c.r.y - 0.9, c.r.z); g.visible = true; placed.push(c.q);
           return true;
-        }
-        return false;
+        });
       });
     });
     ray.far = Infinity;
