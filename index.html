@@ -1581,7 +1581,12 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
       });
       var cap = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, 2.1, 20), red);                // the barrel roof
       cap.rotation.z = Math.PI/2; cap.position.y = 7.35; me.add(cap);
-      [-.7,0,.7].forEach(function(x){ put(sphere(.2), gold, x, 8.1, 0, me); rb(me, gold, .1, .5, .1, .03, x, 8.4, 0); });
+      [-.7,.7].forEach(function(x){ put(sphere(.2), gold, x, 8.1, 0, me); rb(me, gold, .1, .5, .1, .03, x, 8.4, 0); });
+      rb(me, DARK, .16, 2.6, .16, .06, 0, 9.0, 0);
+      var cloth = new THREE.PlaneGeometry(2.1, 1.1, 14, 2), at = cloth.attributes.position;   // the flag, rippling like the tent's
+      for(var v=0; v<at.count; v++){ var along = (at.getX(v) + 1.05)/2.1; at.setXY(v, .08 + along*2.1, at.getY(v)*(1 - along*.92)); }
+      var silk = m(0xe2603f).clone(); silk.side = THREE.DoubleSide;
+      put(cloth, silk, 0, 9.75, 0, me); flags.push(cloth);
     },
     function(head, m){                                     // a restaurant: a round sign with fork and knife
       var disc = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 1.0, 36), m(0xe2603f));
