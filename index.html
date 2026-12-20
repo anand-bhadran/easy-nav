@@ -1509,7 +1509,7 @@ footer a:hover{color:var(--purple)}
     var placed = [];
     world.rotation.y = -0.34; world.updateMatrixWorld(true);
     var roofs = lowRoofs.map(function(r){ return {r:r, q:screen(r.x, 4, r.z), order:Math.random()}; })
-      .filter(function(c){ return c.q.x > wordsEnd + 90 && c.q.x < w - 50 && c.q.y > 130 && c.q.y < h - 80; })
+      .filter(function(c){ return c.q.x > Math.max(wordsEnd + 90, w*.57) && c.q.x < w - 50 && c.q.y > h*.39 && c.q.y < h - 80; })   // (not far off, where they'd fade into the haze)
       .sort(function(a, b){ return a.order - b.order; });                        // (different roofs every visit)
     extras.forEach(function(g){
       [170, 115, 80].some(function(gap){                        // (closer together rather than leave one out)
