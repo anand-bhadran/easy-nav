@@ -84,16 +84,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple-2);outline-o
   .hero::after{background:linear-gradient(to bottom,rgba(251,248,241,.9),rgba(251,248,241,.78) 40%,rgba(251,248,241,.82) 75%,rgba(251,248,241,.97))}
 }
 .hero .wrap{position:relative;z-index:2}
-/* what the app shows, pinned on the city: home, the route, friends and an event */
+/* what the app shows, popping up here and there on the city: home, friends, events, saved places */
 .marks{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.mk{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(27,27,24,.55);font-size:13px;font-weight:700;line-height:1;white-space:nowrap;opacity:0;transition:opacity .6s}
-.mk::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:var(--purple);opacity:.45}
-.mk i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;font-style:normal}
-.mk i svg{width:15px;height:15px}
-.mk i.who{background:#43b97f;font-size:13px}
-.mk i.who.two{background:#e9913c}
-.mk i.ev{background:#d95c8a}
-.mk[data-mk="friend2"]{padding-right:5px}
+.mk{position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;border:2px solid var(--surface);box-shadow:0 10px 22px -10px rgba(27,27,24,.55);opacity:0;transition:opacity .7s}
+.mk::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:var(--purple);opacity:.5}
+.mk svg{width:17px;height:17px}
+.mk-friend{background:#43b97f}
+.mk-event{background:#d95c8a}
+.mk-place{background:#e9913c}
 @media (max-width:899px){.marks{display:none}}   /* (on a phone the words cover the whole city) */
 .hero-copy{max-width:36rem;display:flex;flex-direction:column;gap:22px}
 h1{font-size:clamp(2.9rem,7.2vw,5rem);font-weight:800;letter-spacing:-.035em}
@@ -417,11 +415,10 @@ footer a:hover{color:var(--purple)}
 <section class="hero" id="top">
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="marks" id="marks" aria-hidden="true">
-    <span class="mk" data-mk="home"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></i>Home</span>
-    <span class="mk" data-mk="route"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/><circle cx="18" cy="5" r="2.5"/></svg></i>Your route · 12 min</span>
-    <span class="mk" data-mk="friend"><i class="who">A</i>Asha · 5 min away</span>
-    <span class="mk" data-mk="friend2"><i class="who two">R</i></span>
-    <span class="mk" data-mk="event"><i class="ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i>Flower show · Today</span>
+    <span class="mk mk-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span>
+    <span class="mk mk-friend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
+    <span class="mk mk-event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="mk mk-place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></span>
   </div>
   <div class="wrap">
     <div class="hero-copy">
@@ -1339,51 +1336,41 @@ footer a:hover{color:var(--purple)}
     }
   }
 
-  /* the labels on the city. Home and the route follow the route being drawn; friends and the event keep a spot, chosen
-     as a place on the screen and laid on the ground, so they stay clear of the words at any size */
-  var mk = {};
-  Array.prototype.forEach.call(document.querySelectorAll('#marks .mk'), function(el){ mk[el.getAttribute('data-mk')] = el; });
-  var SPOTS = { friend:[0.20, 0.62], friend2:[0.78, -0.30], event:[0.68, 0.30] };     // -1…1 across and up
-  var ground = {}, groundFor = '', ray = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0,1,0), 0), mkV = new THREE.Vector3();
-  function placeSpots(){
-    var w = canvas.clientWidth, key = w + 'x' + canvas.clientHeight;
-    if(key === groundFor) return;
-    groundFor = key; ground = {};
-    var at = SPOTS;
+  /* the icons on the city: each shows for a few seconds at a random spot right of the words, fades out, and comes
+     up again somewhere else (never on the words or on each other) */
+  var marksList = Array.prototype.slice.call(document.querySelectorAll('#marks .mk')).map(function(el, i){ return {el:el, at:null, from:i*0.8, to:0}; });
+  var ray = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0,1,0), 0), mkV = new THREE.Vector3();
+  function onScreenAt(p){
+    mkV.copy(p); world.localToWorld(mkV); mkV.project(camera);
+    return { x:(mkV.x + 1)/2*canvas.clientWidth, y:(1 - mkV.y)/2*canvas.clientHeight };
+  }
+  function findSpot(m, left){
+    var w = canvas.clientWidth, h = canvas.clientHeight;
     camera.updateMatrixWorld(); world.updateMatrixWorld();
-    Object.keys(at).forEach(function(k){
-      ray.setFromCamera({x:at[k][0], y:at[k][1]}, camera);
+    for(var tries=0; tries<20; tries++){
+      var x = left + 30 + Math.random()*Math.max(0, w - left - 70), y = 150 + Math.random()*Math.max(0, h - 220);
+      if(marksList.some(function(o){ if(o === m || !o.at) return false; var q = onScreenAt(o.at); return Math.hypot(q.x - x, q.y - y) < 130; })) continue;
+      ray.setFromCamera({x: x/w*2 - 1, y: 1 - y/h*2}, camera);
       var hit = ray.ray.intersectPlane(floor, new THREE.Vector3());
-      if(hit) ground[k] = world.worldToLocal(hit);
-    });
+      if(hit) return world.worldToLocal(hit);
+    }
+    return null;
   }
-  function put2(k, x, z, show){
-    var el = mk[k]; if(!el) return;
-    mkV.set(x, 0, z); world.localToWorld(mkV); mkV.project(camera);
-    var w = canvas.clientWidth, h = canvas.clientHeight, px = (mkV.x + 1)/2*w, py = (1 - mkV.y)/2*h;
-    var left = document.querySelector('.hero .lede').getBoundingClientRect().right + 16;   // (clear of the words)
-    el.style.transform = 'translate(' + Math.round(px - el.offsetWidth/2) + 'px,' + Math.round(py - el.offsetHeight - 12) + 'px)';
-    var x0 = px - el.offsetWidth/2, x1 = x0 + el.offsetWidth, y1 = py - 12, y0 = y1 - el.offsetHeight;
-    var ok = show && x0 > left && x1 < w - 8 && py > 120 && py < h - 8 &&
-      !taken.some(function(t){ return x0 < t[1] + 6 && x1 > t[0] - 6 && y0 < t[3] + 6 && y1 > t[2] - 6; });    // (never one over another)
-    if(ok) taken.push([x0, x1, y0, y1]);
-    el.style.opacity = ok ? 1 : 0;
-  }
-  var taken = [];
   function marks(){
     if(canvas.clientWidth < 900) return;
-    placeSpots(); taken = [];
-    var drawn = !!curve && tube.visible && tubeMat.uniforms.uAlpha.value > 0.5;
-    if(curve){
-      var a = curve.getPointAt(0), m = curve.getPointAt(0.45);
-      put2('home', a.x, a.z, drawn);
-      put2('route', m.x, m.z, drawn && tubeMat.uniforms.uProgress.value > 0.9);
-    }
-    var t = reduce ? 0 : performance.now()/1000;
-    if(ground.friend) put2('friend', ground.friend.x + Math.sin(t*0.22)*5, ground.friend.z, true);
-    if(ground.friend2) put2('friend2', ground.friend2.x, ground.friend2.z + Math.sin(t*0.17)*7, true);
-    if(ground.event) put2('event', ground.event.x, ground.event.z, true);
+    var left = document.querySelector('.hero .lede').getBoundingClientRect().right;   // (clear of the words)
+    var t = performance.now()/1000;
+    marksList.forEach(function(m){
+      if(!m.started){ m.started = true; if(!reduce) m.from += t; }                                  // (first turns, staggered)
+      if(m.at && t > m.to + 0.8){ m.at = null; m.from = t + 0.5 + Math.random()*2; }
+      if(!m.at && t >= m.from){ m.at = findSpot(m, left); m.to = reduce ? Infinity : t + 6 + Math.random()*3; }
+      if(!m.at){ m.el.style.opacity = 0; return; }
+      var q = onScreenAt(m.at);
+      m.el.style.transform = 'translate(' + Math.round(q.x - 17) + 'px,' + Math.round(q.y - 46) + 'px)';
+      m.el.style.opacity = t < m.to && q.x > left + 20 ? 1 : 0;
+    });
   }
+  if(reduce) marksList.forEach(function(m){ m.from = 0; });
   var drawScene = renderer.render.bind(renderer);
   renderer.render = function(sc, cam){ drawScene(sc, cam); marks(); };
 
