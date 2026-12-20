@@ -1164,15 +1164,40 @@ footer a:hover{color:var(--purple)}
   var accent = mat(0x7ccf3a, {roughness:.5});
   var skinM  = mat(0xe8b48a);
 
-  /* car: rounded body, glass cabin, lime roof, lights, bumpers, mirrors */
+  /* car: a soft, curved body with wheel arches, a domed glass cabin and roof, lights, bumpers, mirrors */
   var car = new THREE.Group();
-  rb(car, paint, 10.4, 2.1, 4.8, .9, 0, 1.95, 0);
-  put(prof([[-3.7,0],[2.0,0],[0.6,1.9],[-2.9,1.9]], 4.3), GLASS, 0, 2.9, 0, car);
-  rb(car, accent, 3.6, .35, 4.45, .2, -1.15, 4.92, 0);
-  rb(car, DARK, .5, .65, 4.9, .25, 5.15, 1.25, 0); rb(car, DARK, .5, .65, 4.9, .25, -5.15, 1.25, 0);
-  [1.6,-1.6].forEach(function(z){
-    rb(car, LAMP, .25, .5, 1.1, .15, 5.15, 2.25, z); rb(car, TAIL, .25, .5, 1.0, .15, -5.15, 2.3, z);
-    rb(car, paint, .6, .35, .4, .1, 1.7, 3.35, z*1.6);
+  function curved(draw, d, bevel, m){                      // a side outline drawn with curves, well rounded at the edges
+    var sh = new THREE.Shape(); draw(sh);
+    var geo = new THREE.ExtrudeGeometry(sh, {depth:d, bevelEnabled:true, bevelSize:bevel, bevelThickness:bevel, bevelSegments:5, curveSegments:18});
+    geo.translate(0, 0, -d/2); put(geo, m, 0, 0, 0, car);
+  }
+  curved(function(p){                                      // body
+    p.moveTo(-4.95, 1.3);
+    p.absarc(-3.3, 1.15, 1.6, Math.PI - 0.094, 0.094, true);
+    p.lineTo(1.7, 1.3);
+    p.absarc(3.3, 1.15, 1.6, Math.PI - 0.094, 0.094, true);
+    p.quadraticCurveTo(5.35, 1.3, 5.1, 2.2);
+    p.bezierCurveTo(4.9, 2.85, 3.6, 3.05, 2.2, 3.1);
+    p.lineTo(-3.9, 3.1);
+    p.bezierCurveTo(-5.0, 3.1, -5.2, 2.5, -5.15, 1.9);
+    p.quadraticCurveTo(-5.15, 1.3, -4.95, 1.3);
+  }, 4.0, .38, paint);
+  curved(function(p){                                      // glass
+    p.moveTo(-3.6, 3.1);
+    p.bezierCurveTo(-3.2, 4.5, -2.4, 4.85, -1.1, 4.85);
+    p.bezierCurveTo(0.4, 4.85, 1.3, 4.3, 2.4, 3.1);
+    p.lineTo(-3.6, 3.1);
+  }, 3.5, .3, GLASS);
+  curved(function(p){                                      // roof
+    p.moveTo(-2.7, 4.7);
+    p.bezierCurveTo(-2.0, 5.3, -0.2, 5.3, 0.6, 4.75);
+    p.bezierCurveTo(-0.3, 4.95, -1.9, 4.95, -2.7, 4.7);
+  }, 3.5, .28, accent);
+  rb(car, paint, .34, 1.75, 4.22, .16, -.8, 4.0, 0);       // the pillar between the windows
+  rb(car, DARK, .55, .55, 4.3, .27, 5.05, 1.45, 0); rb(car, DARK, .55, .55, 4.3, .27, -5.05, 1.45, 0);
+  [1.45,-1.45].forEach(function(z){
+    rb(car, LAMP, .3, .45, 1.0, .15, 5.4, 2.25, z); rb(car, TAIL, .3, .45, .95, .15, -5.45, 2.45, z);
+    put(sphere(.34), paint, 1.9, 3.4, z*1.85, car);        // mirrors
   });
   axle(car, [3.3,-3.3], 2.3, 1.15, .8);
   world.add(car);
