@@ -1452,7 +1452,7 @@ footer a:hover{color:var(--purple)}
       var paint = m(0xf0a63a);                             // tall, wider at the foot, two loop handles, a smile
       solid([[-2.5,0],[2.5,0],[2.0,5.2],[-2.0,5.2]], paint, head);
       [.55,-.55].forEach(function(z){
-        var handle = new THREE.Mesh(new THREE.TorusGeometry(1.15, .17, 8, 24, Math.PI), DARK);
+        var handle = new THREE.Mesh(new THREE.TorusGeometry(1.15, .17, 8, 24, Math.PI), mat(0x9a9ca2, {roughness:.8}));
         handle.scale.y = 1.5; handle.position.set(0, 5.3, z); head.add(handle);
       });
       [.8,-.8].forEach(function(z){
