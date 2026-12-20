@@ -1332,7 +1332,7 @@ footer a:hover{color:var(--purple)}
     geo.translate(0, 0, -0.45);
     parent.add(new THREE.Mesh(geo, m));
   }
-  var white = flat(0xffffff);
+  var white = flat(0xded9d0);                              // (a soft white: pure white glared)
   function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
   function friend(colour){                                 // head and shoulders
     return function(head, m){
