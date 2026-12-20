@@ -925,23 +925,31 @@ footer a:hover{color:var(--purple)}
     axle(g, [-1.9], 1.95, .85, .7);
     return g;
   }
-  function makeBoat(){
+  function makeBoat(){                                        // the water metro: a curved hull, a swept cabin and roof
     var g = new THREE.Group();
-    var outline = [[-6,-2.5],[3,-2.5],[5.4,-1.3],[6.6,0],[5.4,1.3],[3,2.5],[-6,2.5]];
-    function layer(sc, h, m, y){
-      var sh = new THREE.Shape(); sh.moveTo(outline[0][0]*sc, outline[0][1]*sc);
-      outline.slice(1).forEach(function(p){ sh.lineTo(p[0]*sc, p[1]*sc); });
-      var geo = new THREE.ExtrudeGeometry(sh, {depth:h, bevelEnabled:true, bevelSize:.12, bevelThickness:.12, bevelSegments:2});
+    function layer(sc, h, bevel, m, y){                       // a layer of the hull, its outline drawn with curves (from above)
+      var sh = new THREE.Shape();
+      sh.moveTo(-5.2*sc, -2.3*sc); sh.lineTo(1.8*sc, -2.3*sc);
+      sh.bezierCurveTo(4.4*sc, -2.3*sc, 6.4*sc, -.9*sc, 6.6*sc, 0);
+      sh.bezierCurveTo(6.4*sc, .9*sc, 4.4*sc, 2.3*sc, 1.8*sc, 2.3*sc);
+      sh.lineTo(-5.2*sc, 2.3*sc);
+      sh.quadraticCurveTo(-6.4*sc, 2.3*sc, -6.4*sc, 0); sh.quadraticCurveTo(-6.4*sc, -2.3*sc, -5.2*sc, -2.3*sc);
+      var geo = new THREE.ExtrudeGeometry(sh, {depth:h, bevelEnabled:true, bevelSize:bevel, bevelThickness:bevel, bevelSegments:4, curveSegments:18});
       geo.rotateX(-Math.PI/2);
       var o = new THREE.Mesh(geo, m); o.position.y = y; g.add(o);
     }
-    layer(1, 1.4, WHITE, .2);                                          // hull, pointed at the bow
-    layer(1.02, .35, mat(0x2c9c90), .75);                              // band round the hull
-    layer(.95, .1, mat(0xe2e4e6), 1.75);                               // deck
-    rb(g, WHITE, 8, 2.0, 4.0, .6, -1, 2.9, 0);                         // cabin
-    rb(g, GLASS, 7.4, 1.0, 4.06, .3, -1, 3.05, 0);                     // windows all round
-    rb(g, GLASS, .3, 1.1, 3.4, .25, 3.0, 3.05, 0, -0.35);              // raked wheelhouse glass
-    rb(g, mat(0x5fd6c9, {roughness:.4}), 8.8, .35, 4.6, .2, -1, 4.05, 0);   // roof
+    layer(.96, 1.0, .4, WHITE, .5);                                                    // hull
+    layer(1.07, .2, .22, mat(0x2c9c90), 1.0);                                         // band round it
+    layer(.93, .1, .08, mat(0xcdd0d0), 1.95);                                          // deck
+    soft(g, WHITE, 3.2, .4, function(p){                                               // cabin, swept at the front
+      p.moveTo(-4.4, 2.2); p.lineTo(2.9, 2.2); p.bezierCurveTo(2.7, 3.4, 2.1, 3.9, 1.0, 3.9); p.lineTo(-3.8, 3.9); p.quadraticCurveTo(-4.4, 3.9, -4.4, 3.2); p.lineTo(-4.4, 2.2);
+    });
+    soft(g, GLASS, 3.95, .12, function(p){                                             // one long window
+      p.moveTo(-3.9, 2.7); p.lineTo(2.5, 2.7); p.bezierCurveTo(2.3, 3.4, 1.8, 3.6, 1.0, 3.6); p.lineTo(-3.5, 3.6); p.quadraticCurveTo(-3.9, 3.6, -3.9, 3.2); p.lineTo(-3.9, 2.7);
+    });
+    soft(g, mat(0x5fd6c9, {roughness:.4}), 3.9, .3, function(p){                       // the curved roof
+      p.moveTo(-4.9, 4.2); p.lineTo(1.6, 4.2); p.quadraticCurveTo(2.2, 4.2, 1.5, 4.6); p.bezierCurveTo(0, 5.1, -3.2, 5.1, -4.6, 4.7); p.quadraticCurveTo(-5.2, 4.3, -4.9, 4.2);
+    });
     return g;
   }
 
