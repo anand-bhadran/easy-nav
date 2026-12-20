@@ -787,7 +787,7 @@ footer a:hover{color:var(--purple)}
   var GLASS = mat(0x34425a, {roughness:.12, metalness:.5});
   var tyreM = mat(0x23232b, {roughness:.9});
   var hubM  = mat(0xc9ccd3, {roughness:.35, metalness:.4});
-  var WHITE = mat(0xf7f7f4, {roughness:.5}), GREY = mat(0x8d9099, {roughness:.6});
+  var WHITE = mat(0xcfcdc6, {roughness:.8}), GREY = mat(0x8d9099, {roughness:.6});
   var LAMP = flat(0xfff3c4), TAIL = flat(0xe0483e), AMBER = flat(0xffc34d);
   var gcache = {};
   function rrect(w, h, r){
@@ -873,7 +873,7 @@ footer a:hover{color:var(--purple)}
   }
   function makeTruck(){
     var g = new THREE.Group();
-    var cab = mat(0xef8f46, {roughness:.45}), box = mat(0xece5d3, {roughness:.6}), rib = mat(0xd6ccb4);
+    var cab = mat(0xef8f46, {roughness:.45}), box = mat(0xcbc4b2, {roughness:.85}), rib = mat(0xb6ae9a);
     rb(g, DARK, 13.6, .6, 3.4, .2, -.4, 1.4, 0);                       // chassis
     rb(g, cab, 3.8, 4.2, 4.6, .9, 5.3, 3.3, 0);                        // cab
     rb(g, GLASS, .4, 1.7, 4.0, .4, 7.05, 4.2, 0);                      // windscreen
