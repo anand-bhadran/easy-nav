@@ -1063,6 +1063,11 @@ footer a:hover{color:var(--purple)}
     /* a truck on the national highway, up over the metro on the flyover */
     new Mover({model:makeTruck(), path:new Path(line(NH_X*S,-EDGE, NH_X*S,EDGE, 2)), y:0.15, yAt:function(x, z){ return flyY(z); }, trim:[6,8], stops:[], lane:1.3, speed:7})
   ];
+  var SMALL = 0.75;                     // (the vehicles, drawn a size down; the train car by car, coupled closer)
+  movers.forEach(function(m){
+    if(!m.cars) return m.g.scale.setScalar(SMALL);
+    m.g.children.forEach(function(c){ c.scale.setScalar(SMALL); c.userData.off *= SMALL; });
+  });
   var lastOut = null, emptyAt = -99, gap = 0;
   function outNow(){ return movers.filter(function(m){ return !m.done; }); }
 
@@ -1209,6 +1214,7 @@ footer a:hover{color:var(--purple)}
   world.add(walker);
 
   var travellers = [car, bike, walker];
+  travellers.forEach(function(t){ t.scale.setScalar(0.75); });
   var travellerFade = travellers.map(fader);
   var active = car, mode = -1;
 
