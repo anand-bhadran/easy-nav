@@ -1402,13 +1402,26 @@ footer a:hover{color:var(--purple)}
   }
   var white = flat(0xded9d0);                              // (a soft white: pure white glared)
   function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
+  var longHair = Math.random() < .5 ? 0 : 1;
   function friend(colour){                                 // a person standing, like the walker (without the bag)
     return function(head, m){
       var me = new THREE.Group(); me.rotation.y = -Math.PI/2; head.add(me);          // (facing the viewer)
       var shirt = m(colour), trouser = mat(PANTS.pop());
       rb(me, shirt, 1.7, 3.1, 2.5, .7, 0, 5.6, 0);
       put(sphere(1.05), skinM, 0, 8.05, 0, me);
-      put(new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI*2, 0, Math.PI/2), mat(HAIR.pop()), -.1, 8.2, 0, me);      // hair
+      var hair = mat(HAIR.pop(), {side:THREE.DoubleSide, roughness:.9}), T = Math.PI;
+      function shell(r, from, to, gap, y, x){                      // part of a ball, left open at the face
+        return put(new THREE.SphereGeometry(r, 28, 14, T + gap, 2*T - 2*gap, from, to - from), hair, x, y, 0, me);
+      }
+      if(longHair-- === 0){                                        // (one of the two, at random) long, to the shoulders
+        put(new THREE.SphereGeometry(1.17, 28, 12, 0, 2*T, 0, T*.36), hair, -.06, 8.14, 0, me).rotation.z = .22;   // crown
+        shell(1.19, T*.3, T*.56, .95, 8.1, -.06);                  // round the sides
+        put(new THREE.CylinderGeometry(1.17, 1.34, 1.7, 28, 1, true, T/2 + 1.05, 2*T - 2.1), hair, -.12, 7.1, 0, me);   // falling down
+      } else {                                                     // short: close at the sides, swept up in front
+        put(new THREE.SphereGeometry(1.11, 28, 12, 0, 2*T, 0, T*.38), hair, -.08, 8.12, 0, me).rotation.z = .3;
+        shell(1.09, T*.3, T*.56, 1.5, 8.06, -.06);
+        put(sphere(.6), hair, .34, 8.94, 0, me).scale.set(1.15, .55, 1.25);
+      }
       [.62,-.62].forEach(function(z){
         put(new THREE.CylinderGeometry(.45, .4, 3.8, 10), trouser, 0, 2.2, z, me); rb(me, DARK, 1.1, .4, .7, .2, .25, .2, z);
       });
