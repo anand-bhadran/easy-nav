@@ -1321,8 +1321,8 @@ footer a:hover{color:var(--purple)}
     }
   }
 
-  /* what the app shows, as solid shapes in the destination pin's soft rounded style and size: a house, a person, a
-     calendar and a star. They stand still, each at a street crossing near its own spot on the screen */
+  /* what the app shows, as solid shapes in the destination pin's soft rounded style and size: a house, a calendar,
+     a star and two people. They stand still, each at a street crossing near its own spot on the screen */
   function solid(points, m, parent){                       // a flat outline given the pin's depth and rounded edges
     var sh = new THREE.Shape();
     points.forEach(function(p, i){ sh[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
@@ -1332,16 +1332,18 @@ footer a:hover{color:var(--purple)}
   }
   var white = flat(0xffffff);
   function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
+  function friend(colour){                                 // head and shoulders
+    return function(head, m){
+      var paint = m(colour), arc = [[-2.8,0],[2.8,0]];
+      for(var i=0; i<=12; i++){ var a = Math.PI*i/12; arc.push([2.8*Math.cos(a), 0.8 + 2.7*Math.sin(a)]); }
+      solid(arc, paint, head);
+      put(sphere(1.75), paint, 0, 5.6, 0, head);
+    };
+  }
   var SHAPES = [
     function(head, m){                                     // home
       solid([[-2.5,0],[2.5,0],[2.5,3.6],[3.4,3.6],[0,6.6],[-3.4,3.6],[-2.5,3.6]], m(0x0a8a8f), head);
       onBothFaces(head, 1.4, 2.2, 0, 1.1);
-    },
-    function(head, m){                                     // a friend: head and shoulders
-      var green = m(0x43b97f), arc = [[-2.8,0],[2.8,0]];
-      for(var i=0; i<=12; i++){ var a = Math.PI*i/12; arc.push([2.8*Math.cos(a), 0.8 + 2.7*Math.sin(a)]); }
-      solid(arc, green, head);
-      put(sphere(1.75), green, 0, 5.6, 0, head);
     },
     function(head, m){                                     // an event: a calendar
       solid([[-2.9,0],[2.9,0],[2.9,5.2],[-2.9,5.2]], m(0xd95c8a), head);
@@ -1353,7 +1355,8 @@ footer a:hover{color:var(--purple)}
       var pts = [];
       for(var i=0; i<10; i++){ var a = Math.PI/2 + i*Math.PI/5, r = i%2 ? 1.6 : 3.5; pts.push([r*Math.cos(a), 3.3 + r*Math.sin(a)]); }
       solid(pts, m(0xf0a63a), head);
-    }
+    },
+    friend(0x43b97f), friend(0x5b8def)                     // two friends
   ];
   var extras = SHAPES.map(function(build){
     var g = new THREE.Group(), head = new THREE.Group();
@@ -1364,22 +1367,61 @@ footer a:hover{color:var(--purple)}
     g.add(head, shade); g.visible = false; world.add(g);
     return g;
   });
-  var SPOTS = [[0.42, -0.50], [0.20, 0.16], [0.40, 0.56], [0.76, 0.42]];      // -1…1 across and up, in KINDS' order
+  var SPOTS = [[0.42, -0.50], [0.40, 0.56], [0.76, 0.42], [0.20, 0.16], [0.66, 0.00]];   // home, event, star, friends      // -1…1 across and up, in KINDS' order
   var ray = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0,1,0), 0), placedFor = '';
-  function nearest(list, v){ return list.reduce(function(a, b){ return Math.abs(b*S - v) < Math.abs(a*S - v) ? b : a; })*S; }
+  /* each takes the street spot nearest its place where nothing stands between it and the viewer (no bridge or
+     building over any part of it), however far the city is turned */
   function marks(){
-    var w = canvas.clientWidth, key = w + 'x' + canvas.clientHeight;
+    var w = canvas.clientWidth, h = canvas.clientHeight, key = w + 'x' + h;
     if(key === placedFor) return;
     placedFor = key;
-    camera.updateMatrixWorld(); world.updateMatrixWorld();
+    extras.forEach(function(g){ g.visible = false; });
+    if(w < 900) return;                                                       // (the words cover a phone's city)
+    var moving = extras.concat(movers.map(function(m){ return m.g; }), travellers, ripples, [pin, tube, startDot, endDot]);
+    var solids = world.children.filter(function(o){ return moving.indexOf(o) < 0; });
+    var wordsEnd = document.querySelector('.hero .lede').getBoundingClientRect().right;
+    var was = world.rotation.y, turns = [-0.46, -0.34, -0.22], v = new THREE.Vector3(), side = new THREE.Vector3();
+    camera.updateMatrixWorld();
+    side.setFromMatrixColumn(camera.matrixWorld, 0);                          // the screen's "across"
+    function screen(x, y, z){ v.set(x, y, z); world.localToWorld(v); v.project(camera); return {x:(v.x + 1)/2*w, y:(1 - v.y)/2*h}; }
+    function clear(x, z){
+      return turns.every(function(turn){
+        world.rotation.y = turn; world.updateMatrixWorld(true);
+        return [1.2, 4, 7.2].every(function(y){
+          return [-3.4, 0, 3.4].every(function(across){
+            var to = world.localToWorld(new THREE.Vector3(x, y, z)).addScaledVector(side, across);
+            var far = to.distanceTo(camera.position);
+            ray.set(camera.position, to.sub(camera.position).normalize()); ray.far = far + 1;
+            return ray.intersectObjects(solids, true).length === 0;
+          });
+        });
+      });
+    }
+    var spots = [];
+    AVX.forEach(function(ax){ for(var z=-96; z<=96; z+=4) spots.push([ax*S, z]); });
+    AVZ.forEach(function(az){ for(var x=-96; x<=32; x+=4) spots.push([x, az*S]); });
+    var lanes = [];
+    movers.forEach(function(m){ if(!m.clear) lanes = lanes.concat(m.path.p); });
+    spots = spots.filter(function(p){ return !lanes.some(function(q){ return Math.abs(p[0]-q[0]) < 6 && Math.abs(p[1]-q[1]) < 6; }); });
+    var placed = [];
     extras.forEach(function(g, i){
-      ray.setFromCamera({x:SPOTS[i][0], y:SPOTS[i][1]}, camera);
-      var hit = ray.ray.intersectPlane(floor, new THREE.Vector3());
-      g.visible = w >= 900 && !!hit;                                          // (the words cover a phone's city)
-      if(!hit) return;
-      world.worldToLocal(hit);
-      g.position.set(nearest(AVX, hit.x), 0, nearest(AVZ, hit.z));
+      var want = { x:(SPOTS[i][0] + 1)/2*w, y:(1 - SPOTS[i][1])/2*h };
+      world.rotation.y = -0.34; world.updateMatrixWorld(true);
+      [115, 70, 45].some(function(gap){                        // (closer together rather than leave one out)
+        var near = spots.map(function(p){ var q = screen(p[0], 4, p[1]); return {p:p, q:q, d:Math.hypot(q.x - want.x, q.y - want.y)}; })
+          .filter(function(c){ return c.q.x > wordsEnd + 30 && c.q.x < w - 50 && c.q.y > 130 && c.q.y < h - 80 &&
+            placed.every(function(o){ return Math.hypot(o.x - c.q.x, o.y - c.q.y) > gap; }); })
+          .sort(function(a, b){ return a.d - b.d; });
+        for(var k=0; k<near.length; k++){
+          if(!clear(near[k].p[0], near[k].p[1])) continue;
+          g.position.set(near[k].p[0], 0, near[k].p[1]); g.visible = true; placed.push(near[k].q);
+          return true;
+        }
+        return false;
+      });
     });
+    ray.far = Infinity;
+    world.rotation.y = was; world.updateMatrixWorld(true);
   }
   var drawScene = renderer.render.bind(renderer);
   renderer.render = function(sc, cam){ marks(); drawScene(sc, cam); };
