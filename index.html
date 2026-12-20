@@ -789,7 +789,9 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
     var deck = mat(0xe9e7e1), edgeY = flat(0xecd592), innerY = flat(0xf9e5a3);
     for(var z = FLY.start; z < FLY.end; z += step){
       var y1 = flyY(z), y2 = flyY(z+step);
-      if(Math.max(y1, y2) < 0.25) continue;
+      if(Math.max(y1, y2) < 0.25){                                  // the foot of a ramp: the road on the ground (no gap)
+        strip(0xecd592, x-3.4,z, x+3.4,z+step, 0.13); strip(0xf9e5a3, x-2.6,z, x+2.6,z+step, 0.2); continue;
+      }
       var len = Math.hypot(step, y2-y1) * 1.04, pitch = -Math.atan2(y2-y1, step);
       var my = (y1+y2)/2, mzz = z + step/2;
       [[deck, 7.4, 1.2, -0.6], [edgeY, 6.8, 0.1, 0.06], [innerY, 5.2, 0.1, 0.2]].forEach(function(l){
