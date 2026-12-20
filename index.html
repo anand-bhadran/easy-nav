@@ -1647,6 +1647,12 @@ footer a:hover{color:var(--purple)}
     amb.intensity = dark ? 0.8 : 0.76;
     key.intensity = dark ? 0.85 : 0.52;                  // (by day the lit sides of the buildings glared)
   }
+  // the buildings' terraces (the box's top face) a touch greyer than their walls
+  [[bWhite, 0xe2e2df], [bWarm, 0xdddbd5], [bLav, 0xc6c3dc]].forEach(function(pair){
+    var walls = pair[0], terrace = mat(pair[1]), faces = [walls, walls, terrace, walls, walls, walls];
+    if(NIGHT[walls.color.getHex()] !== undefined) NIGHT[pair[1]] = NIGHT[walls.color.getHex()];
+    world.children.forEach(function(o){ if(o.material === walls) o.material = faces; });
+  });
   cityColours();
   window.addEventListener('themechange', function(){ cityColours(); renderer.render(scene, camera); });
 
