@@ -331,7 +331,7 @@ h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .join-addr{padding:6px 10px 8px;font-size:13.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:4px;word-break:break-all}
 .join-act{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;border:0;background:none;color:var(--text);font:700 14.5px var(--body);text-decoration:none;cursor:pointer;text-align:left}
 .join-act:hover{background:#f4f1ff;color:var(--purple)}
-footer{background:#191a20;color:#a9a69e;padding:0 0 26px;font-size:15px}
+footer{background:#23252c;color:#a9a69e;padding:0 0 26px;font-size:15px}
 footer a{color:#c9c6bd;text-decoration:none}
 footer a:hover{color:#fff}
 footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9}
@@ -341,14 +341,14 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media (max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.tiles{grid-template-columns:1fr}}
-.connect .tile{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #34363f;border-radius:16px;background:#212329;color:#f1efe9;transition:transform .2s,border-color .2s}
+.connect .tile{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #474a57;border-radius:16px;background:#2e3039;color:#f1efe9;transition:transform .2s,border-color .2s}
 .connect .tile:hover{transform:translateY(-2px);border-color:#6c5ce7}
 .connect .tile.soon{border-style:dashed;cursor:default}
-.connect .tile.soon:hover{transform:none;border-color:#34363f}
+.connect .tile.soon:hover{transform:none;border-color:#474a57}
 .tile i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
 .tile b,.tile small{display:block;line-height:1.35}
 .tile small{color:#a9a69e}
-.foot-line{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:22px;border-top:1px solid #2c2e36}
+.foot-line{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:22px;border-top:1px solid #3b3e49}
 .maker{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;color:var(--purple)!important;font-weight:700}
 .maker img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
 .maker:hover img{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--purple)}
@@ -374,26 +374,26 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
 
 /* dark mode: follows the device's setting. The phone pictures and the map city stay as the app's light screens */
 @media (prefers-color-scheme: dark){
-  :root{color-scheme:dark;--ink:#17181c;--surface:#212329;--purple:#a79ff5;--purple-2:#c3bdfa;--text:#f1efe9;--muted:#b6b3aa;--line:#34363f}
-  .nav{background:rgba(23,24,28,.86)}
+  :root{color-scheme:dark;--ink:#23252c;--surface:#2e3039;--purple:#a79ff5;--purple-2:#c3bdfa;--text:#f1efe9;--muted:#b6b3aa;--line:#474a57}
+  .nav{background:rgba(35,37,44,.86)}
   .btn-primary{background:linear-gradient(100deg,#6c5ce7,#4b3fa8)}
   .btn-ghost{background:var(--surface)}
-  .hero::after{background:linear-gradient(to right,rgba(23,24,28,1) 0%,rgba(23,24,28,.93) 26%,rgba(23,24,28,.66) 40%,rgba(23,24,28,.2) 53%,rgba(23,24,28,0) 62%),
-               radial-gradient(660px 480px at 12% 50%,rgba(23,24,28,.85),rgba(23,24,28,0) 75%),
-               linear-gradient(to bottom,rgba(23,24,28,.7),rgba(23,24,28,0) 16%,rgba(23,24,28,0) 88%,rgba(23,24,28,.96))}
+  .hero::after{background:linear-gradient(to right,rgba(35,37,44,1) 0%,rgba(35,37,44,.93) 26%,rgba(35,37,44,.66) 40%,rgba(35,37,44,.2) 53%,rgba(35,37,44,0) 62%),
+               radial-gradient(660px 480px at 12% 50%,rgba(35,37,44,.85),rgba(35,37,44,0) 75%),
+               linear-gradient(to bottom,rgba(35,37,44,.7),rgba(35,37,44,0) 16%,rgba(35,37,44,0) 88%,rgba(35,37,44,.96))}
   h1 .grad{background-image:linear-gradient(100deg,#35c3c8,#93d652)}
-  .band-raise,footer{background:#1c1d22}
+  .band-raise,footer{background:#292b33}
   .card,.pill,.join-menu{background:var(--surface)}
   .pill.on{background:linear-gradient(100deg,#0a8a8f,#4a8f14)}
   .ico{background:#253021;border-color:#3d5230}
   .feat .ico{background:#2c2945;border-color:#453f6e}
   .screens{border-color:#3a3560;background:radial-gradient(700px 320px at 50% 0%,rgba(108,92,231,.25),rgba(108,92,231,0) 70%),linear-gradient(165deg,#24223a,#1e1d2e)}
   .join-act:hover{background:#2c2945}
-  .maker img{box-shadow:0 0 0 2px #1c1d22,0 0 0 3px var(--line)}
+  .maker img{box-shadow:0 0 0 2px #292b33,0 0 0 3px var(--line)}
   .phone{color:#1b1b18;color-scheme:light;--ink:#fbf8f1;--surface:#fff;--purple:#6c5ce7;--purple-2:#4b3fa8;--text:#1b1b18;--muted:#55534b;--line:#ddd6c6}
 }
 @media (prefers-color-scheme: dark) and (max-width:900px){
-  .hero::after{background:linear-gradient(to bottom,rgba(23,24,28,.84),rgba(23,24,28,.66) 40%,rgba(23,24,28,.7) 75%,rgba(23,24,28,.97))}
+  .hero::after{background:linear-gradient(to bottom,rgba(35,37,44,.84),rgba(35,37,44,.66) 40%,rgba(35,37,44,.7) 75%,rgba(35,37,44,.97))}
 }
 </style>
 <script src="theme.js"></script>
@@ -1652,7 +1652,7 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
   var s = 0, lapAt = 0, last = performance.now();
   /* dark mode: the same city at night, in the app's dark map colours. The vehicles keep their own, so they stand out */
   var NIGHT = {
-    0xefede6:0x222429, 0xd3edef:0x1d3c5c, 0xc4e4e8:0x2c5071, 0xe3e0d6:0x3c404a,       // land, water, banks, roads
+    0xefede6:0x2e3138, 0xd3edef:0x1d3c5c, 0xc4e4e8:0x2c5071, 0xe3e0d6:0x3c404a,       // land, water, banks, roads
     0xecd592:0x6b5a28, 0xf9e5a3:0x9c8742, 0xc5dfa8:0x34502a, 0xdeefc8:0x4f7038,       // national and state highways
     0xfbfaf6:0x6a7083, 0xf1eee6:0x585e70, 0xd9d3fb:0x7a6fc4,                          // buildings
     0xcfe5c0:0x3d6a45, 0xc9b9a0:0x6a5c4c,                                             // trees
@@ -1672,7 +1672,7 @@ footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9
         if(m.emissive && m.userData.day === 0x524f4a) m.emissive.setHex(dark ? 0x3d404a : 0x75726b);
       });
     });
-    scene.fog.color.setHex(dark ? 0x17181c : 0xf1ede3);
+    scene.fog.color.setHex(dark ? 0x23252c : 0xf1ede3);
     amb.intensity = dark ? 0.8 : 0.76;
     key.intensity = dark ? 0.85 : 0.52;                  // (by day the lit sides of the buildings glared)
   }
