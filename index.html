@@ -1424,9 +1424,15 @@ footer a:hover{color:var(--purple)}
   function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
   var longHair = Math.random() < .5 ? 0 : 1, idlers = [];
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function idle(){                                             // standing people never quite stand still
+  var flags = [];
+  function idle(){                                             // standing people never quite stand still, and flags fly
     if(still) return;
     var t = performance.now()/1000;
+    flags.forEach(function(cloth){
+      var at = cloth.attributes.position;
+      for(var v=0; v<at.count; v++){ var x = at.getX(v) - .08; at.setZ(v, Math.sin(x*3.4 - t*5.5)*.2*x); }   // (more at the free end)
+      at.needsUpdate = true; cloth.computeVertexNormals();
+    });
     idlers.forEach(function(p, i){
       var k = t + i*2.7;
       p.me.rotation.x = Math.sin(k*.9)*.035;                   // the weight shifts from one foot to the other
@@ -1477,7 +1483,10 @@ footer a:hover{color:var(--purple)}
       }
       for(var i=0; i<8; i++){ slice(2.8, 2.8, 2.6, 1.3, i); slice(0, 3.5, 2.7, 3.95, i); }
       rb(head, DARK, .2, 1.8, .2, .08, 0, 6.0, 0);
-      solid([[.1,6.1],[1.9,6.55],[.1,7.0]], m(0xf0a63a), head);
+      var cloth = new THREE.PlaneGeometry(2.3, 1.1, 14, 2), at = cloth.attributes.position;   // the flag: a pennant that ripples
+      for(var v=0; v<at.count; v++){ var along = (at.getX(v) + 1.15)/2.3; at.setXY(v, .08 + along*2.3, at.getY(v)*(1 - along*.92)); }
+      var silk = m(0xf0a63a).clone(); silk.side = THREE.DoubleSide;
+      put(cloth, silk, 0, 6.6, 0, head); flags.push(cloth);
     },
     function(head, m){                                     // a restaurant: a round sign with fork and knife
       var disc = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 1.0, 36), m(0xe2603f));
