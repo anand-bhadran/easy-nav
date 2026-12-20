@@ -330,10 +330,24 @@ h2{font-size:clamp(2rem,4.2vw,2.9rem);letter-spacing:-.025em}
 .join-addr{padding:6px 10px 8px;font-size:13.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:4px;word-break:break-all}
 .join-act{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;border:0;background:none;color:var(--text);font:700 14.5px var(--body);text-decoration:none;cursor:pointer;text-align:left}
 .join-act:hover{background:#f4f1ff;color:var(--purple)}
-footer{border-top:1px solid var(--line);background:var(--surface);padding:30px 0;font-size:15px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--purple)}
+footer{background:#191a20;color:#a9a69e;padding:0 0 26px;font-size:15px}
+footer a{color:#c9c6bd;text-decoration:none}
+footer a:hover{color:#fff}
+footer .connect{display:block;padding-top:56px;padding-bottom:32px;color:#f1efe9}
+.connect .eyebrow{color:#c3bdfa;margin:0}
+.connect h2{margin:6px 0 4px;color:#fff}
+.connect p.sub{margin:0 0 26px;color:#b6b3aa}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr}}
+.connect .tile{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #34363f;border-radius:16px;background:#212329;color:#f1efe9;transition:transform .2s,border-color .2s}
+.connect .tile:hover{transform:translateY(-2px);border-color:#6c5ce7}
+.connect .tile.soon{border-style:dashed;cursor:default}
+.connect .tile.soon:hover{transform:none;border-color:#34363f}
+.tile i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.tile b,.tile small{display:block;line-height:1.35}
+.tile small{color:#a9a69e}
+.foot-line{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:22px;border-top:1px solid #2c2e36}
 .maker{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;color:var(--purple)!important;font-weight:700}
 .maker img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
 .maker:hover img{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--purple)}
@@ -507,9 +521,23 @@ footer a:hover{color:var(--purple)}
 </section>
 
 <footer>
-  <div class="wrap">
-    <span><strong style="color:var(--text)">Easy Nav</strong> — Your map. Your way.</span>
-    <span><a href="privacy/">Privacy</a> · <a href="mailto:easynav.labs@gmail.com">Contact</a> · <a href="https://www.linkedin.com/company/easy-nav/" target="_blank" rel="noopener">LinkedIn</a> · © 2026</span>
+  <div class="wrap connect" id="connect">
+    <p class="eyebrow">Social</p>
+    <h2>Find us around the web</h2>
+    <p class="sub">Follow along, or tell us what to add.</p>
+    <div class="tiles">
+      <!-- Android app: when the Play listing is public, make this an <a class="tile" href="https://play.google.com/store/apps/details?id=in.easynav.app" target="_blank" rel="noopener">, drop "soon" and change the small line to "Get it on Google Play" -->
+      <span class="tile soon"><i style="background:#2e7d4f"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M5 3.5v17c0 .8.9 1.3 1.6.9l13-8.5a1.1 1.1 0 0 0 0-1.8l-13-8.5C5.9 2.2 5 2.7 5 3.5z"/></svg></i><span><b>Android app</b><small>Coming soon on Google Play</small></span></span>
+      <a class="tile" href="https://www.facebook.com/profile.php?id=61597670018200" target="_blank" rel="noopener"><i style="background:#1877f2"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M14 9V7c0-1 .5-1.5 1.6-1.5H17V2.2C16.4 2.1 15.4 2 14.4 2 11.6 2 10 3.7 10 6.5V9H7v3.6h3V22h4v-9.4h3l.5-3.6z"/></svg></i><span><b>Facebook</b><small>News and events</small></span></a>
+      <a class="tile" href="https://www.instagram.com/easynav_in/" target="_blank" rel="noopener"><i style="background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></i><span><b>Instagram</b><small>@easynav_in</small></span></a>
+      <a class="tile" href="https://x.com/easynav_in" target="_blank" rel="noopener"><i style="background:#000"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zM16.7 19.2h1.7L7.4 4.7H5.5z"/></svg></i><span><b>X</b><small>@easynav_in</small></span></a>
+      <a class="tile" href="https://www.linkedin.com/company/easy-nav/" target="_blank" rel="noopener"><i style="background:#0a66c2"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6c.55-1 1.9-1.9 3.6-1.9 3.4 0 4.1 2.2 4.1 5.1V21h-4v-5.6c0-1.4 0-3-1.9-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></i><span><b>LinkedIn</b><small>Company page</small></span></a>
+      <a class="tile" href="mailto:easynav.labs@gmail.com"><i style="background:#6c5ce7"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></i><span><b>Contact us</b><small>Send a message</small></span></a>
+    </div>
+  </div>
+  <div class="wrap foot-line">
+    <span><strong style="color:#fff">Easy Nav</strong> — Your map. Your way.</span>
+    <span><a href="privacy/">Privacy</a> · © 2026</span>
     <span class="credits">Map data © OpenStreetMap contributors · Street map by OpenFreeMap · Satellite imagery © Esri</span>
   </div>
 </footer>
