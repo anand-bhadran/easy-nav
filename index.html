@@ -871,32 +871,56 @@ footer a:hover{color:var(--purple)}
     axle(g, [4.4,-4.4], 2.2, 1.2, .9);
     return g;
   }
+  function soft(parent, m, d, bevel, draw){               // a side outline drawn with curves, well rounded at the edges
+    var sh = new THREE.Shape(); draw(sh);
+    var geo = new THREE.ExtrudeGeometry(sh, {depth:d, bevelEnabled:true, bevelSize:bevel, bevelThickness:bevel, bevelSegments:5, curveSegments:18});
+    geo.translate(0, 0, -d/2); put(geo, m, 0, 0, 0, parent);
+  }
   function makeTruck(){
     var g = new THREE.Group();
     var cab = mat(0xef8f46, {roughness:.45}), box = mat(0xcbc4b2, {roughness:.85}), rib = mat(0xb6ae9a);
     rb(g, DARK, 13.6, .6, 3.4, .2, -.4, 1.4, 0);                       // chassis
-    rb(g, cab, 3.8, 4.2, 4.6, .9, 5.3, 3.3, 0);                        // cab
-    rb(g, GLASS, .4, 1.7, 4.0, .4, 7.05, 4.2, 0);                      // windscreen
-    rb(g, GLASS, 1.6, 1.3, 4.66, .3, 5.4, 4.3, 0);                     // side windows
-    rb(g, DARK, .3, 1.2, 3.0, .2, 7.15, 2.3, 0);                       // grille
-    rb(g, GREY, .5, .55, 4.7, .2, 7.25, 1.3, 0);                       // bumper
-    [1.7,-1.7].forEach(function(z){ rb(g, LAMP, .2, .5, .7, .15, 7.22, 2.3, z); rb(g, TAIL, .2, .5, .5, .15, -7.1, 1.9, z); });
-    rb(g, box, 10.2, 4.9, 4.7, .35, -1.9, 4.1, 0);                     // container
-    for(var x=-6.4; x<=2.6; x+=1.5) rb(g, rib, .22, 4.6, 4.78, .08, x, 4.1, 0);
+    soft(g, cab, 3.8, .45, function(p){                                 // cab: a rounded nose and roof
+      p.moveTo(3.8, 1.6); p.lineTo(6.5, 1.6); p.quadraticCurveTo(7.0, 1.6, 6.95, 2.6);
+      p.bezierCurveTo(6.9, 4.2, 6.4, 5.1, 5.2, 5.1); p.lineTo(4.3, 5.1); p.quadraticCurveTo(3.8, 5.1, 3.8, 4.5); p.lineTo(3.8, 1.6);
+    });
+    soft(g, GLASS, 4.55, .14, function(p){                              // windows
+      p.moveTo(4.6, 3.5); p.lineTo(6.6, 3.5); p.bezierCurveTo(6.5, 4.5, 6.0, 4.85, 5.2, 4.85); p.lineTo(4.9, 4.85); p.quadraticCurveTo(4.6, 4.85, 4.6, 4.5); p.lineTo(4.6, 3.5);
+    });
+    soft(g, GLASS, 3.5, .14, function(p){                               // windscreen
+      p.moveTo(6.5, 3.5); p.lineTo(7.22, 3.5); p.quadraticCurveTo(7.1, 4.5, 6.35, 4.75); p.lineTo(6.5, 3.5);
+    });
+    rb(g, GREY, .7, .6, 4.5, .3, 7.05, 1.55, 0);                       // bumper
+    [1.6,-1.6].forEach(function(z){ put(sphere(.34), LAMP, 7.25, 2.4, z, g); rb(g, TAIL, .3, .5, .5, .15, -7.0, 1.9, z); });
+    soft(g, box, 3.9, .45, function(p){                                 // container, its corners well rounded
+      p.moveTo(-6.0, 2.1); p.lineTo(2.2, 2.1); p.quadraticCurveTo(3.0, 2.1, 3.0, 2.9); p.lineTo(3.0, 5.4); p.quadraticCurveTo(3.0, 6.2, 2.2, 6.2);
+      p.lineTo(-6.0, 6.2); p.quadraticCurveTo(-6.8, 6.2, -6.8, 5.4); p.lineTo(-6.8, 2.9); p.quadraticCurveTo(-6.8, 2.1, -6.0, 2.1);
+    });
+    for(var x=-5.4; x<=1.8; x+=1.8) rb(g, rib, .24, 3.5, 4.88, .12, x, 4.15, 0);
     axle(g, [5.4, -2.6, -5.0], 2.2, 1.15, .9);
     return g;
   }
   function makeAuto(){
     var g = new THREE.Group();
     var green = mat(0x2fa35a, {roughness:.45}), yellow = mat(0xf4c430, {roughness:.5}), black = mat(0x1f2024, {roughness:.7});
-    rb(g, green, 4.6, 2.2, 3.9, .7, -.9, 1.95, 0);                     // body over the back wheels
-    put(prof([[1.2,0],[3.4,0],[3.9,.9],[3.3,2.6],[1.4,2.9],[1.2,2.9]], 2.4), green, 0, .85, 0, g);   // the narrow front
-    rb(g, GLASS, .25, 1.6, 2.5, .2, 2.5, 4.15, 0, -0.18);              // windscreen
-    rb(g, yellow, 5.4, .5, 4.1, .3, -.5, 5.3, 0);                      // canopy
-    rb(g, yellow, .4, 2.3, 3.9, .2, -3.0, 4.05, 0);                    // back of the canopy
+    soft(g, green, 3.1, .42, function(p){                               // the round back, over the wheels
+      p.moveTo(-3.0, 1.2); p.lineTo(1.1, 1.2); p.quadraticCurveTo(1.5, 1.2, 1.4, 1.9); p.quadraticCurveTo(1.3, 2.9, 0.2, 2.9);
+      p.lineTo(-2.3, 2.9); p.bezierCurveTo(-3.3, 2.9, -3.4, 2.0, -3.0, 1.2);
+    });
+    soft(g, green, 1.9, .42, function(p){                               // the narrow rounded front
+      p.moveTo(1.2, 1.25); p.lineTo(3.2, 1.25); p.quadraticCurveTo(3.9, 1.3, 3.8, 2.2);
+      p.bezierCurveTo(3.7, 3.2, 3.0, 3.6, 2.0, 3.6); p.quadraticCurveTo(1.2, 3.5, 1.2, 2.6); p.lineTo(1.2, 1.25);
+    });
+    soft(g, GLASS, 2.3, .14, function(p){                               // windscreen
+      p.moveTo(2.3, 3.6); p.lineTo(3.0, 3.6); p.quadraticCurveTo(2.9, 4.6, 2.2, 5.0); p.lineTo(1.9, 5.0); p.lineTo(2.3, 3.6);
+    });
+    soft(g, yellow, 3.6, .3, function(p){                               // the curved canopy and its back
+      p.moveTo(-3.1, 2.9); p.lineTo(-2.6, 2.9); p.lineTo(-2.55, 4.4); p.quadraticCurveTo(-2.4, 5.1, -1.5, 5.15); p.lineTo(1.7, 5.05);
+      p.quadraticCurveTo(2.6, 5.0, 2.45, 5.25); p.bezierCurveTo(1.0, 6.0, -2.2, 6.1, -3.0, 5.2); p.quadraticCurveTo(-3.3, 4.6, -3.1, 2.9);
+    });
     [1.85,-1.85].forEach(function(z){ rb(g, black, .2, 2.4, .2, .05, 1.9, 4.15, z); });   // canopy posts
     rb(g, black, 1.5, .9, 3.4, .3, -1.7, 3.5, 0);                      // seat
-    put(sphere(.32), LAMP, 3.95, 2.3, 0, g);                           // headlamp
+    put(sphere(.34), LAMP, 4.15, 2.45, 0, g);                           // headlamp
     wheel(g, 3.0, 0, .85, .7);
     axle(g, [-1.9], 1.95, .85, .7);
     return g;
@@ -1355,8 +1379,8 @@ footer a:hover{color:var(--purple)}
     }
   }
 
-  /* what the app shows, as solid shapes in the destination pin's soft rounded style and size: a house, a calendar,
-     a star and two people. They stand still, each in the place of a low building picked at random */
+  /* what the app shows, as solid shapes in the destination pin's soft rounded style and size: a house, a festival tent,
+     a restaurant sign, a shopping bag and two people. They stand still, each in the place of a low building picked at random */
   function solid(points, m, parent){                       // a flat outline given the pin's depth and rounded edges
     var sh = new THREE.Shape();
     points.forEach(function(p, i){ sh[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
@@ -1386,16 +1410,36 @@ footer a:hover{color:var(--purple)}
       solid([[-2.5,0],[2.5,0],[2.5,3.6],[3.4,3.6],[0,6.6],[-3.4,3.6],[-2.5,3.6]], m(0x0a8a8f), head);
       onBothFaces(head, 1.4, 2.2, 0, 1.1);
     },
-    function(head, m){                                     // an event: a calendar
-      solid([[-2.9,0],[2.9,0],[2.9,5.2],[-2.9,5.2]], m(0xd95c8a), head);
-      onBothFaces(head, 4.6, 3.0, 0, 2.1);
-      [-1.5,1.5].forEach(function(x){ rb(head, m(0xd95c8a), .7, 1.7, .9, .3, x, 5.6, 0); });
-      [-1.2,0,1.2].forEach(function(x){ [.9,-.9].forEach(function(z){ rb(head, m(0xd95c8a), .7, .7, .1, .1, x, 2.1, z); }); });
+    function(head, m){                                     // an event: a festival tent with its flag
+      var pink = m(0xd95c8a);
+      function slice(top, bottom, h, y, i){
+        var o = new THREE.Mesh(new THREE.CylinderGeometry(top, bottom, h, 4, 1, false, i*Math.PI/4, Math.PI/4), i%2 ? white : pink);
+        o.position.y = y; head.add(o);
+      }
+      for(var i=0; i<8; i++){ slice(2.8, 2.8, 2.6, 1.3, i); slice(0, 3.5, 2.7, 3.95, i); }
+      rb(head, DARK, .2, 1.8, .2, .08, 0, 6.0, 0);
+      solid([[.1,6.1],[1.9,6.55],[.1,7.0]], m(0xf0a63a), head);
     },
-    function(head, m){                                     // a saved place: a star
-      var pts = [];
-      for(var i=0; i<10; i++){ var a = Math.PI/2 + i*Math.PI/5, r = i%2 ? 1.6 : 3.5; pts.push([r*Math.cos(a), 3.3 + r*Math.sin(a)]); }
-      solid(pts, m(0xf0a63a), head);
+    function(head, m){                                     // a restaurant: a round sign with fork and knife
+      var disc = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 1.0, 36), m(0xe2603f));
+      disc.rotation.x = Math.PI/2; disc.position.y = 3.4; head.add(disc);
+      [.56,-.56].forEach(function(z){
+        [-1.55,-1.1,-.65].forEach(function(x){ rb(head, white, .24, 1.5, .12, .1, x, 4.45, z); });      // fork
+        rb(head, white, 1.14, .5, .12, .2, -1.1, 3.6, z); rb(head, white, .42, 2.3, .12, .18, -1.1, 2.4, z);
+        rb(head, white, .85, 2.6, .12, .4, 1.15, 4.0, z); rb(head, white, .42, 1.9, .12, .18, 1.0, 2.2, z);   // knife
+      });
+    },
+    function(head, m){                                     // a shopping mall: a shopping bag
+      var paint = m(0xf0a63a);                             // tall, wider at the foot, two loop handles, a smile
+      solid([[-2.5,0],[2.5,0],[2.0,5.2],[-2.0,5.2]], paint, head);
+      [.55,-.55].forEach(function(z){
+        var handle = new THREE.Mesh(new THREE.TorusGeometry(1.15, .17, 8, 24, Math.PI), DARK);
+        handle.scale.y = 1.5; handle.position.set(0, 5.3, z); head.add(handle);
+      });
+      [.8,-.8].forEach(function(z){
+        var smile = new THREE.Mesh(new THREE.TorusGeometry(1.05, .2, 8, 24, Math.PI), white);
+        smile.rotation.z = Math.PI; smile.position.set(0, 3.2, z); head.add(smile);
+      });
     },
     friend(0x43b97f), friend(0x5b8def)                     // two friends
   ];
