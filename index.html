@@ -84,15 +84,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--purple-2);outline-o
   .hero::after{background:linear-gradient(to bottom,rgba(251,248,241,.9),rgba(251,248,241,.78) 40%,rgba(251,248,241,.82) 75%,rgba(251,248,241,.97))}
 }
 .hero .wrap{position:relative;z-index:2}
-/* what the app shows, popping up here and there on the city: home, friends, events, saved places */
-.marks{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.mk{position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;border:2px solid var(--surface);box-shadow:0 10px 22px -10px rgba(27,27,24,.55);opacity:0;transition:opacity .7s}
-.mk::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:12px;margin-left:-1px;background:var(--purple);opacity:.5}
-.mk svg{width:17px;height:17px}
-.mk-friend{background:#43b97f}
-.mk-event{background:#d95c8a}
-.mk-place{background:#e9913c}
-@media (max-width:899px){.marks{display:none}}   /* (on a phone the words cover the whole city) */
 .hero-copy{max-width:36rem;display:flex;flex-direction:column;gap:22px}
 h1{font-size:clamp(2.9rem,7.2vw,5rem);font-weight:800;letter-spacing:-.035em}
 h1 .grad{background:linear-gradient(100deg,#0a8a8f,#4a8f14);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -414,12 +405,6 @@ footer a:hover{color:var(--purple)}
 
 <section class="hero" id="top">
   <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="marks" id="marks" aria-hidden="true">
-    <span class="mk mk-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span>
-    <span class="mk mk-friend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
-    <span class="mk mk-event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-    <span class="mk mk-place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></span>
-  </div>
   <div class="wrap">
     <div class="hero-copy">
       <p class="eyebrow">Calm maps · Your own routes</p>
@@ -1336,43 +1321,68 @@ footer a:hover{color:var(--purple)}
     }
   }
 
-  /* the icons on the city: each shows for a few seconds at a random spot right of the words, fades out, and comes
-     up again somewhere else (never on the words or on each other) */
-  var marksList = Array.prototype.slice.call(document.querySelectorAll('#marks .mk')).map(function(el, i){ return {el:el, at:null, from:i*0.8, to:0}; });
-  var ray = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0,1,0), 0), mkV = new THREE.Vector3();
-  function onScreenAt(p){
-    mkV.copy(p); world.localToWorld(mkV); mkV.project(camera);
-    return { x:(mkV.x + 1)/2*canvas.clientWidth, y:(1 - mkV.y)/2*canvas.clientHeight };
+  /* what the app shows, as solid shapes in the destination pin's soft rounded style and size: a house, a person, a
+     calendar and a star. They stand still, each at a street crossing near its own spot on the screen */
+  function solid(points, m, parent){                       // a flat outline given the pin's depth and rounded edges
+    var sh = new THREE.Shape();
+    points.forEach(function(p, i){ sh[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
+    var geo = new THREE.ExtrudeGeometry(sh, {depth:0.9, bevelEnabled:true, bevelSize:0.28, bevelThickness:0.28, bevelSegments:4});
+    geo.translate(0, 0, -0.45);
+    parent.add(new THREE.Mesh(geo, m));
   }
-  function findSpot(m, left){
-    var w = canvas.clientWidth, h = canvas.clientHeight;
-    camera.updateMatrixWorld(); world.updateMatrixWorld();
-    for(var tries=0; tries<20; tries++){
-      var x = left + 30 + Math.random()*Math.max(0, w - left - 70), y = 150 + Math.random()*Math.max(0, h - 220);
-      if(marksList.some(function(o){ if(o === m || !o.at) return false; var q = onScreenAt(o.at); return Math.hypot(q.x - x, q.y - y) < 130; })) continue;
-      ray.setFromCamera({x: x/w*2 - 1, y: 1 - y/h*2}, camera);
-      var hit = ray.ray.intersectPlane(floor, new THREE.Vector3());
-      if(hit) return world.worldToLocal(hit);
+  var white = flat(0xffffff);
+  function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
+  var SHAPES = [
+    function(head, m){                                     // home
+      solid([[-2.5,0],[2.5,0],[2.5,3.6],[3.4,3.6],[0,6.6],[-3.4,3.6],[-2.5,3.6]], m(0x0a8a8f), head);
+      onBothFaces(head, 1.4, 2.2, 0, 1.1);
+    },
+    function(head, m){                                     // a friend: head and shoulders
+      var green = m(0x43b97f), arc = [[-2.8,0],[2.8,0]];
+      for(var i=0; i<=12; i++){ var a = Math.PI*i/12; arc.push([2.8*Math.cos(a), 0.8 + 2.7*Math.sin(a)]); }
+      solid(arc, green, head);
+      put(sphere(1.75), green, 0, 5.6, 0, head);
+    },
+    function(head, m){                                     // an event: a calendar
+      solid([[-2.9,0],[2.9,0],[2.9,5.2],[-2.9,5.2]], m(0xd95c8a), head);
+      onBothFaces(head, 4.6, 3.0, 0, 2.1);
+      [-1.5,1.5].forEach(function(x){ rb(head, m(0xd95c8a), .7, 1.7, .9, .3, x, 5.6, 0); });
+      [-1.2,0,1.2].forEach(function(x){ [.9,-.9].forEach(function(z){ rb(head, m(0xd95c8a), .7, .7, .1, .1, x, 2.1, z); }); });
+    },
+    function(head, m){                                     // a saved place: a star
+      var pts = [];
+      for(var i=0; i<10; i++){ var a = Math.PI/2 + i*Math.PI/5, r = i%2 ? 1.6 : 3.5; pts.push([r*Math.cos(a), 3.3 + r*Math.sin(a)]); }
+      solid(pts, m(0xf0a63a), head);
     }
-    return null;
-  }
+  ];
+  var extras = SHAPES.map(function(build){
+    var g = new THREE.Group(), head = new THREE.Group();
+    build(head, function(hex){ return mat(hex, {roughness:.6}); });
+    head.rotation.y = 0.9; head.position.y = 1.0;          // facing the viewer, like the pin
+    var shade = new THREE.Mesh(pinShade.geometry, pinShade.material);
+    shade.rotation.x = -Math.PI/2; shade.position.y = 0.92; shade.scale.set(2, 1.1, 1);
+    g.add(head, shade); g.visible = false; world.add(g);
+    return g;
+  });
+  var SPOTS = [[0.42, -0.50], [0.20, 0.16], [0.40, 0.56], [0.76, 0.42]];      // -1…1 across and up, in KINDS' order
+  var ray = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0,1,0), 0), placedFor = '';
+  function nearest(list, v){ return list.reduce(function(a, b){ return Math.abs(b*S - v) < Math.abs(a*S - v) ? b : a; })*S; }
   function marks(){
-    if(canvas.clientWidth < 900) return;
-    var left = document.querySelector('.hero .lede').getBoundingClientRect().right;   // (clear of the words)
-    var t = performance.now()/1000;
-    marksList.forEach(function(m){
-      if(!m.started){ m.started = true; if(!reduce) m.from += t; }                                  // (first turns, staggered)
-      if(m.at && t > m.to + 0.8){ m.at = null; m.from = t + 0.5 + Math.random()*2; }
-      if(!m.at && t >= m.from){ m.at = findSpot(m, left); m.to = reduce ? Infinity : t + 6 + Math.random()*3; }
-      if(!m.at){ m.el.style.opacity = 0; return; }
-      var q = onScreenAt(m.at);
-      m.el.style.transform = 'translate(' + Math.round(q.x - 17) + 'px,' + Math.round(q.y - 46) + 'px)';
-      m.el.style.opacity = t < m.to && q.x > left + 20 ? 1 : 0;
+    var w = canvas.clientWidth, key = w + 'x' + canvas.clientHeight;
+    if(key === placedFor) return;
+    placedFor = key;
+    camera.updateMatrixWorld(); world.updateMatrixWorld();
+    extras.forEach(function(g, i){
+      ray.setFromCamera({x:SPOTS[i][0], y:SPOTS[i][1]}, camera);
+      var hit = ray.ray.intersectPlane(floor, new THREE.Vector3());
+      g.visible = w >= 900 && !!hit;                                          // (the words cover a phone's city)
+      if(!hit) return;
+      world.worldToLocal(hit);
+      g.position.set(nearest(AVX, hit.x), 0, nearest(AVZ, hit.z));
     });
   }
-  if(reduce) marksList.forEach(function(m){ m.from = 0; });
   var drawScene = renderer.render.bind(renderer);
-  renderer.render = function(sc, cam){ drawScene(sc, cam); marks(); };
+  renderer.render = function(sc, cam){ marks(); drawScene(sc, cam); };
 
   /* responsive camera framing */
   function layout(){
