@@ -1084,14 +1084,14 @@ footer a:hover{color:var(--purple)}
       '  float head = smoothstep(uProgress-0.05, uProgress, vUv.x) * step(uProgress, 0.999);',
       '  col += head * 0.18;',
       '  float edge = smoothstep(0.0,0.42,abs(vUv.y-0.5)*2.0);',
-      '  gl_FragColor = vec4(col, (0.82 + 0.18*(1.0-edge)) * uAlpha);',
+      '  gl_FragColor = vec4(col, (0.48 + 0.12*(1.0-edge)) * uAlpha);',
       '}'
     ].join('\n')
   });
   tubeMat.side = THREE.DoubleSide; tubeMat.depthWrite = false;
   var tube = new THREE.Mesh(new THREE.BufferGeometry(), tubeMat);
   world.add(tube);
-  var ROUTE_Y = 0.7, ROUTE_W = 3.6;
+  var ROUTE_Y = 0.7, ROUTE_W = 2.2;
   /* a flat band along the curve: u runs along it (for drawing it in), v across */
   function bandGeometry(c, n, w){
     var pos = [], uv = [], idx = [], pts = c.getSpacedPoints(n);
@@ -1114,7 +1114,7 @@ footer a:hover{color:var(--purple)}
     var g = new THREE.Group();
     var ring = new THREE.Mesh(ringGeo, ringM); ring.rotation.x = -Math.PI/2; ring.position.y = 0.8;
     var dot = new THREE.Mesh(endDotGeo, endDotM); dot.rotation.x = -Math.PI/2; dot.position.y = 0.85;
-    g.add(ring, dot); world.add(g); return g;
+    g.add(ring, dot); g.scale.set(0.65, 1, 0.65); world.add(g); return g;
   }
   var startDot = endCircle(), endDot = endCircle();
 
@@ -1139,6 +1139,7 @@ footer a:hover{color:var(--purple)}
   var pinShade = new THREE.Mesh(new THREE.CircleGeometry(1.3, 24), new THREE.MeshBasicMaterial({color:0x2b2a3a, transparent:true, opacity:.16, depthWrite:false}));
   pinShade.rotation.x = -Math.PI/2; pinShade.position.y = 0.92; pinShade.scale.set(1, 0.6, 1);
   pin.add(pinHead, pinShade);
+  pin.scale.setScalar(0.72);
   world.add(pin);
   var pinFade = fader(pin);
   /* under the traveller: soft, feathered rings that ripple out as it goes (two, one after the other) */
