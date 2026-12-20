@@ -1454,8 +1454,8 @@ footer a:hover{color:var(--purple)}
   ];
   var extras = SHAPES.map(function(build){
     var g = new THREE.Group(), head = new THREE.Group();
-    build(head, function(hex){                             // (a deeper shade of each colour: the lit side washed out)
-      var deep = new THREE.Color(hex).multiplyScalar(.82).getHex();
+    build(head, function(hex){                             // (a pale shade of each colour, kept below the glare)
+      var deep = new THREE.Color(hex).multiplyScalar(.86).lerp(new THREE.Color(0xf1ede3), .32).getHex();
       return mat(deep, {roughness:.85});
     });
     g.scale.setScalar(.7);
