@@ -618,7 +618,8 @@
       <label>Short note</label><input id="plAddShort" maxlength="120" autocomplete="off" placeholder="Optional: what or where it is">
       <label>Type</label><div class="chart-switch" id="plAddType"><button type="button" data-v="favorite" class="on">⭐ Favourite</button><button type="button" data-v="point">📍 Point</button><button type="button" data-v="sight">👀 Sight</button></div>
       <p class="muted" id="plAddWhere">Spot: not set (search the name and pick it, or paste coordinates)</p>
-          <div class="row" style="margin-top:12px"><button class="primary" id="plAddSave" type="button">Add to everyone's map</button></div>
+      <label>Coordinates <span class="muted">(optional: paste them from Google Maps, e.g. 9.98, 76.30)</span></label><input id="plAddCoords" placeholder="9.98, 76.30" autocomplete="off" inputmode="decimal">
+      <div class="row" style="margin-top:12px"><button class="primary" id="plAddSave" type="button">Add to everyone's map</button></div>
     </dialog>
     <p class="muted" id="plNote"></p>
     <div id="plList"></div>
@@ -826,7 +827,6 @@
   </div>
   <label>Short note</label><textarea id="note"></textarea>
   <p class="muted" id="where">Spot: not set (search the venue and pick it, or paste coordinates in the Venue box)</p>
-  <label>Coordinates <span class="muted">(optional: paste them from Google Maps, e.g. 9.98, 76.30)</span></label><input id="coords" placeholder="9.98, 76.30" autocomplete="off" inputmode="decimal">
   <div class="row"><button class="primary" id="save">Save</button><button id="clear">Cancel</button></div>
   <div id="status"></div>
   </div>
