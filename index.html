@@ -1366,12 +1366,19 @@ footer a:hover{color:var(--purple)}
   }
   var white = flat(0xded9d0);                              // (a soft white: pure white glared)
   function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
-  function friend(colour){                                 // head and shoulders
+  function friend(colour){                                 // a person standing, like the walker (without the bag)
     return function(head, m){
-      var paint = m(colour), arc = [[-2.8,0],[2.8,0]];
-      for(var i=0; i<=12; i++){ var a = Math.PI*i/12; arc.push([2.8*Math.cos(a), 0.8 + 2.7*Math.sin(a)]); }
-      solid(arc, paint, head);
-      put(sphere(1.75), paint, 0, 5.6, 0, head);
+      var me = new THREE.Group(); me.rotation.y = -Math.PI/2; head.add(me);          // (facing the viewer)
+      var shirt = m(colour), trouser = mat(0x3a3f55);
+      rb(me, shirt, 1.7, 3.1, 2.5, .7, 0, 5.6, 0);
+      put(sphere(1.05), skinM, 0, 8.05, 0, me);
+      put(new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI*2, 0, Math.PI/2), DARK, -.1, 8.2, 0, me);      // hair
+      [.62,-.62].forEach(function(z){
+        put(new THREE.CylinderGeometry(.45, .4, 3.8, 10), trouser, 0, 2.2, z, me); rb(me, DARK, 1.1, .4, .7, .2, .25, .2, z);
+      });
+      [1.5,-1.5].forEach(function(z){
+        put(new THREE.CylinderGeometry(.33, .3, 3.0, 10), shirt, 0, 5.3, z, me); put(sphere(.34), skinM, 0, 3.75, z, me);
+      });
     };
   }
   var SHAPES = [
