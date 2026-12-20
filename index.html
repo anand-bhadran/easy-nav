@@ -1334,33 +1334,12 @@ footer a:hover{color:var(--purple)}
   }
   var white = flat(0xffffff);
   function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
-  function friend(look){                                   // a soft cartoon head and shoulders, for a friend
+  function friend(colour){                                 // head and shoulders
     return function(head, m){
-      var me = new THREE.Group(); me.scale.setScalar(1.45); head.add(me);
-      var skin = m(look.skin), hair = m(look.hair), ink = m(0x2b2430), shirt = m(look.shirt);
-      var arc = [[-2.6,0],[2.6,0]];
-      for(var i=0; i<=12; i++){ var a = Math.PI*i/12; arc.push([2.6*Math.cos(a), 0.6 + 1.9*Math.sin(a)]); }
-      solid(arc, shirt, me);
-      function ball(r, mt, x, y, z, sx, sy, sz){ var o = new THREE.Mesh(sphere(r), mt); o.position.set(x,y,z); o.scale.set(sx||1, sy||1, sz||1); me.add(o); return o; }
-      function cap(r, mt, from, len, y, tilt){
-        var o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 14, 0, Math.PI*2, from, len), mt);
-        o.position.y = y; o.rotation.x = tilt; me.add(o); return o;
-      }
-      function ring(r, t, arcLen, x, y, z, turn){ var o = new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 24, arcLen), ink); o.position.set(x,y,z); o.rotation.z = turn||0; me.add(o); }
-      var Y = 4.7, R = 2.2;
-      ball(.8, skin, 0, 2.7, 0);                                                // neck
-      ball(R, skin, 0, Y, 0, 1, 1.06, .96);
-      [-1,1].forEach(function(k){
-        ball(.5, skin, k*2.2, Y-.1, 0);                                         // ears
-        ball(.27, ink, k*.78, Y+.2, 2.03, 1, 1.25, .6);                         // eyes
-        rb(me, hair, 1.0, .28, .3, .12, k*.8, Y+.95, 1.95, -k*.08);             // brows
-      });
-      ball(.36, skin, 0, Y-.28, 2.22);                                          // nose
-      cap(R*1.07, hair, 0, Math.PI*.46, Y+.12, -.55);                           // hair over the top and back
-      if(look.beard) cap(R*1.035, hair, Math.PI*.64, Math.PI*.36, Y, -.28);
-      if(look.bun){ ball(1.15, hair, 0, Y+2.3, -.9); [-1,1].forEach(function(k){ ball(.95, hair, k*1.75, Y-.3, -.85, 1, 1.9, 1); }); }
-      ring(.62, .11, Math.PI, 0, Y-.78, 2.28, Math.PI);                         // smile
-      if(look.glasses){ [-1,1].forEach(function(k){ ring(.66, .09, Math.PI*2, k*.8, Y+.2, 2.3); }); rb(me, ink, .4, .14, .14, .06, 0, Y+.3, 2.34); }
+      var paint = m(colour), arc = [[-2.8,0],[2.8,0]];
+      for(var i=0; i<=12; i++){ var a = Math.PI*i/12; arc.push([2.8*Math.cos(a), 0.8 + 2.7*Math.sin(a)]); }
+      solid(arc, paint, head);
+      put(sphere(1.75), paint, 0, 5.6, 0, head);
     };
   }
   var SHAPES = [
@@ -1379,8 +1358,7 @@ footer a:hover{color:var(--purple)}
       for(var i=0; i<10; i++){ var a = Math.PI/2 + i*Math.PI/5, r = i%2 ? 1.6 : 3.5; pts.push([r*Math.cos(a), 3.3 + r*Math.sin(a)]); }
       solid(pts, m(0xf0a63a), head);
     },
-    friend({shirt:0x43b97f, skin:0xf0b592, hair:0x6b3148, beard:true, glasses:true}),      // two friends
-    friend({shirt:0x5b8def, skin:0xc98a68, hair:0x2f2533, bun:true})
+    friend(0x43b97f), friend(0x5b8def)                     // two friends
   ];
   var extras = SHAPES.map(function(build){
     var g = new THREE.Group(), head = new THREE.Group();
