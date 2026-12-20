@@ -1422,12 +1422,24 @@ footer a:hover{color:var(--purple)}
   }
   var white = flat(0xded9d0);                              // (a soft white: pure white glared)
   function onBothFaces(parent, w, h, x, y){ [0.8, -0.8].forEach(function(z){ rb(parent, white, w, h, .12, .05, x, y, z); }); }
-  var longHair = Math.random() < .5 ? 0 : 1;
+  var longHair = Math.random() < .5 ? 0 : 1, idlers = [];
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function idle(){                                             // standing people never quite stand still
+    if(still) return;
+    var t = performance.now()/1000;
+    idlers.forEach(function(p, i){
+      var k = t + i*2.7;
+      p.me.rotation.x = Math.sin(k*.9)*.035;                   // the weight shifts from one foot to the other
+      p.me.rotation.y = -Math.PI/2 + Math.sin(k*.37)*.16;      // a slow look around
+      p.arms.forEach(function(a, n){ a.rotation.z = Math.sin(k*.9 + n*1.4)*.07; });
+      p.chest.scale.y = 1 + Math.sin(k*1.8)*.008;              // breathing
+    });
+  }
   function friend(colour){                                 // a person standing, like the walker (without the bag)
     return function(head, m){
-      var me = new THREE.Group(); me.rotation.y = -Math.PI/2; head.add(me);          // (facing the viewer)
+      var me = new THREE.Group(); me.rotation.order = 'YXZ'; me.rotation.y = -Math.PI/2; head.add(me);          // (facing the viewer)
       var shirt = m(colour), trouser = mat(PANTS.pop()), female = longHair-- === 0;   // (one of the two, at random)
-      body(me, female, shirt);
+      var chest = new THREE.Group(), swinging = []; me.add(chest); body(chest, female, shirt);
       var hair = mat(HAIR.pop(), {side:THREE.DoubleSide, roughness:.75}), T = Math.PI;
       if(female){                                                  // long: a full crown, falling to the shoulders
         put(new THREE.SphereGeometry(1.17, 32, 14, 0, 2*T, 0, T*.35), hair, -.06, 8.22, 0, me).rotation.z = .22;
@@ -1439,7 +1451,8 @@ footer a:hover{color:var(--purple)}
       }
       [.5,-.5].forEach(function(z){ var leg = new THREE.Group(); leg.position.set(0, 4.1, z); legOf(leg, trouser); me.add(leg); });
       var wide = female ? 1.1 : 1.27;
-      [wide,-wide].forEach(function(z){ var arm = new THREE.Group(); arm.position.set(0, 6.75, z); armOf(arm, shirt, z); me.add(arm); });
+      [wide,-wide].forEach(function(z){ var arm = new THREE.Group(); arm.position.set(0, 6.75, z); armOf(arm, shirt, z); me.add(arm); swinging.push(arm); });
+      idlers.push({me:me, chest:chest, arms:swinging});
     };
   }
   var SHAPES = [
@@ -1551,7 +1564,7 @@ footer a:hover{color:var(--purple)}
     world.rotation.y = was; world.updateMatrixWorld(true);
   }
   var drawScene = renderer.render.bind(renderer);
-  renderer.render = function(sc, cam){ marks(); drawScene(sc, cam); };
+  renderer.render = function(sc, cam){ marks(); idle(); drawScene(sc, cam); };
 
   /* responsive camera framing */
   function layout(){
