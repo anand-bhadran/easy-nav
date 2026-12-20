@@ -865,7 +865,9 @@ footer a:hover{color:var(--purple)}
     rb(g, GLASS, .4, 2.3, 4.0, .4, 6.86, 3.75, 0);                     // windscreen
     rb(g, AMBER, .3, .55, 2.8, .1, 6.95, 5.05, 0);                     // route board
     rb(g, GLASS, 1.5, 2.8, .2, .2, 4.4, 3.0, -2.32);                   // door, on the left
-    rb(g, WHITE, 4.2, .6, 2.8, .3, -1.6, 5.65, 0);                     // roof AC unit
+    var top = mat(0xb9bfc2, {roughness:.7});
+    rb(g, top, 12.4, .3, 3.6, .14, -.1, 5.45, 0);                      // grey roof
+    rb(g, top, 4.2, .6, 2.8, .3, -1.6, 5.75, 0);                       // and its AC unit
     [1.75,-1.75].forEach(function(z){ rb(g, LAMP, .2, .45, .8, .15, 7.02, 1.9, z); rb(g, TAIL, .2, .55, .6, .15, -7.02, 2.3, z); });
     [2.55,-2.55].forEach(function(z){ rb(g, DARK, .25, 1.1, .2, .1, 7.0, 4.4, z); });   // mirrors
     axle(g, [4.4,-4.4], 2.2, 1.2, .9);
