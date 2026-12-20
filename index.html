@@ -1368,8 +1368,9 @@ footer a:hover{color:var(--purple)}
     });
     g.scale.setScalar(.7);
     head.rotation.y = 0.9; head.position.y = 1.0;          // facing the viewer, like the pin
-    var shade = new THREE.Mesh(pinShade.geometry, pinShade.material);
-    shade.rotation.x = -Math.PI/2; shade.position.y = 0.92; shade.scale.set(2, 1.1, 1);
+    var soft = pinShade.material.clone(); soft.opacity = .07;              // (a lighter shadow than the pin's)
+    var shade = new THREE.Mesh(pinShade.geometry, soft);
+    shade.rotation.x = -Math.PI/2; shade.position.y = 0.92; shade.scale.set(1.4, .8, 1);
     g.add(head, shade); g.visible = false; world.add(g);
     return g;
   });
