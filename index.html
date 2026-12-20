@@ -1446,8 +1446,8 @@ footer a:hover{color:var(--purple)}
       p.chest.scale.y = 1 + Math.sin(t*1.8)*.006;              // breathing
       p.limbs.forEach(function(l){                             // each hand and foot stirs on its own, at odd moments
         if(t >= l.next){
-          l.start = t; l.long = .9 + Math.random()*1.4; l.next = t + l.long + 1 + Math.random()*(l.arm ? 5 : 8);
-          l.reach = l.arm ? .3 + Math.random()*.6 : (Math.random() < .5 ? -1 : 1)*(.12 + Math.random()*.14);
+          l.start = t; l.long = 1.4 + Math.random()*1.6; l.next = t + l.long + 1 + Math.random()*(l.arm ? 5 : 8);
+          l.reach = l.arm ? .1 + Math.random()*.2 : (Math.random() < .5 ? -1 : 1)*(.05 + Math.random()*.06);
         }
         var w = Math.min(1, (t - l.start)/l.long);
         l.part.rotation.z = Math.sin(Math.PI*w)*Math.sin(Math.PI*w)*l.reach;   // (out and back, softly)
