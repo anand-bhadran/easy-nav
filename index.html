@@ -1197,6 +1197,8 @@ footer a:hover{color:var(--purple)}
   var skinM  = mat(0xe8b48a);
   // khaki, beige, grey and blue jeans, shuffled: the walker and the two friends each take one
   var PANTS = [0xc4ae86, 0xd8c9ab, 0x8b8f99, 0x4f6d99].sort(function(){ return Math.random() - 0.5; });
+  // and the hair: dark brown, brown, chestnut or soft grey
+  var HAIR = [0x5a4438, 0x7a5a42, 0x9a6b48, 0x8d8782].sort(function(){ return Math.random() - 0.5; });
 
   /* car: a soft, curved body with wheel arches, a domed glass cabin and roof, lights, bumpers, mirrors */
   var car = new THREE.Group();
@@ -1258,7 +1260,7 @@ footer a:hover{color:var(--purple)}
   rb(walker, paint, 1.7, 3.1, 2.5, .7, 0, 5.6, 0);
   rb(walker, accent, 1.2, 2.0, 1.8, .4, -1.3, 5.9, 0);
   put(sphere(1.05), skinM, 0, 8.05, 0, walker);
-  put(new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI*2, 0, Math.PI/2), DARK, -.1, 8.2, 0, walker);   // hair
+  put(new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI*2, 0, Math.PI/2), mat(HAIR.pop()), -.1, 8.2, 0, walker);   // hair
   var legs = [], arms = [];
   var legGeo = new THREE.CylinderGeometry(.45, .4, 3.8, 10), armGeo = new THREE.CylinderGeometry(.33, .3, 3.0, 10), trouser = mat(PANTS.pop());
   [.62,-.62].forEach(function(z){
@@ -1406,7 +1408,7 @@ footer a:hover{color:var(--purple)}
       var shirt = m(colour), trouser = mat(PANTS.pop());
       rb(me, shirt, 1.7, 3.1, 2.5, .7, 0, 5.6, 0);
       put(sphere(1.05), skinM, 0, 8.05, 0, me);
-      put(new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI*2, 0, Math.PI/2), DARK, -.1, 8.2, 0, me);      // hair
+      put(new THREE.SphereGeometry(1.1, 16, 8, 0, Math.PI*2, 0, Math.PI/2), mat(HAIR.pop()), -.1, 8.2, 0, me);      // hair
       [.62,-.62].forEach(function(z){
         put(new THREE.CylinderGeometry(.45, .4, 3.8, 10), trouser, 0, 2.2, z, me); rb(me, DARK, 1.1, .4, .7, .2, .25, .2, z);
       });
