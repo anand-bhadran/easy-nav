@@ -26,7 +26,9 @@
   .step h3 { margin: 2px 0 4px; font-size: 1.02rem; color: var(--head); }
   .step p, .step ul, details p { margin: 4px 0; }
   ul { padding-left: 20px; }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .step > div { flex: 1; min-width: 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 420px; }
+  .row .btn { min-width: 132px; text-align: center; }
   .row .btn { flex: none; margin: 0; white-space: nowrap; }
   .shot { display: block; width: 100%; max-width: 230px; height: auto; margin: 10px 0 2px; border: 1px solid var(--line); border-radius: 12px; }
   .phone-only { font-weight: 500; color: var(--muted); }
