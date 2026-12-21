@@ -3,7 +3,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   var URL = 'https://kdtwhanwsmvauuaomngi.supabase.co/rest/v1/feedback';
   var KEY = 'sb_publishable_YVvtUb-AYCkddSdcAjj0iw_klB4DSzg'; // (publishable: a visitor can only add, never read)
-  var MAIL = 'easynav.labs@gmail.com';
 
   var css = document.createElement('style');
   css.textContent =
@@ -16,11 +15,14 @@ document.addEventListener('DOMContentLoaded', function () {
     '.contact-box .hp{position:absolute;left:-9999px}' +
     '.contact-box .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}' +
     '.contact-box .note{margin-top:12px;min-height:1.4em}' +
+    // (the smaller pages have their own colour names and no button styles)
+    '.contact-box.plain{background:var(--card);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.contact-box.plain input,.contact-box.plain textarea{box-sizing:border-box;background:var(--bg);color:var(--ink)}' +
+    '.contact-box.plain button{font:inherit;font-weight:700;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.contact-box.plain [type=submit]{background:var(--primary);border-color:var(--primary);color:#fff}' +
     '@media (max-width:620px){.nav .navlinks{gap:8px}.nav .navlinks .btn-sm{padding:0 13px}}'; // (the two buttons and two icons stay on one row)
   document.head.appendChild(css);
 
   var box = document.createElement('dialog');
-  box.className = 'contact-box';
+  box.className = 'contact-box' + (getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() ? '' : ' plain');
   box.setAttribute('aria-labelledby', 'contactTitle');
   box.innerHTML =
     '<form novalidate><h2 id="contactTitle">Contact us</h2><p>A question, an idea or a problem. We reply by email.</p>' +
@@ -61,12 +63,12 @@ document.addEventListener('DOMContentLoaded', function () {
       note.textContent = 'Sent. Thank you.';
     }).catch(function () {
       send.disabled = false;
-      note.textContent = 'Could not send. Please email ' + MAIL + '.';
+      note.textContent = 'Could not send. Please try again in a while.';
     });
   };
 
-  // the footer's link (it stays a mail link if this script doesn't load)
-  Array.prototype.forEach.call(document.querySelectorAll('footer a[href^="mailto:"]'), function (a) { a.addEventListener('click', open); });
+  // every "Contact us" link on the page (the address itself is never shown)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact]'), function (a) { a.addEventListener('click', open); });
 
   var bar = document.querySelector('.navlinks');
   if (!bar) return;
