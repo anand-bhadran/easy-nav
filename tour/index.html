@@ -8,10 +8,16 @@
   <style>.tour { opacity: 0; } .tour-note { opacity: 0; transform: translateY(-14px); transition: none; }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/tour-7Pax-h4K.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/tour-DDqwz0RS.css">
+  <script type="module" crossorigin src="./assets/tour-CHBya0WL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/tour-BnFdzgKw.css">
 </head>
 <body class="tour-body">
+  <!-- (a calm "loading" until the map has drawn, so a slow connection never shows a blank page) -->
+  <div id="wait" style="position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:14px;background:#f4f2ec;color:#6c5ce7;font:600 15px Lexend,system-ui,sans-serif;transition:opacity .6s">
+    <style>@keyframes tw{to{transform:rotate(1turn)}}</style>
+    <div style="width:34px;height:34px;border-radius:50%;border:3px solid #d9d3f5;border-top-color:#6c5ce7;animation:tw 1s linear infinite"></div>
+    <span id="waitT">Loading the tour…</span>
+  </div>
   <div class="tour" id="tour">
     <div id="tmap" class="tour-map" data-vehicle="car"></div>
     <div class="tour-grain"></div>
