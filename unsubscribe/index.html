@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Easy Nav: emails</title>
+<meta name="description" content="Stopping Easy Nav emails.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --head: #4b3fa8; --bg: #f1ede3; --card: #faf8f3; --ink: #1b1b18; --muted: #55534b; --primary: #6c5ce7; --line: #ddd6c6; }
+  @media (prefers-color-scheme: dark) { :root { --head: #bdb3f7; --bg: #23252c; --card: #2e3039; --ink: #f1efe9; --muted: #a9a69e; --primary: #a89cf5; --line: #474a57; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 14px 48px; background: var(--bg); color: var(--ink); font: 16px/1.6 'Manrope', system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1, h2 { font-family: 'Fraunces', Georgia, serif; line-height: 1.25; }
+  h1 { margin: 8px 0 6px; font-size: 1.9rem; padding-right: 56px; }
+  h2 { margin: 30px 0 10px; font-size: 1.3rem; }
+  a { color: var(--primary); }
+  .muted { color: var(--muted); margin: 0; }
+  .back { text-decoration: none; font-weight: 700; }
+  .card, details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0 0 10px; }
+  .step { display: flex; gap: 14px; }
+  .step > b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #6c5ce7; color: #fff; }
+  .step h3 { margin: 2px 0 4px; font-size: 1.02rem; color: var(--head); }
+  .step p, .step ul, details p { margin: 4px 0; }
+  ul { padding-left: 20px; }
+  .step > div { flex: 1; min-width: 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 420px; }
+  .row .btn { min-width: 140px; text-align: center; }
+  .row .btn { flex: none; margin: 0; white-space: nowrap; }
+  .shot { display: block; width: 100%; max-width: 230px; height: auto; margin: 10px 0 2px; border: 1px solid var(--line); border-radius: 12px; }
+  .phone-only { font-weight: 500; color: var(--muted); }
+  .step .idea { margin-top: 10px; color: var(--muted); }
+  .btn { display: inline-block; margin: 8px 8px 4px 0; padding: 10px 18px; border-radius: 999px; background: #6c5ce7; color: #fff; font-weight: 700; text-decoration: none; }
+  .btn.ghost { background: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 8px 16px; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>
+<script src="../theme.js"></script>
+<script src="../contact.js"></script>
+<script src="../site-analytics.js" defer></script>
+</head>
+<body>
+<main>
+  <p><a class="back" href="../">‹ Easy Nav</a></p>
+  <h1>About our emails</h1>
+  <p class="muted">This message was sent because of something you did in Easy Nav: signing up, asking to delete your account, or asking for a sign-in code. We send no other emails, apart from the monthly newsletter, and only if you switched it on.</p>
+  <h2>Newsletter</h2>
+  <p>Every newsletter has an Unsubscribe link that works with one tap. You can also switch it off in the app: profile, Settings, Newsletter.</p>
+  <h2>Anything else</h2>
+  <p>If you do not want an account, you can delete it in the app (profile, Settings, Account) or <a href="../delete-account/">read how</a>. Questions: <a href="#contact" data-contact><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg>Contact us</a>.</p>
+</main>
+</body>
+</html>
