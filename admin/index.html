@@ -210,6 +210,14 @@
   #results { margin-top: 4px; border-radius: 12px; overflow: hidden; }
   #results div { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid #e3e1db; background: var(--field); font-size: .9rem; }
   #results div:hover { background: #e9e5f7; }
+  /* the places suggested for an event without a spot (admin.js suggestSpot): a tap sets one, the map button shows it */
+  #where { margin: 6px 0 8px; }
+  #found { margin: 6px 0 10px; }
+  #found p { margin: 0 0 6px; }
+  .found-row { display: flex; gap: 6px; margin-bottom: 6px; }
+  .found-row > button:first-child { flex: 1; min-width: 0; padding: 6px 14px; text-align: left; font-weight: 400; color: var(--ink); background: var(--field); }
+  .found-row b, .found-row span { display: block; font-size: .9rem; }
+  .found-row span { font-size: .8rem; }
   .pl-results { margin-top: 4px; border-radius: 12px; overflow: hidden; }
   .pl-results div { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid #e3e1db; background: var(--field); font-size: .9rem; }
   .pl-results div:hover { background: #e9e5f7; }
@@ -351,9 +359,9 @@
   .tab.on { background: var(--primary); color: #fff; border-color: var(--primary); }
   /* (a card held to move it: lifted a little; no text selection or long-press menu while holding) */
   .tab { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  .tab.lifted { position: relative; z-index: 5; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.18); animation: card-wiggle .28s ease-in-out infinite; }
+  .tab.lifted, .st-tile.lifted { position: relative; z-index: 5; pointer-events: none; box-shadow: 0 6px 14px rgba(0,0,0,.18); animation: card-wiggle .28s ease-in-out infinite; }
   @keyframes card-wiggle { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
-  @media (prefers-reduced-motion: reduce) { .tab.lifted { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tab.lifted, .st-tile.lifted { animation: none; } }
   .tab span:not(:empty) { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: #f2b544; color: #4a3200; font-size: .75rem; }
   /* five tabs in the row: smaller words with room on both sides, and every word at the same height (an empty
      count took a gap below its word) */
@@ -379,8 +387,8 @@
   }
   .auto-sw { display: inline-flex; align-items: center; gap: 8px; margin: 0 8px; width: auto; color: var(--ink); } /* (the page's own switch, with its words on one line) */
   .auto-list { margin: 8px 0 14px; padding-left: 18px; max-height: 40vh; overflow: auto; }
-  .btns .map-btn { display: inline-grid; place-items: center; min-width: 40px; padding: 0 10px; }
-  .btns .map-btn .ei { width: 20px; height: 20px; }
+  .btns .map-btn, .found-row .map-btn { display: inline-grid; place-items: center; min-width: 40px; padding: 0 10px; }
+  .btns .map-btn .ei, .found-row .map-btn .ei { width: 20px; height: 20px; }
   .btns .map-btn.on { border-color: var(--primary); background: #e9e6fb; }
   .ev-search { margin: 0 0 10px; }
   .warn-mark { margin-right: 6px; }
@@ -502,6 +510,7 @@
   .st-note { margin: 0 0 10px; }
   .st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
   .st-tile { display: flex; flex-direction: column; padding: 6px 9px; border: 1.5px solid var(--btn-edge); border-radius: 12px; background: var(--btn); }
+  .st-tile { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .st-tile b { font-size: 1.2rem; line-height: 1.15; }
   .st-tile span { font-size: .78rem; font-weight: 600; }
   .st-tile small { font-size: .68rem; color: var(--muted); }
@@ -522,6 +531,17 @@
   .st-sub.first { margin-top: 6px; }
   .st-row { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
   .st-card .bars { height: 104px; padding-top: 14px; }
+  #stFinder .chart-switch { margin: 8px 0 4px; }
+  .fd-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 6px; font-size: .8rem; color: var(--muted); }
+  .fd-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .fd-legend i { width: 10px; height: 10px; border-radius: 3px; }
+  .fd-legend b { color: var(--ink); }
+  .fd-row .st-l { flex-basis: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fd-row .fd-bar { display: flex; height: 100%; border-radius: 999px; overflow: hidden; }
+  .fd-row > b { min-width: 2.2em; text-align: right; }
+  .fd-bar i, .fd-legend i { display: block; }
+  .fd-auto { background: #5bb8bd; } .fd-you { background: #43b97f; } .fd-wait { background: #e9b44c; } .fd-no { background: #dd8a86; } .fd-skip { background: #b9b6ae; }
+  .fd-add { background: #e9a256; } .fd-way { background: #7ba7dd; } .fd-place { background: #e6c65c; } .fd-hub { background: #9a8fd1; } .fd-other { background: #c4a08a; } .fd-gone { background: #b9b6ae; }
   .st-l { flex: 0 0 8.5em; font-size: .9rem; }
   .st-track { flex: 1; height: 10px; border-radius: 999px; background: rgba(110, 108, 100, .14); overflow: hidden; }
   .st-track i { display: block; height: 100%; border-radius: 999px; }
@@ -576,7 +596,7 @@
   @keyframes card-beat { 0%, 24%, 100% { transform: scale(1); } 13% { transform: scale(1.3); } }
   @media (prefers-reduced-motion: reduce) { .tabs .tab span.new-dot { animation: none; } }
 </style>
-  <script type="module" crossorigin src="./assets/admin-21PQdoou.js"></script>
+  <script type="module" crossorigin src="./assets/admin-BWA4uByQ.js"></script>
 </head>
 <!-- locked until an admin signs in: only the title and the sign-in card show (admin.js unlocks it) -->
 <body class="locked">
@@ -818,14 +838,16 @@
   <label>Source link <span class="muted">(optional: the page the facts came from; shown in this admin only)</span></label><input id="source" type="url" placeholder="https://…" autocomplete="off">
   <label class="check-line"><input id="paid" type="checkbox"> 🎟 Paid (a ticket or entry fee)</label>
   <label>Venue <span class="req">*</span></label><input id="venue" placeholder="Search a place, or paste coordinates" autocomplete="off"><div id="results"></div>
-  <button type="button" id="findMaps">Find on Maps</button>
+  <p class="muted" id="where">Spot: not set (pick a place, or paste its coordinates)</p>
+  <div id="found" hidden></div>
+  <div class="row spot-btns"><button type="button" id="findMaps">Find on Maps</button><button type="button" id="pasteSpot" title="Set the spot from the coordinates you copied">Paste</button></div>
   <div class="row">
     <div><label>Starts <span class="req">*</span></label><input id="start" type="date"></div>
     <div><label>Ends</label><input id="end" type="date"></div>
   </div>
   <label>Short note</label><textarea id="note"></textarea>
-  <p class="muted" id="where">Spot: not set (search the venue and pick it, or paste coordinates in the Venue box)</p>
   <div class="row"><button class="primary" id="save">Save</button><button id="clear">Cancel</button></div>
+  <div class="row" id="reviewBtns" style="margin-top:10px" hidden><button type="button" id="revSkip">Skip</button><button type="button" class="danger" id="revReject">Reject</button></div>
   <div id="status"></div>
   </div>
 
@@ -879,10 +901,11 @@
   <section id="tab-stats" hidden>
     <p class="muted st-note" id="stNote"></p>
     <div class="st-tiles" id="stTiles"></div>
-    <div class="chart-switch subtabs" id="stTabs"><button type="button" data-st="stStates" class="on">States</button><button type="button" data-st="stUsers">Users</button><button type="button" data-st="stEvents">Events</button></div>
+    <div class="chart-switch subtabs" id="stTabs"><button type="button" data-st="stStates" class="on">States</button><button type="button" data-st="stUsers">Users</button><button type="button" data-st="stEvents">Events</button><button type="button" data-st="stFinder">Finder</button></div>
     <div class="st-card" id="stStates"></div>
     <div class="st-card" id="stUsers" hidden></div>
     <div class="st-card" id="stEvents" hidden></div>
+    <div class="st-card" id="stFinder" hidden></div>
     <p class="muted">Nothing new is collected: these are counts of what the admin already holds. Trips, distance and searches: Users → a person's Stats.</p>
   </section>
   <section id="tab-cities" hidden>
